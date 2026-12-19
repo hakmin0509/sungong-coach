@@ -9,8 +9,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "theme_color": "#f6f8fc",
-  "background_color": "#f6f8fc",
+  "theme_color": "#f7f8fc",
+  "background_color": "#f7f8fc",
   "categories": [
     "education",
     "productivity"

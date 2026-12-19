@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>순공코치 · 입시 마인드코치 AI 공부자세 &amp; 순공 코치</title>
-<meta name="description" content="순공코치 · 입시 마인드코치 AI 공부자세 &amp; 순공 코치 - 카메라 자세 분석과 앱 이탈 감지로 진짜 공부한 시간만 셉니다. 공부 종료 시 리포트를 텔레그램으로 자동 전송하고, 영상은 기기 밖으로 나가지 않습니다.">
-<meta name="theme-color" content="#f6f8fc">
+<meta name="description" content="순공코치 · 입시 마인드코치 AI 공부자세 &amp; 순공 코치 - 카메라 자세 분석과 앱 이탈 감지로 진짜 공부한 시간만 셉니다. 책·필기 보는 45° 고개 숙임도 정상으로 판정하고, 공부 종료 시 리포트를 텔레그램으로 자동 전송합니다. 영상은 기기 밖으로 나가지 않습니다.">
+<meta name="theme-color" content="#f7f8fc">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>
-  /* v4: 시간대 자동 테마 — 낮(06:00~18:59) 라이트 · 밤(19:00~05:59) 다크. 저장값이 'light'/'dark'면 수동 고정 */
+  /* v5: 시간대 자동 테마 — 낮(06:00~18:59) 라이트 · 밤(19:00~05:59) 다크. 저장값이 'light'/'dark'면 수동 고정 */
   (function () {
     var m = "auto";
     try { m = localStorage.getItem("sungong.theme") || "auto"; } catch (e) {}
@@ -28,13 +28,13 @@
 <style>
   :root{
     color-scheme:light;
-    --bg:#f5f7fb;
+    --bg:#f7f8fc;
     --surface:#ffffff;
-    --surface-2:#f6f8fc;
-    --surface-3:#eef2f8;
-    --line:#e6eaf2;
-    --line-2:#d9dfeb;
-    --text:#0f172a;
+    --surface-2:#f4f6fb;
+    --surface-3:#e9edf6;
+    --line:#e8ecf4;
+    --line-2:#d7ddeb;
+    --text:#0b1220;
     --text-2:#334155;
     --muted:#64748b;
     --muted-2:#94a3b8;
@@ -65,48 +65,53 @@
     --bad:#ef4444;
     --bad-soft:rgba(239,68,68,.13);
     --ring-track:#e6eaf2;
+    --ring-1:#6366f1;
+    --ring-2:#4f46e5;
+    --ring-3:#10b981;
     --chart-line:#10b981;
     --chart-fill:rgba(16,185,129,.22);
     --chart-guide:rgba(148,163,184,.20);
-    --glow:rgba(79,70,229,.09);
+    --hero-glow:rgba(99,102,241,.10);
+    --aurora-1:rgba(99,102,241,.10);
+    --aurora-2:rgba(16,185,129,.08);
     --seg-on:#ffffff;
     --poster-1:#eef2ff;
     --poster-2:#f8fafc;
     --toast-bg:#0f172a;
     --toast-text:#f8fafc;
     --shadow-sm:0 1px 2px rgba(15,23,42,.05);
-    --shadow-md:0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.06);
+    --shadow-md:0 1px 2px rgba(15,23,42,.03), 0 14px 34px rgba(15,23,42,.07);
     --shadow-lg:0 24px 60px rgba(15,23,42,.16);
-    --radius:24px;
+    --radius:26px;
   }
   html[data-theme="dark"]{
     color-scheme:dark;
-    --bg:#0b1220;
-    --surface:#121b2e;
-    --surface-2:#0f1829;
-    --surface-3:#1b2740;
-    --line:#1e2a42;
-    --line-2:#2c3a58;
-    --text:#f1f5f9;
-    --text-2:#cbd5e1;
-    --muted:#94a3b8;
-    --muted-2:#64748b;
+    --bg:#080c14;
+    --surface:#101726;
+    --surface-2:#0c1322;
+    --surface-3:#182238;
+    --line:#1a2640;
+    --line-2:#28385a;
+    --text:#eef3fa;
+    --text-2:#c7d2e3;
+    --muted:#8b9ab3;
+    --muted-2:#5c6c86;
     --indigo:#818cf8;
     --indigo-600:#a5b4fc;
     --indigo-soft:rgba(129,140,248,.14);
-    --indigo-line:rgba(129,140,248,.32);
+    --indigo-line:rgba(129,140,248,.30);
     --emerald:#34d399;
     --emerald-600:#6ee7b7;
     --emerald-soft:rgba(52,211,153,.12);
-    --emerald-line:rgba(52,211,153,.28);
+    --emerald-line:rgba(52,211,153,.26);
     --amber:#fbbf24;
     --amber-600:#fcd34d;
     --amber-soft:rgba(251,191,36,.12);
-    --amber-line:rgba(251,191,36,.28);
+    --amber-line:rgba(251,191,36,.26);
     --red:#f87171;
     --red-600:#fca5a5;
     --red-soft:rgba(248,113,113,.12);
-    --red-line:rgba(248,113,113,.28);
+    --red-line:rgba(248,113,113,.26);
     --phone:#a5b4fc;
     --phone-soft:rgba(165,180,252,.14);
     --mint:#34d399;
@@ -116,19 +121,24 @@
     --warn-soft:rgba(251,191,36,.16);
     --bad:#f87171;
     --bad-soft:rgba(248,113,113,.16);
-    --ring-track:#1e2a42;
+    --ring-track:#1a2640;
+    --ring-1:#818cf8;
+    --ring-2:#6366f1;
+    --ring-3:#34d399;
     --chart-line:#34d399;
     --chart-fill:rgba(52,211,153,.20);
     --chart-guide:rgba(148,163,184,.13);
-    --glow:rgba(99,102,241,.16);
-    --seg-on:#1e2a42;
-    --poster-1:#16233a;
-    --poster-2:#0d1526;
+    --hero-glow:rgba(52,211,153,.10);
+    --aurora-1:rgba(99,102,241,.20);
+    --aurora-2:rgba(16,185,129,.15);
+    --seg-on:#1b2942;
+    --poster-1:#14213a;
+    --poster-2:#0b1322;
     --toast-bg:#f8fafc;
     --toast-text:#0f172a;
     --shadow-sm:0 1px 2px rgba(0,0,0,.3);
-    --shadow-md:0 1px 2px rgba(0,0,0,.25), 0 12px 32px rgba(0,0,0,.32);
-    --shadow-lg:0 24px 60px rgba(0,0,0,.5);
+    --shadow-md:0 1px 2px rgba(0,0,0,.25), 0 16px 40px rgba(0,0,0,.4);
+    --shadow-lg:0 24px 60px rgba(0,0,0,.55);
   }
 
   *{box-sizing:border-box}
@@ -136,15 +146,15 @@
   html{-webkit-text-size-adjust:100%}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
-    background:var(--bg);
+    background:
+      radial-gradient(760px 440px at 10% -8%, var(--aurora-2), transparent 62%),
+      radial-gradient(780px 460px at 92% -6%, var(--aurora-1), transparent 64%),
+      var(--bg);
+    background-attachment:fixed;
     color:var(--text);
     min-height:100vh;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:radial-gradient(900px 460px at 50% -12%, var(--glow), transparent 70%);
   }
   .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:18px 20px 46px}
   [hidden]{display:none!important}
@@ -156,7 +166,7 @@
     width:42px;height:42px;border-radius:14px;flex:0 0 auto;
     background:linear-gradient(140deg,#6366f1 0%,#4f46e5 48%,#10b981 100%);
     display:grid;place-items:center;
-    box-shadow:0 6px 16px rgba(79,70,229,.26), inset 0 1px 0 rgba(255,255,255,.28);
+    box-shadow:0 6px 18px rgba(79,70,229,.30), inset 0 1px 0 rgba(255,255,255,.28);
   }
   .logo svg{width:24px;height:24px;display:block}
   .brand-txt{min-width:0}
@@ -175,16 +185,16 @@
   .theme-btn{position:relative}
   .theme-badge{
     position:absolute;right:-6px;bottom:-5px;padding:2px 4px;border-radius:999px;
-    background:var(--indigo);color:var(--surface);font-size:8px;font-weight:800;line-height:1;letter-spacing:-.2px;
+    background:var(--indigo);color:#fff;font-size:8px;font-weight:800;line-height:1;letter-spacing:-.2px;
     box-shadow:0 0 0 2px var(--surface);pointer-events:none;white-space:nowrap;
   }
   .theme-badge.manual{background:var(--muted)}
   .settings-btn{width:auto;border-radius:999px;padding:0 14px;gap:6px;font-size:13px;font-weight:700}
   .settings-btn .lbl{white-space:nowrap}
 
-  /* ── privacy chip ── */
+  /* ── privacy chip (한 줄 안심 칩) ── */
   .privacy-chip{
-    display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;
+    display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;
     padding:8px 14px 8px 12px;border-radius:999px;cursor:pointer;
     background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
     color:var(--text-2);font-size:12.5px;font-weight:700;letter-spacing:-.1px;
@@ -206,40 +216,56 @@
     box-shadow:var(--shadow-md);padding:22px;
   }
 
-  /* ── hero ── */
+  /* ── hero: 원형 타이머 게이지 ── */
   .hero-card{
-    padding:22px 22px 20px;
-    background:radial-gradient(120% 150% at 100% 0%, var(--indigo-soft) 0%, transparent 56%), var(--surface);
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    padding:24px 22px 20px;
+    background:radial-gradient(110% 80% at 50% 0%, var(--hero-glow) 0%, transparent 64%), var(--surface);
   }
-  .hero-top{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:-.1px}
-  .hero-dot{width:8px;height:8px;border-radius:50%;background:var(--muted-2);display:inline-block;flex:0 0 auto}
-  .hero-pill{
-    margin-left:2px;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;
-    background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
+  .gauge-wrap{
+    position:relative;width:min(300px,80vw);aspect-ratio:1;flex:0 0 auto;margin:2px auto 0;
   }
-  .hero-pill.warn{background:var(--amber-soft);color:var(--amber-600);border-color:var(--amber-line)}
-  .hero-pill.away{background:var(--red-soft);color:var(--red-600);border-color:var(--red-line)}
-  .hero-main{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}
-  .hero-time{min-width:0}
-  .hero-time .v{
-    font-size:clamp(46px,7.2vw,66px);font-weight:800;letter-spacing:-2.4px;line-height:1;
-    font-variant-numeric:tabular-nums;font-feature-settings:"tnum";color:var(--text);
+  .gauge{display:block;width:100%;height:100%;overflow:visible}
+  .gauge circle{fill:none}
+  .gauge-track{stroke:var(--ring-track);stroke-width:9}
+  .gauge-arc{
+    stroke-width:10;stroke-linecap:round;
+    transition:stroke-dashoffset .5s cubic-bezier(.22,.8,.3,1), stroke .3s ease;
+    filter:drop-shadow(0 0 8px rgba(99,102,241,.38));
   }
-  .hero-time .v.paused{color:var(--muted-2)}
-  .hero-time .sub{margin-top:9px;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.45;word-break:keep-all}
-  .hero-time .sub b{color:var(--text-2);font-weight:700;font-variant-numeric:tabular-nums}
-  .ring{position:relative;width:96px;height:96px;flex:0 0 auto}
-  .ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
-  .ring circle{fill:none;stroke-width:7}
-  .ring .track{stroke:var(--ring-track)}
-  .ring #ringArc{stroke:var(--ring-track);transition:stroke .3s ease}
-  .ring .num{
-    position:absolute;left:0;right:0;top:0;bottom:13px;display:flex;align-items:center;justify-content:center;
-    font-size:27px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:var(--text);
+  html[data-theme="dark"] .gauge-arc{filter:drop-shadow(0 0 12px rgba(99,102,241,.55))}
+  #ringGrad stop:nth-child(1){stop-color:var(--ring-1)}
+  #ringGrad stop:nth-child(2){stop-color:var(--ring-2)}
+  #ringGrad stop:nth-child(3){stop-color:var(--ring-3)}
+  #ringGradWarn stop:nth-child(1){stop-color:#fcd34d}
+  #ringGradWarn stop:nth-child(2){stop-color:#f59e0b}
+  #ringGradBad stop:nth-child(1){stop-color:#fda4af}
+  #ringGradBad stop:nth-child(2){stop-color:#ef4444}
+  .gauge-center{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    pointer-events:none;padding:0 12%;
   }
-  .ring .ring-label{position:absolute;left:0;right:0;bottom:15px;text-align:center;font-size:9.5px;font-weight:700;color:var(--muted-2);letter-spacing:.1px}
-  .score-hint{margin-top:11px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.5}
-  .hero-actions{display:flex;gap:10px;margin-top:14px}
+  .status-capsule{
+    display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+    background:var(--surface-2);color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:-.1px;
+    transition:.2s ease;white-space:nowrap;
+  }
+  .status-capsule.on{background:var(--emerald-soft);color:var(--emerald-600)}
+  .status-capsule.warn{background:var(--amber-soft);color:var(--amber-600)}
+  .status-capsule.away{background:var(--red-soft);color:var(--red-600)}
+  .hero-dot{width:8px;height:8px;border-radius:50%;background:var(--muted-2);display:inline-block;flex:0 0 auto;transition:.2s ease}
+  .hero-time{
+    margin:10px 0 6px;font-size:clamp(36px,4.6vw,48px);font-weight:800;letter-spacing:-2px;line-height:1;
+    font-variant-numeric:tabular-nums;font-feature-settings:"tnum";color:var(--text);white-space:nowrap;
+  }
+  .hero-time.paused{color:var(--muted-2)}
+  .gauge-meta{display:inline-flex;align-items:baseline;gap:4px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:-.1px}
+  .gauge-meta b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.4px;color:var(--text-2)}
+  .hero-under{margin-top:14px;display:flex;flex-direction:column;gap:5px;align-items:center}
+  .score-hint{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.5;max-width:420px;word-break:keep-all}
+  .hero-sub{font-size:12px;font-weight:600;color:var(--muted-2);line-height:1.5;word-break:keep-all}
+  .hero-sub b{color:var(--text-2);font-weight:700;font-variant-numeric:tabular-nums}
+
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:6px;
     border-radius:14px;padding:12px 16px;border:1px solid var(--line-2);
@@ -247,47 +273,57 @@
     transition:.16s ease;font-family:inherit;white-space:nowrap;
   }
   .btn:hover{border-color:var(--muted-2)}
-  .btn:active{transform:translateY(0)}
+  .btn:active{transform:translateY(1px)}
   .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
   .btn.primary{
-    background:linear-gradient(180deg,#5b54f0 0%,#4f46e5 100%);border-color:transparent;color:#fff;
-    box-shadow:0 8px 20px rgba(79,70,229,.28);
+    background:linear-gradient(180deg,#6159f2 0%,#4f46e5 100%);border-color:transparent;color:#fff;
+    box-shadow:0 10px 24px rgba(79,70,229,.30);
   }
-  .btn.primary:hover{box-shadow:0 10px 26px rgba(79,70,229,.36);transform:translateY(-1px)}
-  .btn.ghost{background:var(--surface);border-color:var(--line-2);color:var(--text-2)}
+  .btn.primary:hover{box-shadow:0 12px 30px rgba(79,70,229,.40);transform:translateY(-1px)}
+  .btn.ghost{background:var(--surface-2);border-color:transparent;color:var(--text-2)}
+  .btn.ghost:hover{background:var(--surface-3)}
   .btn.soft{background:var(--indigo-soft);border-color:transparent;color:var(--indigo-600)}
-  .btn.danger{background:var(--red-soft);border-color:var(--red-line);color:var(--red-600)}
+  .btn.soft:hover{filter:brightness(.97)}
+  .btn.danger{background:var(--red-soft);border-color:transparent;color:var(--red-600)}
   .btn.sm{padding:8px 12px;font-size:12.5px;border-radius:11px}
-  .btn-start{flex:1 1 auto;min-height:54px;border-radius:16px;padding:15px 18px;font-size:16px}
-  .btn-demo{flex:0 0 auto;min-height:54px;border-radius:16px;padding:15px 16px;font-size:14px}
+  .btn.capturing{background:var(--amber-soft)!important;color:var(--amber-600)!important}
+
+  .hero-actions{display:flex;width:100%;gap:10px;margin-top:16px}
+  .btn-start{
+    flex:1 1 auto;min-height:58px;border-radius:18px;padding:16px 18px;font-size:17px;font-weight:800;letter-spacing:-.2px;
+  }
+  .hero-secondary{display:flex;width:100%;gap:8px;margin-top:9px}
+  .hero-secondary .btn{flex:1 1 0;min-height:44px;border-radius:14px;font-size:13px}
+  .btn-demo{flex:0 0 auto!important;padding:0 16px}
 
   /* ── segmented control ── */
-  .segmented{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+  .segmented{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--surface-2)}
   .segmented button{
-    flex:1 1 0;min-width:0;border:0;background:transparent;border-radius:10px;
+    flex:1 1 0;min-width:0;border:0;background:transparent;border-radius:12px;
     padding:9px 10px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:700;
     transition:.18s ease;font-family:inherit;line-height:1.25;
   }
-  .segmented button.on{background:var(--seg-on);color:var(--text);box-shadow:0 1px 2px rgba(15,23,42,.08),0 2px 8px rgba(15,23,42,.06)}
+  .segmented button.on{background:var(--seg-on);color:var(--text);box-shadow:0 1px 2px rgba(15,23,42,.08),0 3px 10px rgba(15,23,42,.06)}
+  html[data-theme="dark"] .segmented button.on{box-shadow:0 1px 2px rgba(0,0,0,.4),0 3px 10px rgba(0,0,0,.3)}
   .segmented .device-btn{display:flex;align-items:center;justify-content:center}
   .segmented .dt{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
   .segmented .dt b{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
   .segmented .dt i{font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted-2);white-space:nowrap}
   .segmented button.on .dt b{color:var(--indigo)}
   .segmented button.on .dt i{color:var(--muted)}
-  .device-seg{margin-top:14px}
-  .mode-seg{flex:0 0 auto;width:auto}
-  .mode-seg button{flex:0 0 auto;padding:8px 13px;font-size:12.5px}
+  .device-seg{width:100%;margin-top:14px}
+  .mode-seg{flex:0 0 auto;width:auto;border-radius:14px}
+  .mode-seg button{flex:0 0 auto;padding:8px 13px;font-size:12.5px;border-radius:10px}
 
-  /* ── stage card ── */
+  /* ── stage card (콤팩트 카메라 프리뷰) ── */
   .stage-card{padding:18px}
   .stage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
   .stage-head .title{font-size:15px;font-weight:800;letter-spacing:-.2px;color:var(--text)}
   .stage-head .sub{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
   .stage{
-    position:relative;border-radius:18px;overflow:hidden;
+    position:relative;border-radius:20px;overflow:hidden;
     background:linear-gradient(160deg,#131f33,#0b1322);
-    border:1px solid var(--line);aspect-ratio:16 / 11;isolation:isolate;
+    border:1px solid var(--line);aspect-ratio:16 / 10;isolation:isolate;
   }
   @media (max-width:920px){ .stage{aspect-ratio:4 / 3} }
   .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -308,27 +344,28 @@
   .chip .dot.pulse{animation:pulse 1.5s ease-in-out infinite}
   @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
   .chip .mono{font-variant-numeric:tabular-nums;letter-spacing:.2px}
+  .stage[data-state="focus"] .state-chip .dot{background:#34d399}
   .stage[data-state="warn"] .state-chip .dot{background:#fbbf24}
   .stage[data-state="away"] .state-chip .dot{background:#f87171}
   .stage[data-state="idle"] .state-chip .dot{background:#94a3b8}
 
   .poster{
     position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;
-    text-align:center;padding:46px 18px 26px;
+    text-align:center;padding:46px 18px 24px;
     background:radial-gradient(90% 80% at 50% 18%,var(--poster-1) 0%,var(--poster-2) 72%);
     transition:opacity .25s ease;
   }
   .poster.hide{opacity:0;pointer-events:none}
   .poster .ic{
-    width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-size:24px;margin-bottom:12px;
+    width:50px;height:50px;border-radius:17px;display:grid;place-items:center;font-size:23px;margin-bottom:11px;
     background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-md);
   }
   .poster h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.3px;color:var(--text)}
   .poster p{margin:7px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6;max-width:380px;font-weight:600;word-break:keep-all}
   .poster p b{color:var(--indigo-600);font-weight:700}
   @media (max-width:560px){
-    .poster{padding:40px 14px 20px}
-    .poster .ic{width:44px;height:44px;border-radius:15px;font-size:20px;margin-bottom:9px}
+    .poster{padding:42px 14px 18px}
+    .poster .ic{width:42px;height:42px;border-radius:14px;font-size:19px;margin-bottom:8px}
     .poster h2{font-size:15px}
     .poster p{font-size:12px}
     .poster p br{display:none}
@@ -345,15 +382,40 @@
   .blocker p{margin:0 0 14px;font-size:12.5px;color:var(--muted);line-height:1.6;max-width:340px;font-weight:600;word-break:keep-all}
   .blocker .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 
+  /* 3초 자세 기준 잡기 오버레이 */
+  .baseline-overlay{
+    position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    background:rgba(8,12,20,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+    color:#fff;text-align:center;padding:18px;
+  }
+  .baseline-overlay .bo-num{
+    width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
+    font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;
+    background:radial-gradient(circle at 35% 28%, rgba(99,102,241,.95), rgba(16,185,129,.85));
+    box-shadow:0 0 0 8px rgba(99,102,241,.16), 0 0 34px rgba(99,102,241,.55);
+    animation:boPulse 1s ease-in-out infinite;
+  }
+  @keyframes boPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  .baseline-overlay .bo-txt{font-size:13.5px;font-weight:700;letter-spacing:-.1px;line-height:1.45;max-width:300px;word-break:keep-all}
+  .baseline-overlay .bo-sub{font-size:11.5px;font-weight:600;color:rgba(226,232,240,.82);line-height:1.45}
+
   /* posture row */
   .posture-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-  .kv{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:9px 11px;min-width:0}
+  .kv{background:var(--surface-2);border-radius:14px;padding:9px 11px;min-width:0}
   .kv b{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:-.1px}
   .kv i{display:block;font-style:normal;font-size:15px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;margin-top:3px}
   .kv i.amber{color:var(--amber)} .kv i.red{color:var(--red)} .kv i.mint{color:var(--emerald)}
 
   .phase-line{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--muted);font-weight:600;min-height:18px;line-height:1.5}
   .phase-line .tag{padding:3px 9px;border-radius:999px;background:var(--indigo-soft);color:var(--indigo-600);font-size:11px;font-weight:700;flex:0 0 auto;white-space:nowrap}
+
+  .baseline-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .baseline-chip{
+    display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;
+    background:var(--emerald-soft);color:var(--emerald-600);font-size:11.5px;font-weight:700;letter-spacing:-.1px;
+  }
+  .baseline-chip b{font-variant-numeric:tabular-nums}
+  .baseline-row .btn{margin-left:auto}
 
   .stage-actions{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
   .stage-actions .grow{flex:1 1 auto}
@@ -375,15 +437,16 @@
   .card-head h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.2px;color:var(--text)}
   .card-head span{font-size:11.5px;font-weight:600;color:var(--muted-2)}
   .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .metric{padding:14px 15px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);min-width:0}
+  .metric{padding:14px 15px;border-radius:18px;background:var(--surface-2);min-width:0}
   .metric .k{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:-.1px}
   .metric .v{font-size:24px;font-weight:800;margin-top:6px;letter-spacing:-.6px;font-variant-numeric:tabular-nums;color:var(--text);line-height:1.15}
   .metric .v small{font-size:12.5px;font-weight:700;color:var(--muted-2);margin-left:2px;letter-spacing:0}
+  #vStudy{font-size:22px;letter-spacing:-.8px}
   .metric.warn .v{color:var(--amber)} .metric.away .v{color:var(--red)} .metric.phone .v{color:var(--phone)} .metric.mint .v{color:var(--emerald)}
-  .metric-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+  .metric-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
   .metric-foot div{display:flex;flex-direction:column;gap:3px;min-width:0}
-  .metric-foot span{font-size:11px;font-weight:600;color:var(--muted-2)}
-  .metric-foot b{font-size:14px;font-weight:700;color:var(--text-2);font-variant-numeric:tabular-nums}
+  .metric-foot span{font-size:11px;font-weight:600;color:var(--muted-2);white-space:nowrap}
+  .metric-foot b{font-size:13.5px;font-weight:700;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 
   .tl-card{padding:18px 20px}
   .tl-card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
@@ -402,10 +465,10 @@
   .legend b{font-weight:700}
   .lg-f{color:var(--emerald-600)} .lg-w{color:var(--amber-600)} .lg-a{color:var(--red-600)} .lg-p{color:var(--indigo-600)}
   .lg-phone{margin-left:auto}
-  .spark{width:100%;height:56px;display:block;margin-top:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+  .spark{width:100%;height:56px;display:block;margin-top:12px;border-radius:12px;background:var(--surface-2)}
 
   .end-row{display:flex;gap:8px}
-  .end-row .btn{flex:1 1 auto;min-height:50px;border-radius:16px;font-size:15px}
+  .end-row .btn{flex:1 1 auto;min-height:52px;border-radius:17px;font-size:15px}
 
   footer.foot-note{margin-top:18px;text-align:center;font-size:11px;color:var(--muted-2);font-weight:600;line-height:1.7}
 
@@ -445,7 +508,7 @@
   .sheet .rhead h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.3px;color:var(--text)}
   .sheet .rhead p{margin:3px 0 0;font-size:11.5px;color:var(--muted);font-weight:600}
   .rscores{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;margin-bottom:10px}
-  .rbox{padding:14px 15px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2)}
+  .rbox{padding:14px 15px;border-radius:16px;background:var(--surface-2)}
   .rbox .k{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:-.1px}
   .rbox .k span{font-weight:600;color:var(--muted-2)}
   .rbox .v{font-size:26px;font-weight:800;margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:-.8px;color:var(--text)}
@@ -547,21 +610,23 @@
     .privacy-chip{margin:0 0 12px;padding:7px 12px 7px 10px;font-size:11.5px;gap:6px}
     .privacy-chip .pc-more{font-size:11px}
     .card{border-radius:22px;padding:18px}
-    .hero-card{padding:16px 16px 16px}
-    .hero-top{font-size:12px}
-    .hero-main{margin-top:8px;gap:10px}
-    .hero-time .v{font-size:clamp(44px,13.2vw,54px);letter-spacing:-2px}
-    .hero-time .sub{font-size:11px;margin-top:7px}
-    .ring{width:80px;height:80px}
-    .ring .num{font-size:23px;bottom:11px}
-    .ring .ring-label{font-size:8.5px;bottom:12px}
-    .score-hint{margin-top:9px;font-size:11px}
-    .hero-actions{gap:8px;margin-top:11px}
-    .btn-start{min-height:50px;font-size:15px;padding:13px 10px;border-radius:15px}
-    .btn-demo{min-height:50px;font-size:13px;padding:13px 12px;border-radius:15px}
+    .hero-card{padding:18px 16px 16px}
+    .gauge-wrap{width:min(250px,72vw)}
+    .hero-time{font-size:36px;letter-spacing:-1.6px;margin:8px 0 5px}
+    .status-capsule{font-size:11px;padding:4px 10px}
+    .gauge-meta{font-size:11px}
+    .gauge-meta b{font-size:15px}
+    .hero-under{margin-top:11px}
+    .score-hint{font-size:11.5px}
+    .hero-sub{font-size:11px}
+    .hero-actions{gap:8px;margin-top:12px}
+    .btn-start{min-height:52px;font-size:16px;border-radius:16px}
+    .hero-secondary{gap:6px;margin-top:8px}
+    .hero-secondary .btn{min-height:42px;font-size:12px;border-radius:13px;padding:10px 8px}
+    .btn-demo{padding:0 12px!important}
     .device-seg{margin-top:10px}
-    .segmented{padding:3px;border-radius:13px}
-    .segmented button{padding:8px 6px;border-radius:10px}
+    .segmented{padding:3px;border-radius:14px}
+    .segmented button{padding:8px 6px;border-radius:11px}
     .segmented .dt b{font-size:12px}
     .segmented .dt i{font-size:9.5px}
     .stage-card{padding:14px}
@@ -575,12 +640,20 @@
     .kv b{font-size:9.5px}
     .kv i{font-size:13px;margin-top:2px}
     .phase-line{font-size:11px;margin-top:10px}
-    .stage-actions{gap:6px;margin-top:10px}
-    .stage-actions .btn.sm{padding:7px 10px;font-size:11.5px}
-    .toggle{padding:6px 6px;font-size:11.5px;gap:6px}
+    .baseline-chip{font-size:10.5px;padding:5px 9px}
+    .stage-actions{gap:5px;margin-top:10px}
+    .stage-actions .btn.sm{padding:7px 8px;font-size:11px}
+    .toggle{padding:6px 3px;font-size:11px;gap:5px}
+    .toggle input{width:32px;height:19px}
+    .toggle input::after{width:15px;height:15px}
+    .toggle input:checked::after{left:15px}
     .metrics-card{padding:16px}
     .metric{padding:12px 13px;border-radius:14px}
     .metric .v{font-size:22px}
+    #vStudy{font-size:19px}
+    .metric-foot{gap:6px}
+    .metric-foot span{font-size:10px}
+    .metric-foot b{font-size:12px}
     .tl-card{padding:16px}
     .end-row .btn{min-height:48px;font-size:14.5px;border-radius:15px}
     .away-banner{padding:11px 12px;gap:9px;border-radius:16px}
@@ -630,32 +703,42 @@
 
   <main class="grid">
     <div class="col">
-      <!-- ══ 히어로: 순공 타이머 + 시작 ══ -->
+      <!-- ══ 히어로: 원형 타이머 게이지 + 시작 ══ -->
       <section class="card hero-card" aria-label="순공 타이머">
-        <div class="hero-top">
-          <span class="hero-dot" id="heroDot"></span>
-          <span>순공 시간</span>
-          <span class="hero-pill" id="heroState">대기</span>
-        </div>
-        <div class="hero-main">
-          <div class="hero-time">
-            <div class="v" id="vFocus">00:00:00</div>
-            <div class="sub">총 공부 <b id="vElapsed">00:00:00</b> · 자리 비움·딴짓·앱 이탈이면 멈춰요</div>
+        <div class="gauge-wrap" id="gaugeWrap">
+          <svg class="gauge" viewBox="0 0 300 300" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" gradientUnits="userSpaceOnUse" x1="40" y1="26" x2="262" y2="272">
+                <stop offset="0"/><stop offset=".52"/><stop offset="1"/>
+              </linearGradient>
+              <linearGradient id="ringGradWarn" gradientUnits="userSpaceOnUse" x1="40" y1="26" x2="262" y2="272">
+                <stop offset="0"/><stop offset="1"/>
+              </linearGradient>
+              <linearGradient id="ringGradBad" gradientUnits="userSpaceOnUse" x1="40" y1="26" x2="262" y2="272">
+                <stop offset="0"/><stop offset="1"/>
+              </linearGradient>
+            </defs>
+            <circle class="gauge-track" cx="150" cy="150" r="132"/>
+            <circle class="gauge-arc" id="ringArc" cx="150" cy="150" r="132" stroke="var(--ring-track)" stroke-dasharray="829.4" stroke-dashoffset="829.4" transform="rotate(-90 150 150)"/>
+          </svg>
+          <div class="gauge-center">
+            <span class="status-capsule" id="heroPill"><span class="hero-dot" id="heroDot"></span><span id="heroState">대기</span></span>
+            <div class="hero-time" id="vFocus">00:00:00</div>
+            <div class="gauge-meta"><span>집중도</span><b id="vScore">0</b><span>%</span></div>
           </div>
-          <div class="ring" aria-hidden="true">
-            <svg viewBox="0 0 80 80">
-              <circle class="track" cx="40" cy="40" r="34"/>
-              <circle id="ringArc" cx="40" cy="40" r="34" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"/>
-            </svg>
-            <div class="num" id="vScore">0</div>
-            <div class="ring-label">집중도 %</div>
-          </div>
         </div>
-        <div class="score-hint" id="scoreHint">측정을 시작하면 0~100점으로 계산됩니다.</div>
+
+        <div class="hero-under">
+          <div class="score-hint" id="scoreHint">측정을 시작하면 0~100점으로 계산됩니다.</div>
+          <div class="hero-sub">총 공부 <b id="vElapsed">00:00:00</b> · 자리 비움·딴짓·앱 이탈이면 멈춰요</div>
+        </div>
 
         <div class="hero-actions">
-          <button class="btn primary btn-start" id="btnStartCam" type="button">▶ 공부 시작 (AI 카메라)</button>
-          <button class="btn soft btn-demo" id="btnStartDemo" type="button">데모 체험</button>
+          <button class="btn primary btn-start" id="btnStartCam" type="button">▶ 공부 시작</button>
+        </div>
+        <div class="hero-secondary">
+          <button class="btn ghost btn-demo" id="btnStartDemo" type="button">데모 체험</button>
+          <button class="btn soft js-baseline" id="btnBaseline" type="button" title="지금 책 보는 편한 자세로 3초 앉아 있으면 이 각도를 정상 순공 기준으로 저장합니다">📐 3초 자세 기준 잡기</button>
         </div>
 
         <div class="segmented device-seg" role="radiogroup" aria-label="사용 모드">
@@ -673,7 +756,7 @@
         <div class="stage-head">
           <div>
             <div class="title">실시간 자세 분석</div>
-            <div class="sub">카메라를 켜면 AI가 자세를 봅니다</div>
+            <div class="sub">책·필기 45° 자세도 정상으로 판정합니다</div>
           </div>
           <div class="segmented mode-seg" role="tablist" aria-label="분석 모드">
             <button class="mode-btn on" id="tabCamera" type="button">AI 카메라</button>
@@ -689,7 +772,7 @@
           <div class="poster" id="poster">
             <div class="ic">🎯</div>
             <h2>오늘의 순공, 정확하게 재볼까요?</h2>
-            <p>위의 <b>공부 시작</b> 버튼을 누르면 AI가 고개 각도·자세·졸음을 보고 ‘집중한 시간’만 순공으로 셉니다.</p>
+            <p>위의 <b>공부 시작</b> 버튼을 누르면 AI가 고개 각도·자세·졸음을 보고 ‘집중한 시간’만 순공으로 셉니다. 책·필기 보는 <b>45°</b> 자세도 정상이에요.</p>
           </div>
 
           <!-- blocker (권한/모델 실패 안내) -->
@@ -708,6 +791,13 @@
             <span class="chip state-chip"><span class="dot" id="stateDot"></span><span id="stateText">대기 중</span></span>
             <span class="chip"><span id="sourceText">카메라 대기</span> · <span class="mono" id="fpsText">-- fps</span></span>
           </div>
+
+          <!-- 3초 자세 기준 잡기 오버레이 -->
+          <div class="baseline-overlay" id="baselineOverlay" hidden>
+            <div class="bo-num" id="baselineCount">3</div>
+            <div class="bo-txt" id="baselineMsg">책 보는 편한 자세로 유지하세요</div>
+            <div class="bo-sub" id="baselineSub">3초 동안 이 자세를 기준으로 저장합니다</div>
+          </div>
         </div>
 
         <div class="posture-row" aria-label="실시간 자세 수치">
@@ -717,7 +807,12 @@
           <div class="kv"><b>눈 감김</b><i id="mEye">--%</i></div>
         </div>
 
-        <div class="phase-line"><span class="tag" id="phaseTag">대기</span><span id="phaseText">측정을 시작하면 AI가 자세를 분석합니다.</span></div>
+        <div class="phase-line"><span class="tag" id="phaseTag">대기</span><span id="phaseText">측정을 시작하면 AI가 자세를 분석합니다. 책 보는 45° 고개 숙임도 정상으로 셉니다.</span></div>
+
+        <div class="baseline-row" id="baselineRow" hidden>
+          <span class="baseline-chip">📐 자세 기준 <b id="baselineDeg">45°</b> 저장됨 · 이 자세를 정상(순공)으로 판정</span>
+          <button class="btn ghost sm" id="btnBaselineReset" type="button">기준 초기화</button>
+        </div>
 
         <div class="stage-actions">
           <button class="btn danger sm" id="btnStop" type="button" disabled>측정 중지</button>
@@ -725,6 +820,7 @@
             <input type="checkbox" id="chkSound"> 알림음
           </label>
           <span class="grow"></span>
+          <button class="btn ghost sm js-baseline" id="btnBaseline2" type="button" title="지금 책 보는 자세를 3초 동안 기준으로 저장">📐 3초 기준 잡기</button>
           <button class="btn ghost sm" id="btnFullscreen" type="button">크게 보기</button>
         </div>
       </section>
@@ -735,12 +831,13 @@
       <section class="card metrics-card" aria-label="집중 기록">
         <div class="card-head"><h2>집중 기록</h2><span>오늘의 측정</span></div>
         <div class="metric-grid">
-          <div class="metric warn"><div class="k">자세·졸음 주의</div><div class="v" id="vWarn">0<small>회</small></div></div>
-          <div class="metric away"><div class="k">자리 비움·딴짓</div><div class="v" id="vAway">0<small>회</small></div></div>
+          <div class="metric mint"><div class="k">순공 시간</div><div class="v" id="vStudy">00:00:00</div></div>
+          <div class="metric warn"><div class="k">자세 주의</div><div class="v" id="vWarn">0<small>회</small></div></div>
+          <div class="metric away"><div class="k">자리 비움</div><div class="v" id="vAway">0<small>회</small></div></div>
           <div class="metric phone"><div class="k">폰 이탈</div><div class="v" id="vPhone">0<small>회</small></div></div>
-          <div class="metric mint"><div class="k">최장 집중</div><div class="v" id="vBest">0초</div></div>
         </div>
         <div class="metric-foot">
+          <div><span>최장 집중</span><b id="vBest">0초</b></div>
           <div><span>폰 이탈 누적</span><b id="vPhoneTime">00:00:00</b></div>
           <div><span>현재 상태</span><b id="vState">대기</b></div>
         </div>
@@ -765,7 +862,7 @@
   </main>
 
   <footer class="foot-note">
-    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v3.0 — AI 공부자세 &amp; 순공 코치<br>
+    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v5.0 — AI 공부자세 &amp; 순공 코치<br>
     자세 판정은 참고용입니다. 절대 평가가 아니라 ‘집중을 되찾는 신호’로만 사용하세요.
   </footer>
 </div>
@@ -931,7 +1028,8 @@
     token: "sungong.tg.token",
     chat: "sungong.tg.chatId",
     auto: "sungong.tg.auto",
-    device: "sungong.deviceMode"
+    device: "sungong.deviceMode",
+    baseline: "sungong.baseline"
   };
   function lsGet(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 저장 불가 환경 무시 */ } }
@@ -943,6 +1041,42 @@
     sending: false
   };
   let deviceMode = lsGet(LS_KEYS.device, "phone") === "desk" ? "desk" : "phone";
+
+  /* ═══════════════════════════════════════════════
+     0-2. v5: 책상 공부 45° 허용 · 3초 자세 기준
+     - 고개 숙임 각도는 faceH/faceW 비율로 추정: 정면 0° → 숙일수록 커짐(최대 ~80°)
+     - 기본: 58°까지 정상(순공) → 책·필기 보는 45° 숙임도 초록
+     - '3초 자세 기준 잡기'로 저장한 자세(pitch/yaw/roll/faceScale)가 있으면
+       그 기준 대비 ±20° 안쪽을 정상으로 판정
+     ═══════════════════════════════════════════════ */
+  const PITCH_DEFAULT_ALLOW = 58;   // 기본 허용 고개 숙임(정면 기준, 도)
+  const PITCH_BASELINE_TOL = 20;    // 저장된 기준 자세 대비 허용 오차(도)
+  const PITCH_LIE_EXTRA = 14;       // 허용선보다 이만큼 더 숙이면 '엎드림' 안내
+  const YAW_LIMIT = 30;             // 좌우 회전 이탈 기준(도)
+  const ROLL_LIMIT = 25;            // 기울기 주의 기준(도)
+  const BLINK_LIMIT = 0.72;         // 눈 감김 판정(블렌드셰이프)
+  const BLINK_SUSTAIN_MS = 1200;    // 눈 감김이 이만큼 유지되면 졸음 주의
+  const BASELINE_MS = 3000;         // 3초 자세 기준 잡기
+
+  const posture = {
+    a0: 1.32,          // 정면 기준 faceH/faceW 비율(개인차 보정)
+    ready: false,      // 시작 자동 보정 완료 여부
+    raw: [],           // 자동 보정 샘플
+    baseline: null,    // {pitchDeg, aspect, yaw, roll, faceScale, a0, savedAt}
+    capture: null,     // {readyAt, samples} — 3초 카운트다운 중
+    intent: false,     // 기준 잡기 버튼을 눌러 얼굴을 기다리는 중
+    intentAt: 0
+  };
+  function loadSavedBaseline() {
+    try {
+      const raw = localStorage.getItem(LS_KEYS.baseline);
+      if (!raw) return null;
+      const b = JSON.parse(raw);
+      if (b && typeof b.pitchDeg === "number" && isFinite(b.pitchDeg) && typeof b.a0 === "number" && b.a0 > 0) return b;
+    } catch (e) { /* 손상된 저장값 무시 */ }
+    return null;
+  }
+  posture.baseline = loadSavedBaseline();
 
   /* ═══════════════════════════════════════════════
      1. 세션 상태 (카메라·데모 공통)
@@ -1088,7 +1222,11 @@
       beep("warn");
       toast(reason === "sleep"
         ? "눈이 감기고 있어요. 일어나서 30초만 물 한 잔 마셔 볼까요?"
-        : "고개가 많이 숙여졌어요. 턱을 살짝 당기고 어깨를 펴 볼까요?", "warn");
+        : reason === "lie"
+          ? "책상에 엎드린 자세예요. 고개를 들고 어깨를 펴 볼까요?"
+          : reason === "tilt"
+            ? "고개가 기울어 있어요. 정면으로 맞춰 보세요."
+            : "고개가 너무 많이 숙여졌어요. 책을 조금 가까이 두고 고개를 살짝 들어 볼까요?", "warn");
     } else if (next === "away") {
       beep("away");
       toast(reason === "noFace"
@@ -1105,6 +1243,7 @@
   function applyStateUI(st) {
     const stage = $("#stage");
     stage.setAttribute("data-state", st || "idle");
+    const gw = $("#gaugeWrap"); if (gw) gw.setAttribute("data-state", st || "idle");
     $("#stateText").textContent = st ? stateLabel[st] : "대기 중";
     $("#vState").textContent = st ? shortLabel[st] : "대기";
     $("#vState").style.color = st === "warn" ? "var(--amber)" : st === "away" ? "var(--red)" : st === "focus" ? "var(--mint)" : "var(--text-2)";
@@ -1114,6 +1253,7 @@
     const sc = score();
     $("#vFocus").textContent = fmtClock(studyMs());
     $("#vElapsed").textContent = fmtClock(session.elapsed);
+    const vStudy = $("#vStudy"); if (vStudy) vStudy.textContent = fmtClock(studyMs());
     $("#vWarn").innerHTML = session.warnCount + "<small>회</small>";
     $("#vAway").innerHTML = session.awayCount + "<small>회</small>";
     $("#vBest").textContent = fmtBest(session.maxFocus);
@@ -1122,10 +1262,13 @@
 
     $("#vScore").textContent = sc;
     const arc = $("#ringArc");
-    const C = 2 * Math.PI * 34;
+    const C = 2 * Math.PI * 132;
     arc.setAttribute("stroke-dasharray", C.toFixed(1));
     arc.setAttribute("stroke-dashoffset", (C * (1 - sc / 100)).toFixed(1));
-    arc.style.stroke = session.elapsed < 500 ? "var(--ring-track)" : scoreColor(sc);
+    const stNow = session.phonePaused ? "away" : (session.state || "idle");
+    arc.setAttribute("stroke", session.elapsed < 500
+      ? "var(--ring-track)"
+      : stNow === "warn" ? "url(#ringGradWarn)" : stNow === "away" ? "url(#ringGradBad)" : "url(#ringGrad)");
     $("#vScore").style.color = session.elapsed < 500 ? "var(--muted-2)" : scoreColor(sc);
     $("#scoreHint").textContent = sc === 0 && session.elapsed < 1500
       ? "측정을 시작하면 0~100점으로 계산됩니다."
@@ -1151,22 +1294,23 @@
 
     const big = $("#vFocus");
     big.classList.toggle("paused", session.state === "away" || session.phonePaused);
-    const hp = $("#heroState");
+    const hp = $("#heroPill");
+    const hs = $("#heroState");
     const hd = $("#heroDot");
     if (session.phonePaused) {
-      hp.textContent = "📱 앱 이탈 정지"; hp.className = "hero-pill away";
+      hs.textContent = "📱 앱 이탈 정지"; hp.className = "status-capsule away";
       hd.style.background = "var(--phone)"; hd.style.boxShadow = "0 0 0 3px var(--phone-soft)";
     } else if (session.state === "focus") {
-      hp.textContent = "측정 중"; hp.className = "hero-pill";
+      hs.textContent = "측정 중"; hp.className = "status-capsule on";
       hd.style.background = "var(--good)"; hd.style.boxShadow = "0 0 0 3px var(--good-soft)";
     } else if (session.state === "warn") {
-      hp.textContent = "자세 주의"; hp.className = "hero-pill warn";
+      hs.textContent = "자세 주의"; hp.className = "status-capsule warn";
       hd.style.background = "var(--warn)"; hd.style.boxShadow = "0 0 0 3px var(--warn-soft)";
     } else if (session.state === "away") {
-      hp.textContent = "일시 정지"; hp.className = "hero-pill away";
+      hs.textContent = "일시 정지"; hp.className = "status-capsule away";
       hd.style.background = "var(--bad)"; hd.style.boxShadow = "0 0 0 3px var(--bad-soft)";
     } else {
-      hp.textContent = session.running ? "준비" : "대기"; hp.className = "hero-pill";
+      hs.textContent = session.running ? "준비" : "대기"; hp.className = "status-capsule";
       hd.style.background = "var(--muted-2)"; hd.style.boxShadow = "none";
     }
 
@@ -1367,13 +1511,14 @@
      3. 데모 모드 (가상 학생 스켈레톤)
      ═══════════════════════════════════════════════ */
   const DEMO_SCENARIO = [
-    { state: "focus", dur: 10000, pose: "focus", tag: "집중", text: "정면 착석 · 바른 자세 → 순공 타이머 증가" },
-    { state: "warn",  dur: 7000,  pose: "neck",  tag: "거북목 주의", text: "고개가 앞·아래로 34° 숙여짐 → 주의 카운트" },
-    { state: "away",  dur: 6000,  pose: "gone",  tag: "자리 비움", text: "사람 미감지 → 순공 타이머 일시 정지" },
-    { state: "focus", dur: 9000,  pose: "focus", tag: "다시 집중", text: "자세 회복 → 순공 타이머 재개" },
-    { state: "warn",  dur: 5000,  pose: "sleep", tag: "졸음 주의", text: "눈 감김 1.5초 지속 → 부드러운 알림" },
+    { state: "focus", dur: 9000,  pose: "read",  tag: "책 보기 45°", text: "책·필기 보는 45° 고개 숙임 → 정상 순공으로 셉니다" },
+    { state: "focus", dur: 6000,  pose: "focus", tag: "집중", text: "정면 착석 · 바른 자세 → 순공 타이머 증가" },
+    { state: "warn",  dur: 6500,  pose: "neck",  tag: "엎드림 주의", text: "고개가 70° 넘게 숙여짐 → 주의 카운트" },
+    { state: "away",  dur: 5500,  pose: "gone",  tag: "자리 비움", text: "사람 미감지 → 순공 타이머 일시 정지" },
+    { state: "focus", dur: 8500,  pose: "read",  tag: "다시 집중", text: "책 보는 자세 복귀 → 순공 타이머 재개" },
+    { state: "warn",  dur: 5000,  pose: "sleep", tag: "졸음 주의", text: "눈 감김 1.2초 지속 → 부드러운 알림" },
     { state: "away",  dur: 4500,  pose: "turn",  tag: "딴짓", text: "고개 좌측 42° 회전 → 시선 이탈" },
-    { state: "focus", dur: 12000, pose: "focus", tag: "집중 복귀", text: "정면 복귀 → 집중도 점수 회복" }
+    { state: "focus", dur: 10000, pose: "focus", tag: "집중 복귀", text: "정면 복귀 → 집중도 점수 회복" }
   ];
   const DEMO_TOTAL = DEMO_SCENARIO.reduce(function (a, p) { return a + p.dur; }, 0);
 
@@ -1389,11 +1534,12 @@
     lastPhaseIdx: -1
   };
   const DEMO_POSE = {
-    focus: { hx: 0.5,  hy: 0.375, rot: 0.00, fw: 1.00, eye: 1, alpha: 1,   lean: 0 },
-    neck:  { hx: 0.556, hy: 0.452, rot: 0.17, fw: 0.94, eye: 1, alpha: 1,   lean: 0.6 },
-    sleep: { hx: 0.5,  hy: 0.470, rot: 0.06, fw: 1.00, eye: 0, alpha: 1,   lean: 0.35 },
-    gone:  { hx: 0.5,  hy: 0.375, rot: 0.00, fw: 1.00, eye: 1, alpha: 0.07, lean: 0 },
-    turn:  { hx: 0.715, hy: 0.378, rot: -0.06, fw: 0.52, eye: 1, alpha: 1, lean: 0 }
+    focus: { hx: 0.5,  hy: 0.375, rot: 0.00, fw: 1.00, eye: 1, alpha: 1,   lean: 0,    pitch: 6 },
+    read:  { hx: 0.5,  hy: 0.415, rot: 0.07, fw: 0.99, eye: 1, alpha: 1,   lean: 0.25, pitch: 45 },
+    neck:  { hx: 0.535, hy: 0.472, rot: 0.24, fw: 0.95, eye: 1, alpha: 1,   lean: 0.7,  pitch: 72 },
+    sleep: { hx: 0.5,  hy: 0.470, rot: 0.06, fw: 1.00, eye: 0, alpha: 1,   lean: 0.35, pitch: 12 },
+    gone:  { hx: 0.5,  hy: 0.375, rot: 0.00, fw: 1.00, eye: 1, alpha: 0.07, lean: 0,    pitch: 6 },
+    turn:  { hx: 0.715, hy: 0.378, rot: -0.06, fw: 0.52, eye: 1, alpha: 1, lean: 0,    pitch: 8 }
   };
 
   const demoCanvas = $("#canvas");
@@ -1422,7 +1568,8 @@
     demo.cur = Object.assign({}, DEMO_POSE.focus);
     demo.tgt = Object.assign({}, DEMO_POSE.focus);
     demo.phase = DEMO_SCENARIO[0];
-    demo.metrics = { pitch: 4, yaw: 0, roll: 0, eye: 4 };
+    demo.metrics = { pitch: 6, yaw: 0, roll: 0, eye: 4 };
+    posture.capture = null; posture.intent = false; updateBaselineUI();
     demoCanvas.width = DEMO_W; demoCanvas.height = DEMO_H;
     demoCanvas.classList.remove("mirror");
     $("#video").classList.add("mirror");
@@ -1434,7 +1581,7 @@
     $("#btnReport").disabled = true;
     $("#tabDemo").classList.add("on");
     $("#tabCamera").classList.remove("on");
-    $("#btnStartCam").textContent = "▶ 공부 시작 (AI 카메라)";
+    $("#btnStartCam").textContent = "▶ 공부 시작";
     setState("focus", { force: true });
     updateHUD();
     $("#phaseTag").textContent = "데모";
@@ -1468,7 +1615,7 @@
     // 가상 HUD 수치
     const c = demo.cur;
     const m = demo.metrics;
-    m.pitch = lerp(m.pitch, c.rot * 190 + (1 - c.eye) * 6 + 4, k);
+    m.pitch = lerp(m.pitch, c.pitch != null ? c.pitch : 6, k);
     m.yaw = lerp(m.yaw, c.hx > 0.6 ? 42 : (c.hx - 0.5) * 120, k);
     m.roll = lerp(m.roll, -c.rot * 40, k);
     m.eye = lerp(m.eye, (1 - c.eye) * 96, k);
@@ -1476,7 +1623,7 @@
     $("#mYaw").textContent = Math.round(m.yaw) + "°";
     $("#mRoll").textContent = Math.round(m.roll) + "°";
     $("#mEye").textContent = Math.round(m.eye) + "%";
-    $("#mPitch").className = m.pitch > 20 ? "amber" : "mint";
+    $("#mPitch").className = m.pitch > PITCH_DEFAULT_ALLOW ? "amber" : "mint";
     $("#mYaw").className = Math.abs(m.yaw) > 30 ? "red" : "";
     $("#mRoll").className = Math.abs(m.roll) > 12 ? "amber" : "";
     $("#mEye").className = m.eye > 60 ? "amber" : "mint";
@@ -1728,7 +1875,7 @@
       ctx.font = "700 22px -apple-system, 'Malgun Gothic', sans-serif";
       ctx.fillStyle = "rgba(120,255,225,.95)";
       ctx.textAlign = "center";
-      ctx.fillText("✓ 집중 유지 · 순공 +", headX, headY - headRY * 1.85);
+      ctx.fillText(demo.phase && demo.phase.pose === "read" ? "✓ 책 보기 45° · 정상 순공 +" : "✓ 집중 유지 · 순공 +", headX, headY - headRY * 1.85);
     } else if (st === "warn") {
       const sleeping = demo.phase && demo.phase.pose === "sleep";
       ctx.strokeStyle = "rgba(255,182,72,.95)";
@@ -1739,7 +1886,7 @@
       ctx.font = "700 22px -apple-system, 'Malgun Gothic', sans-serif";
       ctx.fillStyle = "rgba(255,205,130,.98)";
       ctx.textAlign = "center";
-      ctx.fillText(sleeping ? "Zzz… 눈 감김 감지" : "고개 34° 숙임 · 거북목 주의", headX, headY - headRY * 1.95);
+      ctx.fillText(sleeping ? "Zzz… 눈 감김 감지" : "고개 72° 숙임 · 엎드림 주의", headX, headY - headRY * 1.95);
       if (!sleeping) {
         // 각도 호
         ctx.strokeStyle = "rgba(255,182,72,.8)";
@@ -1819,9 +1966,11 @@
     samples: [],
     smooth: { yaw: 0, roll: 0, pitch: 0, near: 0, eye: 0 },
     noFaceSince: 0,
+    blinkSince: 0,
     pending: null,
     pendingSince: 0,
-    lastAlertAt: 0
+    lastAlertAt: 0,
+    testPaused: false
   };
   cam.ctx = cam.canvas.getContext("2d");
 
@@ -1851,6 +2000,9 @@
     cam.starting = true;
     stopDemo();
     resetSession();
+    // v5: 세션마다 자동 보정 다시 시작 (저장된 '3초 자세 기준'은 유지)
+    posture.ready = false; posture.raw = []; posture.capture = null;
+    posture.a0 = (posture.baseline && posture.baseline.a0) ? posture.baseline.a0 : 1.32;
     applyStateUI(null);
     updateHUD();
     hideBlocker();
@@ -1883,9 +2035,9 @@
           numFaces: 1,
           outputFaceBlendshapes: true,
           outputFacialTransformationMatrixes: false,
-          minFaceDetectionConfidence: 0.5,
-          minFacePresenceConfidence: 0.5,
-          minTrackingConfidence: 0.5
+          minFaceDetectionConfidence: 0.35,
+          minFacePresenceConfidence: 0.35,
+          minTrackingConfidence: 0.35
         };
         try {
           cam.landmarker = await loaded.mod.FaceLandmarker.createFromOptions(fileset, opts);
@@ -1948,25 +2100,31 @@
     session.startWall = new Date();
     cam.active = true;
     cam.starting = false;
-    cam.base = null; cam.samples = []; cam.noFaceSince = 0;
+    cam.base = null; cam.samples = []; cam.noFaceSince = 0; cam.blinkSince = 0;
     cam.pending = null; cam.pendingSince = 0;
-    cam.smooth = { yaw: 0, roll: 0, pitch: 0, near: 0, eye: 0 };
+    cam.smooth = { yaw: 0, roll: 0, pitch: 0, near: 0, eye: 0, blink: 0 };
     $("#sourceText").textContent = "실시간 카메라";
     $("#btnStop").disabled = false;
     $("#btnReport").disabled = true;
-    $("#phaseTag").textContent = "자세 보정";
-    $("#phaseText").textContent = "정면을 바라보고 바른 자세를 2초만 유지해 주세요. 기준 자세를 저장합니다.";
+    $("#phaseTag").textContent = posture.baseline ? "기준 적용" : "자세 보정";
+    $("#phaseText").textContent = posture.baseline
+      ? "저장된 자세 기준(" + posture.baseline.pitchDeg + "°)으로 판정합니다. 책 보는 자세도 정상 순공이에요."
+      : "책·필기 보는 45° 고개 숙임도 정상으로 셉니다. 얼굴이 보이면 자동으로 기준을 확인합니다.";
     setState("focus", { force: true });
+    updateBaselineUI();
     updateHUD();
   }
 
   function stopCamera(silent) {
     cam.active = false;
     cam.starting = false;
+    cam.testPaused = false;
     cam.landmarks = null;
     cam.blendshapes = null;
     cam.lastVideoTime = -1;
     cam.base = null; cam.samples = [];
+    cam.blinkSince = 0;
+    if (posture.capture || posture.intent) { posture.intent = false; posture.capture = null; updateBaselineUI(); }
     if (cam.stream) {
       cam.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
       cam.stream = null;
@@ -2006,39 +2164,160 @@
     const midX = (l.x + r.x) / 2;
     const yaw = ((nose.x - midX) / (faceW / 2)) * 60;                       // 좌우 회전(도 근사)
     const roll = Math.atan2(eR.y - eL.y, eR.x - eL.x) * 180 / Math.PI;      // 기울기
-    const pitchN = (eyeMidY - top.y) / faceH;                              // 고개 숙임 지표(0~1)
+    const aspect = faceH / faceW;                                          // v5: 고개 숙임 추정용 세로/가로 비율
     const centerY = (top.y + chin.y) / 2;
     const blink = (bsValue(bs, "eyeBlinkLeft") + bsValue(bs, "eyeBlinkRight")) / 2;
-    return { yaw: yaw, roll: roll, pitch: pitchN, faceH: faceH, faceW: faceW, centerY: centerY, blink: blink };
+    return { yaw: yaw, roll: roll, aspect: aspect, faceH: faceH, faceW: faceW, centerY: centerY, blink: blink };
+  }
+
+  // v5: faceH/faceW 비율(aspect) → 고개 숙임 각도(도). 정면(aspect=a0) 0°, 숙일수록 커짐(최대 ~80°)
+  function pitchFromAspect(aspect, a0) {
+    const c = clamp(aspect / (a0 || posture.a0 || 1.32), 0.18, 1);
+    return Math.round(Math.acos(c) * 180 / Math.PI);
   }
 
   function classify(m, now) {
-    // 기준 자세 보정 (앞 1.8초)
-    if (!cam.base) {
-      cam.samples.push(m);
-      if (cam.samples.length < 22) return null; // 아직 보정 중
-      const avg = function (k) {
-        return cam.samples.reduce(function (a, s) { return a + s[k]; }, 0) / cam.samples.length;
-      };
-      cam.base = { pitch: avg("pitch"), faceH: avg("faceH"), centerY: avg("centerY") };
+    // 시작 1.8초 자동 보정 — 정면 기준 비율(a0)을 잡습니다. 저장된 기준이 있으면 그 a0를 그대로 씁니다.
+    if (!posture.ready) {
+      posture.raw.push(m);
+      if (posture.raw.length < 22) return null; // 아직 보정 중
+      if (posture.baseline && posture.baseline.a0) {
+        posture.a0 = posture.baseline.a0;
+      } else {
+        const avgAspect = posture.raw.reduce(function (a, s) { return a + s.aspect; }, 0) / posture.raw.length;
+        posture.a0 = clamp(avgAspect, 1.30, 1.55);
+      }
+      posture.ready = true;
+      cam.base = { a0: posture.a0 };
       $("#phaseTag").textContent = "측정 중";
-      $("#phaseText").textContent = "자세 판정 중입니다. 집중 상태에서 순공 시간이 올라갑니다.";
+      $("#phaseText").textContent = posture.baseline
+        ? "저장된 자세 기준(" + posture.baseline.pitchDeg + "°) 범위 안이면 순공으로 셉니다."
+        : "책·필기 보는 45° 고개 숙임까지 정상으로 셉니다. 집중 상태에서 순공 시간이 올라갑니다.";
     }
 
-    const b = cam.base;
-    let next = "focus", reason = "";
+    const b = posture.baseline;
+    const a0 = (b && b.a0) ? b.a0 : posture.a0;
+    const pitchDeg = pitchFromAspect(m.aspect, a0);
+    const yawRef = b ? (b.yaw || 0) : 0;
+    const rollRef = b ? (b.roll || 0) : 0;
 
-    if (Math.abs(m.yaw) > 30) { next = "away"; reason = "turn"; }
-    else if (Math.abs(m.roll) > 24) { next = "warn"; reason = "tilt"; }
-    else if (m.blink > 0.55) { next = "warn"; reason = "sleep"; }
-    else if (m.faceH > b.faceH * 1.18) { next = "warn"; reason = "neck"; }
-    else if (m.pitch > b.pitch + 0.055) { next = "warn"; reason = "down"; }
-    else if (m.centerY > b.centerY + 0.13) { next = "warn"; reason = "lie"; }
-    return { state: next, reason: reason };
+    // 눈 감김 지속 시간
+    if (m.blink > BLINK_LIMIT) { if (!cam.blinkSince) cam.blinkSince = now; }
+    else cam.blinkSince = 0;
+
+    if (Math.abs(m.yaw - yawRef) > YAW_LIMIT) return { state: "away", reason: "turn", pitchDeg: pitchDeg };
+    if (Math.abs(m.roll - rollRef) > ROLL_LIMIT) return { state: "warn", reason: "tilt", pitchDeg: pitchDeg };
+    if (cam.blinkSince && now - cam.blinkSince > BLINK_SUSTAIN_MS) return { state: "warn", reason: "sleep", pitchDeg: pitchDeg };
+
+    // 고개 숙임: 저장된 기준 자세가 있으면 그 기준 대비 ±20°, 없으면 정면 기준 58°까지 정상
+    const limit = b ? Math.min(b.pitchDeg + PITCH_BASELINE_TOL, 78) : PITCH_DEFAULT_ALLOW;
+    if (pitchDeg > limit) {
+      return { state: "warn", reason: (pitchDeg > limit + PITCH_LIE_EXTRA ? "lie" : "down"), pitchDeg: pitchDeg };
+    }
+    return { state: "focus", reason: "", pitchDeg: pitchDeg };
+  }
+
+  /* ── v5: 3초 자세 기준 잡기 ── */
+  function updateBaselineUI() {
+    const b = posture.baseline;
+    const row = $("#baselineRow"), deg = $("#baselineDeg");
+    if (row) row.hidden = !b;
+    if (deg && b) deg.textContent = b.pitchDeg + "°";
+    const capturing = !!posture.capture || posture.intent;
+    $$(".js-baseline").forEach(function (btn) {
+      btn.classList.toggle("capturing", capturing);
+      if (btn.id === "btnBaseline2") btn.textContent = capturing ? "✕ 기준 잡기 취소" : "📐 3초 기준 잡기";
+      else btn.textContent = capturing ? "✕ 기준 잡기 취소" : "📐 3초 자세 기준 잡기";
+    });
+    const ov = $("#baselineOverlay");
+    if (ov) ov.hidden = !capturing;
+    if (capturing) {
+      const num = $("#baselineCount"), msg = $("#baselineMsg"), sub = $("#baselineSub");
+      if (posture.capture) {
+        const el = performance.now() - posture.capture.readyAt;
+        const remain = Math.max(0, BASELINE_MS - el);
+        if (num) num.textContent = String(Math.max(1, Math.ceil(remain / 1000)));
+        if (msg) msg.textContent = "책 보는 편한 자세로 그대로 유지하세요";
+        if (sub) sub.textContent = "3초 동안 이 각도를 정상 순공 기준으로 저장합니다";
+      } else {
+        if (num) num.textContent = "📷";
+        if (msg) msg.textContent = "얼굴이 화면에 보이게 앉아 주세요";
+        if (sub) sub.textContent = "얼굴이 잡히면 3초 카운트가 시작됩니다";
+      }
+    }
+  }
+
+  function requestBaselineCapture() {
+    if (posture.capture || posture.intent) { cancelBaselineCapture(false); return; }
+    posture.intent = true;
+    posture.intentAt = performance.now();
+    updateBaselineUI();
+    toast("📐 3초 자세 기준 잡기 — 책 보는 편한 자세로 3초만 유지해 주세요.", "");
+    if (!cam.active) startCamera();
+  }
+
+  function cancelBaselineCapture(silent) {
+    posture.intent = false;
+    posture.capture = null;
+    updateBaselineUI();
+    if (!silent) toast("자세 기준 잡기를 취소했어요.", "");
+  }
+
+  function beginBaselineCountdown(now) {
+    posture.intent = false;
+    posture.capture = { readyAt: now, samples: [] };
+    updateBaselineUI();
+    toast("📐 3초 카운트 시작 — 지금 자세를 그대로 유지해 주세요.", "");
+  }
+
+  function feedPostureFrame(m, now) {
+    const b = posture.baseline;
+    const a0 = (b && b.a0) ? b.a0 : posture.a0;
+    const pitchDeg = pitchFromAspect(m.aspect, a0);
+    if (posture.intent && !posture.capture) beginBaselineCountdown(now);
+    const c = posture.capture;
+    if (!c) return;
+    c.samples.push({ pitchDeg: pitchDeg, yaw: m.yaw, roll: m.roll, faceScale: m.faceH, aspect: m.aspect });
+    const el = now - c.readyAt;
+    const remain = Math.max(0, BASELINE_MS - el);
+    const num = $("#baselineCount");
+    if (num) num.textContent = String(Math.max(1, Math.ceil(remain / 1000)));
+    if (el >= BASELINE_MS) finishBaselineCapture();
+  }
+
+  function finishBaselineCapture() {
+    const c = posture.capture;
+    posture.capture = null;
+    if (!c || c.samples.length < 8) {
+      updateBaselineUI();
+      toast("얼굴이 충분히 잡히지 않아 기준을 저장하지 못했어요. 다시 시도해 주세요.", "warn");
+      return;
+    }
+    const avg = function (k) { return c.samples.reduce(function (a, s) { return a + s[k]; }, 0) / c.samples.length; };
+    const b = {
+      pitchDeg: Math.round(avg("pitchDeg")),
+      aspect: +avg("aspect").toFixed(4),
+      yaw: +avg("yaw").toFixed(1),
+      roll: +avg("roll").toFixed(1),
+      faceScale: +avg("faceScale").toFixed(4),
+      a0: +(posture.a0 || 1.32).toFixed(4),
+      savedAt: new Date().toISOString()
+    };
+    posture.baseline = b;
+    try { localStorage.setItem(LS_KEYS.baseline, JSON.stringify(b)); } catch (e) {}
+    updateBaselineUI();
+    toast("📐 자세 기준 저장 완료 (" + b.pitchDeg + "°) — 이 자세는 정상 순공으로 셉니다.", "");
+  }
+
+  function resetBaseline() {
+    posture.baseline = null;
+    try { localStorage.removeItem(LS_KEYS.baseline); } catch (e) {}
+    updateBaselineUI();
+    toast("자세 기준을 초기화했어요. 이제 고개 45~55° 숙임까지 기본으로 정상 판정합니다.", "");
   }
 
   function camStep(now) {
-    if (!cam.active) return;
+    if (!cam.active || cam.testPaused) return;
     const v = cam.video;
     if (!v || !v.videoWidth) return;
     if (cam.canvas.width !== v.videoWidth) {
@@ -2064,45 +2343,17 @@
         cam.blendshapes = res.faceBlendshapes && res.faceBlendshapes.length ? res.faceBlendshapes[0] : null;
         cam.noFaceSince = 0;
         const m = measureFace(cam.landmarks, cam.blendshapes);
-        // 지수 평활
-        const k = 0.35;
-        cam.smooth.yaw = lerp(cam.smooth.yaw, m.yaw, k);
-        cam.smooth.roll = lerp(cam.smooth.roll, m.roll, k);
-        cam.smooth.pitch = lerp(cam.smooth.pitch, m.pitch, k);
-        cam.smooth.near = lerp(cam.smooth.near, m.faceH, k);
-        cam.smooth.blink = lerp(cam.smooth.blink || 0, m.blink, k);
-        const r = classify(m, now);
-        if (r) {
-          // 상태 디바운스 (0.45초 유지되어야 반영)
-          if (r.state === session.state) {
-            cam.pending = null;
-          } else {
-            if (cam.pending !== r.state) { cam.pending = r.state; cam.pendingSince = now; }
-            if (now - cam.pendingSince > 450) {
-              setState(r.state, { reason: r.reason });
-              cam.pending = null;
-              if (r.reason === "neck") $("#phaseText").textContent = "고개가 앞으로 나왔어요. 턱을 살짝 당겨 보세요.";
-              else if (r.reason === "sleep") $("#phaseText").textContent = "눈 감김이 감지됐어요. 고개를 들고 심호흡 한 번!";
-              else if (r.reason === "tilt") $("#phaseText").textContent = "고개가 기울어 있어요. 정면으로 맞춰 보세요.";
-              else if (r.reason === "turn") $("#phaseText").textContent = "시선이 화면을 벗어났어요. 돌아오면 다시 셉니다.";
-              else if (r.state === "focus") $("#phaseText").textContent = "정면·바른 자세 — 순공 시간이 쌓이고 있어요.";
-            }
-          }
-        }
-        // HUD
-        $("#mPitch").textContent = Math.round(cam.smooth.pitch * 100) + "%";
-        $("#mPitch").className = cam.base && cam.smooth.pitch > cam.base.pitch + 0.055 ? "amber" : "mint";
-        $("#mYaw").textContent = Math.round(cam.smooth.yaw) + "°";
-        $("#mYaw").className = Math.abs(cam.smooth.yaw) > 30 ? "red" : "";
-        $("#mRoll").textContent = Math.round(cam.smooth.roll) + "°";
-        $("#mRoll").className = Math.abs(cam.smooth.roll) > 24 ? "amber" : "";
-        $("#mEye").textContent = Math.round((cam.smooth.blink || 0) * 100) + "%";
-        $("#mEye").className = (cam.smooth.blink || 0) > 0.55 ? "amber" : "mint";
+        processMetric(m, now);
       } else {
-        // 사람 미감지
+        // 사람 미감지 — 책을 보느라 잠깐 고개를 숙여 얼굴이 가려져도 1.5초까지는 버팁니다
         if (!cam.noFaceSince) cam.noFaceSince = now;
         cam.landmarks = null;
-        if (now - cam.noFaceSince > 1100) setState("away", { reason: "noFace" });
+        cam.blinkSince = 0;
+        if (posture.intent && now - posture.intentAt > 8000) {
+          posture.intent = false; updateBaselineUI();
+          toast("얼굴이 보이지 않아 자세 기준을 잡지 못했어요. 밝은 곳에서 얼굴이 화면에 보이게 다시 시도해 주세요.", "warn");
+        }
+        if (now - cam.noFaceSince > 1500) setState("away", { reason: "noFace" });
         $("#mPitch").textContent = "--";
         $("#mYaw").textContent = "--";
         $("#mRoll").textContent = "--";
@@ -2110,6 +2361,53 @@
       }
     }
     drawCameraOverlay(now);
+  }
+
+  /* v5: 얼굴 랜드마크 1프레임 처리 — 평활 · 판정 · 3초 기준 샘플링 · HUD */
+  function processMetric(m, now) {
+    const k = 0.35;
+    const curA0 = (posture.baseline && posture.baseline.a0) ? posture.baseline.a0 : posture.a0;
+    const rawPitch = pitchFromAspect(m.aspect, curA0);
+    cam.smooth.yaw = lerp(cam.smooth.yaw, m.yaw, k);
+    cam.smooth.roll = lerp(cam.smooth.roll, m.roll, k);
+    cam.smooth.pitch = lerp(cam.smooth.pitch || 0, rawPitch, k);
+    cam.smooth.near = lerp(cam.smooth.near, m.faceH, k);
+    cam.smooth.blink = lerp(cam.smooth.blink || 0, m.blink, k);
+
+    const r = classify(m, now);
+    if (r) {
+      feedPostureFrame(m, now);   // v5: 3초 자세 기준 잡기 샘플링
+      // 상태 디바운스 (0.45초 유지되어야 반영)
+      if (r.state === session.state) {
+        cam.pending = null;
+      } else {
+        if (cam.pending !== r.state) { cam.pending = r.state; cam.pendingSince = now; }
+        if (now - cam.pendingSince > 450) {
+          setState(r.state, { reason: r.reason });
+          cam.pending = null;
+          if (r.reason === "lie") $("#phaseText").textContent = "책상에 엎드린 자세예요. 고개를 들고 바른 자세로 돌아와 주세요.";
+          else if (r.reason === "down") $("#phaseText").textContent = "고개가 많이 숙여졌어요. 책을 조금 가까이 두고 고개를 살짝 들어 보세요.";
+          else if (r.reason === "sleep") $("#phaseText").textContent = "눈 감김이 감지됐어요. 고개를 들고 심호흡 한 번!";
+          else if (r.reason === "tilt") $("#phaseText").textContent = "고개가 기울어 있어요. 정면으로 맞춰 보세요.";
+          else if (r.reason === "turn") $("#phaseText").textContent = "시선이 화면을 벗어났어요. 돌아오면 다시 셉니다.";
+          else if (r.state === "focus") $("#phaseText").textContent = posture.baseline
+            ? "기준 자세 범위 안 — 순공 시간이 쌓이고 있어요."
+            : "책 보는 자세도 정상 — 순공 시간이 쌓이고 있어요.";
+        }
+      }
+    }
+    // HUD
+    const curLimit = posture.baseline ? Math.min(posture.baseline.pitchDeg + PITCH_BASELINE_TOL, 78) : PITCH_DEFAULT_ALLOW;
+    const yawRef = posture.baseline ? (posture.baseline.yaw || 0) : 0;
+    const rollRef = posture.baseline ? (posture.baseline.roll || 0) : 0;
+    $("#mPitch").textContent = Math.round(cam.smooth.pitch) + "°";
+    $("#mPitch").className = cam.smooth.pitch > curLimit ? "amber" : "mint";
+    $("#mYaw").textContent = Math.round(cam.smooth.yaw) + "°";
+    $("#mYaw").className = Math.abs(cam.smooth.yaw - yawRef) > YAW_LIMIT ? "red" : "";
+    $("#mRoll").textContent = Math.round(cam.smooth.roll) + "°";
+    $("#mRoll").className = Math.abs(cam.smooth.roll - rollRef) > ROLL_LIMIT ? "amber" : "";
+    $("#mEye").textContent = Math.round((cam.smooth.blink || 0) * 100) + "%";
+    $("#mEye").className = (cam.smooth.blink || 0) > BLINK_LIMIT ? "amber" : "mint";
   }
 
   function drawCameraOverlay(now) {
@@ -2282,9 +2580,9 @@
     const tail = [];
     if (s.phoneAwayCount > 0) tail.push("다른 앱 이동(폰 이탈) " + s.phoneAwayCount + "회는 앱을 닫고 '방해금지·집중 모드'를 켜 두면 절반은 줄어요");
     if (s.awayCount > 0) tail.push("자리 비움 " + s.awayCount + "회는 휴대폰을 책상 밖에 두는 것만으로 절반은 줄어요");
-    if (s.warnCount > 0) tail.push("자세 주의 " + s.warnCount + "회는 30분마다 1분 스트레칭으로 잡아 주세요");
+    if (s.warnCount > 0) tail.push("자세·졸음 주의 " + s.warnCount + "회는 고개를 살짝 들고 30분마다 1분 스트레칭으로 잡아 주세요");
     if (s.maxFocus >= 15 * 60000) tail.push("최장 순공 " + Math.floor(s.maxFocus / 60000) + "분은 좋은 페이스예요");
-    const fact = "정면 집중 비율 " + pf + "%, 순공 " + fmtKo(s.study) + ".";
+    const fact = "집중 비율 " + pf + "%, 순공 " + fmtKo(s.study) + ".";
     return head + " (" + fact + (tail.length ? " " + tail[0] + "." : "") + ")";
   }
 
@@ -2358,7 +2656,7 @@
       fmtDate(s.start) + " " + fmtTime(s.start) + " ~ " + fmtTime(s.end) + " · " + (s.mode === "demo" ? "데모 시연" : "AI 카메라"),
       "",
       "· 순공 시간: " + fmtKo(s.study) + " (" + fmtClock(s.study) + ")",
-      "  - 정면 집중 " + fmtKo(s.focus) + " + 자세·졸음 주의 " + fmtKo(s.warn),
+      "  - 집중 " + fmtKo(s.focus) + " + 자세·졸음 주의 " + fmtKo(s.warn),
       "· 총 학습 시간: " + fmtKo(s.elapsed) + " (앱 이탈 시간 제외)",
       "· 집중도 점수: " + s.score + "점 / 100점",
       "· 자세·졸음 주의: " + s.warnCount + "회",
@@ -2617,6 +2915,9 @@
   $("#devPhone").addEventListener("click", function () { setDeviceMode("phone"); });
   $("#devDesk").addEventListener("click", function () { setDeviceMode("desk"); });
   $("#btnResume").addEventListener("click", function () { resumeFromPhone(false); });
+  // v5: 3초 자세 기준 잡기 · 초기화
+  $$(".js-baseline").forEach(function (b) { b.addEventListener("click", requestBaselineCapture); });
+  $("#btnBaselineReset").addEventListener("click", resetBaseline);
   $("#btnSettings").addEventListener("click", openSettings);
   $("#btnCloseSettings").addEventListener("click", closeSettings);
   $("#settingsModal").addEventListener("click", function (e) {
@@ -2636,7 +2937,10 @@
     if (e.target === $("#modal")) { closeModal(); showIdlePoster(); }
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { closeSettings(); closeModal(); showIdlePoster(); }
+    if (e.key === "Escape") {
+      if (posture.capture || posture.intent) cancelBaselineCapture(true);
+      closeSettings(); closeModal(); showIdlePoster();
+    }
   });
   $("#chkSound").addEventListener("change", function () {
     if (this.checked) { toast("알림음 켜짐 — 주의·이탈로 바뀔 때 부드럽게 알려드려요.", ""); beep("warn"); }
@@ -2666,11 +2970,28 @@
   applyDeviceModeUI();
   updateShareBtn();
   refreshSendBoxIdle();
+  updateBaselineUI();
   applyStateUI(null);
   updateHUD();
   $("#canvas").width = DEMO_W;
   $("#canvas").height = DEMO_H;
   window.__sgRedrawSpark = drawSpark;
+  window.__sgVersion = "5.0";
+  // 검수·디버그용 훅 (v5 자세 판정 · 기준 잡기)
+  window.__sgTest = {
+    version: "5.0",
+    posture: posture,
+    cam: cam,
+    session: session,
+    pitchFromAspect: pitchFromAspect,
+    classify: classify,
+    pauseCamera: function (v) { cam.testPaused = !!v; },
+    feed: function (sample) {
+      const m = Object.assign({ yaw: 0, roll: 0, faceH: 0.42, faceW: 0.3, centerY: 0.5, blink: 0.05 }, sample || {});
+      if (m.aspect == null) m.aspect = m.faceH / m.faceW;
+      processMetric(m, performance.now());
+    }
+  };
   requestAnimationFrame(frame);
 })();
 </script>
@@ -2684,7 +3005,7 @@
 </script>
 <script>
 (function () {
-  /* v4: 시간대 자동 테마(낮 06:00~18:59 라이트 ☀️ · 밤 19:00~05:59 다크 🌙) + 수동 전환 + 개인정보 안내 팝오버
+  /* v5: 시간대 자동 테마(낮 06:00~18:59 라이트 ☀️ · 밤 19:00~05:59 다크 🌙) + 수동 전환 + 개인정보 안내 팝오버
      저장값 sungong.theme: 없음/'auto' = 자동 · 'light'/'dark' = 수동 고정
      버튼 클릭: 자동 → 반대 테마(수동 고정) → 다른 테마(수동) → 자동 순환 · 길게 누르면 바로 자동 복귀 */
   var KEY = "sungong.theme";
@@ -2725,7 +3046,7 @@
       btn.setAttribute("data-mode", mode);
     }
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", dark ? "#0b1220" : "#f6f8fc");
+    if (m) m.setAttribute("content", dark ? "#080c14" : "#f7f8fc");
     try { if (window.__sgRedrawSpark) window.__sgRedrawSpark(); } catch (e) {}
   }
 
