@@ -315,22 +315,42 @@
   .mode-seg{flex:0 0 auto;width:auto;border-radius:14px}
   .mode-seg button{flex:0 0 auto;padding:8px 13px;font-size:12.5px;border-radius:10px}
 
-  /* ── stage card (콤팩트 카메라 프리뷰) ── */
-  .stage-card{padding:18px}
+  /* ── stage card (카메라 프리뷰 — v6: 영상 영역 대폭 확대) ── */
+  .stage-card{padding:18px;scroll-margin-top:10px}
   .stage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
   .stage-head .title{font-size:15px;font-weight:800;letter-spacing:-.2px;color:var(--text)}
   .stage-head .sub{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
   .stage{
-    position:relative;border-radius:20px;overflow:hidden;
+    position:relative;border-radius:20px;overflow:hidden;width:100%;
     background:linear-gradient(160deg,#131f33,#0b1322);
-    border:1px solid var(--line);aspect-ratio:16 / 10;isolation:isolate;
+    border:1px solid var(--line);aspect-ratio:5 / 4;min-height:420px;isolation:isolate;
   }
-  @media (max-width:920px){ .stage{aspect-ratio:4 / 3} }
+  /* v6: 모바일에서는 카드 여백을 줄이고 세로형(3:4) 스테이지로 카메라 영상을 크게 */
+  @media (max-width:920px){
+    .stage-card{padding:14px 12px}
+    .stage-head{padding:0 2px}
+    .stage{aspect-ratio:4 / 3;min-height:380px}
+  }
   .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   .stage video{object-fit:cover;background:#0b1322}
   .stage canvas{object-fit:cover}
   .mirror{transform:scaleX(-1)}
   .stage[data-mode="demo"] .stage-video{opacity:0}
+
+  /* v6: 크게 보기 — 네이티브 전체화면 + Fullscreen API 미지원 브라우저(iOS Safari 등)용 확대 모드 */
+  .stage:fullscreen,.stage:-webkit-full-screen,.stage.zoom-mode{
+    position:fixed;inset:0;z-index:90;width:100vw;height:100vh;height:100dvh;
+    aspect-ratio:auto;min-height:0;max-height:none;border:0;border-radius:0;background:#05080f;
+  }
+  body.zoom-lock{overflow:hidden}
+  .zoom-exit{
+    display:none;position:absolute;z-index:7;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));
+    align-items:center;gap:6px;padding:10px 16px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.22);background:rgba(15,23,42,.78);color:#f8fafc;
+    font-size:13px;font-weight:800;letter-spacing:-.1px;font-family:inherit;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  .stage:fullscreen .zoom-exit,.stage:-webkit-full-screen .zoom-exit,.stage.zoom-mode .zoom-exit{display:inline-flex}
 
   .hud{position:absolute;z-index:3;display:flex;gap:7px;align-items:center;pointer-events:none}
   .hud-top{top:10px;left:10px;right:10px;justify-content:space-between;flex-wrap:wrap}
@@ -629,12 +649,12 @@
     .segmented button{padding:8px 6px;border-radius:11px}
     .segmented .dt b{font-size:12px}
     .segmented .dt i{font-size:9.5px}
-    .stage-card{padding:14px}
-    .stage-head{margin-bottom:10px}
+    .stage-card{padding:12px 10px 14px}
+    .stage-head{padding:0 4px;margin-bottom:10px}
     .stage-head .title{font-size:14px}
     .stage-head .sub{font-size:10.5px}
     .mode-seg button{padding:7px 10px;font-size:11.5px}
-    .stage{border-radius:16px}
+    .stage{border-radius:16px;aspect-ratio:3 / 4;min-height:380px}
     .posture-row{gap:6px;margin-top:10px}
     .kv{padding:7px 8px;border-radius:12px}
     .kv b{font-size:9.5px}
@@ -798,6 +818,9 @@
             <div class="bo-txt" id="baselineMsg">책 보는 편한 자세로 유지하세요</div>
             <div class="bo-sub" id="baselineSub">3초 동안 이 자세를 기준으로 저장합니다</div>
           </div>
+
+          <!-- v6: 확대 화면에서 나가기 -->
+          <button class="zoom-exit" id="btnZoomExit" type="button" aria-label="확대 화면 닫기">✕ 닫기</button>
         </div>
 
         <div class="posture-row" aria-label="실시간 자세 수치">
@@ -821,7 +844,7 @@
           </label>
           <span class="grow"></span>
           <button class="btn ghost sm js-baseline" id="btnBaseline2" type="button" title="지금 책 보는 자세를 3초 동안 기준으로 저장">📐 3초 기준 잡기</button>
-          <button class="btn ghost sm" id="btnFullscreen" type="button">크게 보기</button>
+          <button class="btn ghost sm" id="btnFullscreen" type="button" aria-pressed="false" aria-label="카메라 화면 크게 보기">크게 보기</button>
         </div>
       </section>
     </div>
@@ -862,7 +885,7 @@
   </main>
 
   <footer class="foot-note">
-    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v5.0 — AI 공부자세 &amp; 순공 코치<br>
+    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v6.0 — AI 공부자세 &amp; 순공 코치<br>
     자세 판정은 참고용입니다. 절대 평가가 아니라 ‘집중을 되찾는 신호’로만 사용하세요.
   </footer>
 </div>
@@ -1587,6 +1610,7 @@
     $("#phaseTag").textContent = "데모";
     $("#phaseText").textContent = "가상 학생으로 집중→주의→이탈 시나리오를 재생합니다.";
     toast("데모 모드 시작 — 카메라 없이 전체 기능을 체험할 수 있어요.", "");
+    focusStageIfNeeded();
   }
 
   function stopDemo() {
@@ -1995,6 +2019,20 @@
     throw lastErr || new Error("vision_load_failed");
   }
 
+  /* v6: 모바일에서 '공부 시작'을 누르면 카메라 영역(.stage-card)이 화면에 잘 보이도록 부드럽게 스크롤 */
+  function focusStageIfNeeded() {
+    if (!window.matchMedia || !window.matchMedia("(max-width: 920px)").matches) return;
+    const card = document.querySelector(".stage-card");
+    const stage = $("#stage");
+    if (!card || !stage) return;
+    const r = stage.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const visible = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+    if (r.height > 0 && visible / r.height >= 0.75) return;   // 이미 충분히 보이면 그대로
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
   async function startCamera() {
     if (cam.active || cam.starting) return;
     cam.starting = true;
@@ -2013,6 +2051,7 @@
     $("#sourceText").textContent = "모델 로딩 중…";
     $("#phaseTag").textContent = "준비";
     $("#phaseText").textContent = "AI 얼굴 분석 모델을 불러오고 있습니다…";
+    focusStageIfNeeded();
 
     // 1) 모델
     if (!cam.landmarker) {
@@ -2891,6 +2930,56 @@
   }
 
   /* ═══════════════════════════════════════════════
+     v6: 크게 보기(전체화면 / 확대 뷰)
+     - Fullscreen API 지원 브라우저: #stage 네이티브 전체화면
+     - 미지원(iOS Safari 등) 또는 요청 거부 시: .zoom-mode 고정 오버레이로 확대
+     ═══════════════════════════════════════════════ */
+  let zoomFallback = false;
+  function isStageZoomed() {
+    return document.fullscreenElement === $("#stage") || document.webkitFullscreenElement === $("#stage") || zoomFallback;
+  }
+  function syncZoomUI() {
+    const on = isStageZoomed();
+    const btn = $("#btnFullscreen");
+    if (btn) {
+      btn.textContent = on ? "닫기" : "크게 보기";
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", on ? "확대 화면 닫기" : "카메라 화면 크게 보기");
+    }
+    document.body.classList.toggle("zoom-lock", on);
+  }
+  function enterZoomFallback() {
+    zoomFallback = true;
+    $("#stage").classList.add("zoom-mode");
+    syncZoomUI();
+  }
+  function exitZoom() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      if (document.exitFullscreen) { const p = document.exitFullscreen(); if (p && p.catch) p.catch(function () {}); }
+      else if (document.webkitExitFullscreen) { try { document.webkitExitFullscreen(); } catch (e) {} }
+    }
+    if (zoomFallback) {
+      zoomFallback = false;
+      $("#stage").classList.remove("zoom-mode");
+    }
+    syncZoomUI();
+  }
+  function toggleZoom() {
+    if (isStageZoomed()) { exitZoom(); return; }
+    const el = $("#stage");
+    zoomFallback = false;
+    if (el.requestFullscreen) {
+      let p;
+      try { p = el.requestFullscreen(); } catch (e) { enterZoomFallback(); return; }
+      if (p && p.catch) p.catch(function () { if (!isStageZoomed()) enterZoomFallback(); });
+    } else if (el.webkitRequestFullscreen) {
+      try { el.webkitRequestFullscreen(); } catch (e) { enterZoomFallback(); }
+    } else {
+      enterZoomFallback();
+    }
+  }
+
+  /* ═══════════════════════════════════════════════
      8. 이벤트 바인딩
      ═══════════════════════════════════════════════ */
   $("#btnStartCam").addEventListener("click", function () { startCamera(); });
@@ -2939,20 +3028,18 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       if (posture.capture || posture.intent) cancelBaselineCapture(true);
+      if (isStageZoomed()) { exitZoom(); return; }
       closeSettings(); closeModal(); showIdlePoster();
     }
   });
   $("#chkSound").addEventListener("change", function () {
     if (this.checked) { toast("알림음 켜짐 — 주의·이탈로 바뀔 때 부드럽게 알려드려요.", ""); beep("warn"); }
   });
-  $("#btnFullscreen").addEventListener("click", function () {
-    const el = $("#stage");
-    if (!document.fullscreenElement) {
-      if (el.requestFullscreen) el.requestFullscreen();
-    } else if (document.exitFullscreen) {
-      document.exitFullscreen();
-    }
-  });
+  // v6: 크게 보기 — 전체화면/확대 뷰 토글 + 상태 동기화
+  $("#btnFullscreen").addEventListener("click", toggleZoom);
+  $("#btnZoomExit").addEventListener("click", exitZoom);
+  document.addEventListener("fullscreenchange", syncZoomUI);
+  document.addEventListener("webkitfullscreenchange", syncZoomUI);
   window.addEventListener("beforeunload", function () {
     if (cam.stream) cam.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
   });
@@ -2976,15 +3063,16 @@
   $("#canvas").width = DEMO_W;
   $("#canvas").height = DEMO_H;
   window.__sgRedrawSpark = drawSpark;
-  window.__sgVersion = "5.0";
-  // 검수·디버그용 훅 (v5 자세 판정 · 기준 잡기)
+  window.__sgVersion = "6.0";
+  // 검수·디버그용 훅 (v5 자세 판정 · 기준 잡기 / v6 확대 뷰)
   window.__sgTest = {
-    version: "5.0",
+    version: "6.0",
     posture: posture,
     cam: cam,
     session: session,
     pitchFromAspect: pitchFromAspect,
     classify: classify,
+    isZoomed: isStageZoomed,
     pauseCamera: function (v) { cam.testPaused = !!v; },
     feed: function (sample) {
       const m = Object.assign({ yaw: 0, roll: 0, faceH: 0.42, faceW: 0.3, centerY: 0.5, blink: 0.05 }, sample || {});
