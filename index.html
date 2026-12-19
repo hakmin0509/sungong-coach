@@ -14,7 +14,16 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>
-  try { if (localStorage.getItem("sungong.theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  /* v4: 시간대 자동 테마 — 낮(06:00~18:59) 라이트 · 밤(19:00~05:59) 다크. 저장값이 'light'/'dark'면 수동 고정 */
+  (function () {
+    var m = "auto";
+    try { m = localStorage.getItem("sungong.theme") || "auto"; } catch (e) {}
+    if (m !== "light" && m !== "dark") m = "auto";
+    var h = new Date().getHours();
+    var dark = m === "auto" ? (h >= 19 || h < 6) : m === "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme-mode", m);
+  })();
 </script>
 <style>
   :root{
@@ -162,6 +171,14 @@
     box-shadow:var(--shadow-sm);transition:.16s ease;
   }
   .icon-btn:hover{border-color:var(--line-2);transform:translateY(-1px)}
+  /* 시간대 자동 테마 버튼: 아이콘 옆 작은 '자동/수동' 배지 */
+  .theme-btn{position:relative}
+  .theme-badge{
+    position:absolute;right:-6px;bottom:-5px;padding:2px 4px;border-radius:999px;
+    background:var(--indigo);color:var(--surface);font-size:8px;font-weight:800;line-height:1;letter-spacing:-.2px;
+    box-shadow:0 0 0 2px var(--surface);pointer-events:none;white-space:nowrap;
+  }
+  .theme-badge.manual{background:var(--muted)}
   .settings-btn{width:auto;border-radius:999px;padding:0 14px;gap:6px;font-size:13px;font-weight:700}
   .settings-btn .lbl{white-space:nowrap}
 
@@ -591,7 +608,7 @@
     </div>
     <div class="spacer"></div>
     <div class="clock" id="clock">--:--</div>
-    <button class="icon-btn" id="btnTheme" type="button" aria-label="다크 모드로 전환" title="다크 모드로 전환">🌙</button>
+    <button class="icon-btn theme-btn" id="btnTheme" type="button" aria-label="테마 자동 (낮) — 누르면 수동 테마로 전환" title="테마 자동 (낮) — 누르면 수동 테마로 전환"><span class="theme-ic" id="themeIcon" aria-hidden="true">☀️</span><span class="theme-badge" id="themeBadge" aria-hidden="true">자동</span></button>
     <button class="icon-btn settings-btn" id="btnSettings" type="button" aria-haspopup="dialog" aria-label="자동 전송 설정" title="자동 전송 설정">⚙️<span class="lbl">자동 전송 설정</span></button>
   </header>
 
@@ -2667,35 +2684,103 @@
 </script>
 <script>
 (function () {
-  /* v3: 테마 전환(라이트 기본 · 다크 저장) + 개인정보 안내 팝오버 */
+  /* v4: 시간대 자동 테마(낮 06:00~18:59 라이트 ☀️ · 밤 19:00~05:59 다크 🌙) + 수동 전환 + 개인정보 안내 팝오버
+     저장값 sungong.theme: 없음/'auto' = 자동 · 'light'/'dark' = 수동 고정
+     버튼 클릭: 자동 → 반대 테마(수동 고정) → 다른 테마(수동) → 자동 순환 · 길게 누르면 바로 자동 복귀 */
   var KEY = "sungong.theme";
+  var DAY_START = 6;    // 06:00 낮 시작
+  var NIGHT_START = 19; // 19:00 밤 시작
   var root = document.documentElement;
   var btn = document.getElementById("btnTheme");
+  var iconEl = document.getElementById("themeIcon");
+  var badgeEl = document.getElementById("themeBadge");
+  var mode = "auto";
 
-  function applyTheme(mode) {
-    var dark = mode === "dark";
+  function normalizeMode(v) { return v === "light" || v === "dark" ? v : "auto"; }
+  function isNight() {
+    var h = new Date().getHours();
+    return h >= NIGHT_START || h < DAY_START;
+  }
+  function effectiveDark() { return mode === "auto" ? isNight() : mode === "dark"; }
+  function saveMode() {
+    try { localStorage.setItem(KEY, mode); } catch (e) {}
+  }
+
+  function applyTheme() {
+    var dark = effectiveDark();
     root.setAttribute("data-theme", dark ? "dark" : "light");
+    root.setAttribute("data-theme-mode", mode);
+    if (iconEl) iconEl.textContent = dark ? "🌙" : "☀️";
+    if (badgeEl) {
+      badgeEl.textContent = mode === "auto" ? "자동" : "수동";
+      badgeEl.className = "theme-badge" + (mode === "auto" ? "" : " manual");
+    }
     if (btn) {
-      btn.textContent = dark ? "☀️" : "🌙";
-      btn.setAttribute("aria-label", dark ? "라이트 모드로 전환" : "다크 모드로 전환");
-      btn.setAttribute("title", dark ? "라이트 모드로 전환" : "다크 모드로 전환");
+      var state = mode === "auto" ? ("자동 · " + (dark ? "밤" : "낮")) : ("수동 고정 · " + (dark ? "다크" : "라이트"));
+      var help = mode === "auto"
+        ? "누르면 수동 테마로 전환"
+        : "누르면 테마 변경 · 길게 누르면 자동 복귀";
+      btn.setAttribute("aria-label", "테마 " + state + " — " + help);
+      btn.setAttribute("title", "테마 " + state + " — " + help);
+      btn.setAttribute("data-mode", mode);
     }
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute("content", dark ? "#0b1220" : "#f6f8fc");
     try { if (window.__sgRedrawSpark) window.__sgRedrawSpark(); } catch (e) {}
   }
 
-  var saved = "light";
-  try { saved = localStorage.getItem(KEY) === "dark" ? "dark" : "light"; } catch (e) {}
-  applyTheme(saved);
+  function setMode(next) {
+    mode = normalizeMode(next);
+    saveMode();
+    applyTheme();
+  }
+
+  try { mode = normalizeMode(localStorage.getItem(KEY)); } catch (e) {}
+  applyTheme();
 
   if (btn) {
+    // 클릭: 자동 → 반대 테마(수동 고정) → 다른 테마(수동) → 자동 순환
     btn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      try { localStorage.setItem(KEY, next); } catch (e) {}
-      applyTheme(next);
+      if (btn.__sgLongPress) { btn.__sgLongPress = false; return; }
+      var next;
+      if (mode === "auto") next = effectiveDark() ? "light" : "dark";   // 자동 → 반대 테마(수동 고정)
+      else if (mode === "dark") next = isNight() ? "auto" : "light";     // 밤: 다크 → 자동 · 낮: 다크 → 라이트
+      else next = isNight() ? "dark" : "auto";                           // 밤: 라이트 → 다크 · 낮: 라이트 → 자동
+      setMode(next);
     });
+    // 길게 누르기(0.55초): 언제든 시간대 자동 전환으로 복귀
+    var holdTimer = 0;
+    function startHold() {
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(function () {
+        btn.__sgLongPress = true;
+        if (mode !== "auto") setMode("auto");
+      }, 550);
+    }
+    function cancelHold() { clearTimeout(holdTimer); }
+    btn.addEventListener("pointerdown", startHold);
+    btn.addEventListener("pointerup", cancelHold);
+    btn.addEventListener("pointerleave", cancelHold);
+    btn.addEventListener("pointercancel", cancelHold);
+    btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   }
+
+  // 실행 중에도 1분마다 시각 확인 — 자동 상태면 06:00 / 19:00 경계에서 자동 전환
+  setInterval(function () {
+    if (mode === "auto") applyTheme();
+  }, 60000);
+  // 백그라운드에 있다가 돌아왔을 때도 즉시 확인
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && mode === "auto") applyTheme();
+  });
+
+  // 테스트·디버그용 상태 조회
+  window.__sgTheme = {
+    getMode: function () { return mode; },
+    getEffective: function () { return effectiveDark() ? "dark" : "light"; },
+    isNight: isNight,
+    refresh: applyTheme
+  };
 
   var chip = document.getElementById("privacyChip");
   var pop = document.getElementById("privacyPop");
