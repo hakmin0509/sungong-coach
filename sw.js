@@ -1,0 +1,64 @@
+/* 순공코치 PWA 서비스워커 — 앱 껍데기(HTML·매니페스트·아이콘)만 오프라인 캐시.
+   카메라 AI 모델(CDN)·텔레그램 전송(api.telegram.org)은 캐시하지 않고 그대로 네트워크로 보냅니다. */
+const CACHE_NAME = "sungong-coach-v2";
+const PRECACHE = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon-192.png",
+  "./icon-512.png"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+
+  let url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  // 다른 출처(MediaPipe CDN, 텔레그램 API 등)는 서비스워커가 가로채지 않음
+  if (url.origin !== self.location.origin) return;
+
+  // 화면 이동(navigation): 네트워크 우선, 실패하면 캐시된 index.html
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
+          return res;
+        })
+        .catch(() => caches.match("./index.html").then((hit) => hit || caches.match("./")))
+    );
+    return;
+  }
+
+  // 같은 출처 정적 자산: 캐시 우선, 없으면 네트워크 후 캐시 저장
+  event.respondWith(
+    caches.match(req).then((hit) => {
+      if (hit) return hit;
+      return fetch(req).then((res) => {
+        if (res && res.ok && res.type === "basic") {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      });
+    })
+  );
+});

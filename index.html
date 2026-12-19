@@ -1,0 +1,2466 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>순공코치 · 입시 마인드코치 AI 공부자세 &amp; 순공 코치</title>
+<meta name="description" content="순공코치 · 입시 마인드코치 AI 공부자세 &amp; 순공 코치 - 카메라 자세 분석과 앱 이탈 감지로 진짜 공부한 시간만 셉니다. 공부 종료 시 리포트를 텔레그램으로 자동 전송하고, 영상은 기기 밖으로 나가지 않습니다.">
+<meta name="theme-color" content="#070d18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="순공코치">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --bg:#070d18;
+    --bg2:#0a1424;
+    --panel:#0f1c30;
+    --panel2:#12233a;
+    --line:#1e3350;
+    --line2:#2a4667;
+    --mint:#37e3ae;
+    --mint2:#15b98c;
+    --mint-soft:rgba(55,227,174,.12);
+    --amber:#ffb648;
+    --amber-soft:rgba(255,182,72,.12);
+    --red:#ff6272;
+    --red-soft:rgba(255,98,114,.12);
+    --text:#e9f2fb;
+    --muted:#8ba4c0;
+    --muted2:#5c7695;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(1100px 620px at 12% -8%, rgba(55,227,174,.10), transparent 62%),
+      radial-gradient(900px 560px at 96% 4%, rgba(60,120,255,.13), transparent 60%),
+      linear-gradient(180deg,#070d18 0%,#08111e 42%,#060b14 100%);
+    color:var(--text);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(rgba(120,170,230,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,230,.045) 1px,transparent 1px);
+    background-size:52px 52px;
+    mask-image:radial-gradient(circle at 50% 12%,#000 0%,transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 12%,#000 0%,transparent 78%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:16px 16px 46px}
+
+  /* ── header ── */
+  header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 2px 14px}
+  .logo{
+    width:44px;height:44px;border-radius:13px;flex:0 0 auto;
+    background:linear-gradient(150deg,var(--mint) 0%,#1f9d8f 55%,#1b6ecb 100%);
+    display:grid;place-items:center;font-size:21px;
+    box-shadow:0 10px 26px rgba(55,227,174,.22), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .brand-txt{min-width:0}
+  .brand-txt h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.3px;line-height:1.25}
+  .brand-txt h1 span{color:var(--mint)}
+  .brand-txt p{margin:3px 0 0;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.2px}
+  .spacer{flex:1 1 auto}
+  .clock{font-size:12px;color:var(--muted2);font-weight:700;font-variant-numeric:tabular-nums;text-align:right;line-height:1.5}
+
+  .privacy{
+    display:flex;align-items:center;gap:9px;
+    background:linear-gradient(90deg,rgba(55,227,174,.13),rgba(55,227,174,.04));
+    border:1px solid rgba(55,227,174,.28);
+    border-radius:14px;padding:11px 14px;margin:0 0 16px;
+    font-size:12.5px;font-weight:700;color:#bdf4e2;line-height:1.45;
+  }
+  .privacy .lock{font-size:15px;line-height:1}
+  .privacy small{display:block;margin-top:3px;font-weight:600;color:#7fc9b4;font-size:11.5px}
+
+  /* ── layout ── */
+  main.grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:16px;align-items:start}
+  @media (max-width:900px){ main.grid{grid-template-columns:1fr;gap:14px} }
+
+  .card{
+    background:linear-gradient(180deg,rgba(17,32,52,.96),rgba(11,21,35,.96));
+    border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 18px 40px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.03);
+  }
+
+  /* ── stage ── */
+  .stage-card{padding:14px}
+  .mode-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .mode-btn{
+    flex:1 1 0;min-width:130px;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    padding:11px 12px;border-radius:12px;cursor:pointer;
+    background:rgba(11,22,37,.9);border:1px solid var(--line);
+    color:var(--muted);font-size:13px;font-weight:800;font-family:inherit;
+    transition:.18s ease;
+  }
+  .mode-btn:hover{border-color:var(--line2);color:#cfe2f6}
+  .mode-btn.on{
+    background:linear-gradient(180deg,rgba(55,227,174,.20),rgba(55,227,174,.07));
+    border-color:rgba(55,227,174,.55);color:#d8fff2;
+    box-shadow:0 0 0 1px rgba(55,227,174,.16), 0 8px 22px rgba(55,227,174,.13);
+  }
+  .stage{
+    position:relative;border-radius:15px;overflow:hidden;
+    background:radial-gradient(120% 92% at 50% 0%,#122741 0%,#0a1524 58%,#070f1b 100%);
+    border:1px solid var(--line);
+    aspect-ratio:4 / 3;
+    isolation:isolate;
+  }
+  @media (max-width:900px){ .stage{aspect-ratio:3 / 3.42} .stage[data-state="idle"]{aspect-ratio:1 / 1.02} }
+  .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .stage video{object-fit:cover;background:#060c15}
+  .stage canvas{object-fit:cover}
+  .mirror{transform:scaleX(-1)}
+  .stage[data-mode="demo"] .stage-video{opacity:0}
+
+  .hud{position:absolute;z-index:3;display:flex;gap:7px;align-items:center;pointer-events:none}
+  .hud-top{top:10px;left:10px;right:10px;justify-content:space-between;flex-wrap:wrap}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 11px;border-radius:999px;
+    background:rgba(6,13,23,.74);border:1px solid var(--line2);
+    font-size:11.5px;font-weight:800;color:#cfe2f6;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    white-space:nowrap;
+  }
+  .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 9px var(--mint)}
+  .chip .dot.pulse{animation:pulse 1.5s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+  .chip .mono{font-variant-numeric:tabular-nums;letter-spacing:.2px}
+
+  .stage[data-state="focus"] .state-chip{border-color:rgba(55,227,174,.55);color:#c9ffef;background:rgba(9,38,32,.80)}
+  .stage[data-state="warn"] .state-chip{border-color:rgba(255,182,72,.6);color:#ffe3b8;background:rgba(46,31,10,.82)}
+  .stage[data-state="warn"] .state-chip .dot{background:var(--amber);box-shadow:0 0 9px var(--amber)}
+  .stage[data-state="away"] .state-chip{border-color:rgba(255,98,114,.6);color:#ffc9cf;background:rgba(48,12,18,.82)}
+  .stage[data-state="away"] .state-chip .dot{background:var(--red);box-shadow:0 0 9px var(--red)}
+  .stage[data-state="idle"] .state-chip .dot{background:var(--muted2);box-shadow:none}
+
+  .hud-bottom{bottom:10px;left:10px;right:10px;gap:6px;flex-wrap:wrap}
+  .kv{
+    flex:1 1 0;min-width:74px;
+    background:rgba(6,13,23,.70);border:1px solid rgba(42,70,103,.85);border-radius:11px;
+    padding:6px 9px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .kv b{display:block;font-size:9.5px;font-weight:800;color:var(--muted2);letter-spacing:.4px}
+  .kv i{display:block;font-style:normal;font-size:13px;font-weight:800;color:#dcebfa;font-variant-numeric:tabular-nums;margin-top:2px}
+  .kv i.amber{color:var(--amber)} .kv i.red{color:var(--red)} .kv i.mint{color:var(--mint)}
+
+  /* idle poster */
+  .poster{
+    position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:54px 18px 84px;
+    background:radial-gradient(80% 70% at 50% 32%,rgba(19,44,70,.92),rgba(7,14,24,.96));
+    transition:opacity .25s ease;
+  }
+  .stage[data-state="idle"] .hud-bottom{display:none}
+  .stage[data-state="idle"] .poster{padding-bottom:26px}
+  .poster.hide{opacity:0;pointer-events:none}
+  .poster .ic{font-size:32px;margin-bottom:6px;filter:drop-shadow(0 6px 18px rgba(55,227,174,.5))}
+  .poster h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.3px}
+  .poster p{margin:7px 0 13px;font-size:12px;color:var(--muted);line-height:1.55;max-width:330px;font-weight:600}
+  .poster .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .poster .btn{padding:10px 14px;font-size:12.5px}
+  @media (max-width:560px){
+    .poster{padding:44px 14px 78px}
+    .poster p br{display:none}
+    .poster .btns{flex-direction:column;width:100%;max-width:290px}
+    .poster .btns .btn{width:100%}
+    .hud-bottom{gap:5px;bottom:8px;left:8px;right:8px}
+    .kv{min-width:0;flex:1 1 0;padding:5px 6px}
+    .kv b{font-size:8.5px;letter-spacing:.2px}
+    .kv i{font-size:11.5px;margin-top:1px}
+    .stage-actions{gap:6px;margin-top:9px}
+    .stage-actions .btn.sm{padding:7px 9px;font-size:11.5px}
+    .toggle{padding:6px 9px;font-size:11px;gap:5px}
+    .chip{font-size:10.5px;padding:5px 9px}
+  }
+
+  button{font-family:inherit}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    border-radius:12px;padding:12px 16px;border:1px solid var(--line2);
+    background:rgba(17,32,52,.95);color:#dbe9f8;font-size:13px;font-weight:800;cursor:pointer;
+    transition:.16s ease;
+  }
+  .btn:hover{border-color:#3a5d84;transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .btn.primary{
+    background:linear-gradient(180deg,#3ff0bb,#12b489);border-color:#2ee0ad;color:#04231c;
+    box-shadow:0 10px 26px rgba(55,227,174,.28);
+  }
+  .btn.primary:hover{box-shadow:0 14px 30px rgba(55,227,174,.36)}
+  .btn.ghost{background:rgba(11,22,37,.75)}
+  .btn.danger{border-color:rgba(255,98,114,.5);color:#ffc9cf;background:rgba(48,14,20,.75)}
+  .btn.sm{padding:8px 12px;font-size:12px;border-radius:10px;gap:5px}
+
+  .stage-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap;align-items:center}
+  .stage-actions .grow{flex:1 1 auto}
+  .toggle{
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+    padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(11,22,37,.7);
+    font-size:12px;font-weight:700;color:var(--muted);user-select:none;
+  }
+  .toggle input{appearance:none;-webkit-appearance:none;width:32px;height:18px;border-radius:999px;background:#22364f;position:relative;transition:.2s;cursor:pointer;margin:0}
+  .toggle input:checked{background:var(--mint2)}
+  .toggle input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#8ba4c0;transition:.2s}
+  .toggle input:checked::after{left:16px;background:#eafff9}
+
+  .phase-line{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--muted);font-weight:700;min-height:17px}
+  .phase-line .tag{padding:3px 8px;border-radius:7px;background:rgba(55,227,174,.12);color:#a9f3dd;border:1px solid rgba(55,227,174,.25);font-size:11px}
+
+  /* blocker */
+  .blocker{
+    position:absolute;inset:0;z-index:5;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    padding:22px 18px;background:rgba(6,13,23,.94);backdrop-filter:blur(6px);
+  }
+  .blocker.show{display:flex}
+  .blocker .ic{font-size:30px;margin-bottom:8px}
+  .blocker h3{margin:0 0 6px;font-size:15px;font-weight:800}
+  .blocker p{margin:0 0 15px;font-size:12.5px;color:var(--muted);line-height:1.6;max-width:340px;font-weight:600}
+  .blocker .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+
+  /* ── right column ── */
+  .side{display:flex;flex-direction:column;gap:13px}
+  .hero-metric{
+    padding:16px;
+    background:linear-gradient(160deg,rgba(20,58,52,.85),rgba(11,26,40,.94) 62%);
+    border:1px solid rgba(55,227,174,.30);border-radius:var(--radius);
+    box-shadow:0 18px 40px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .hero-metric .k{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#9be6d1;letter-spacing:.3px}
+  .hero-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 9px var(--mint);display:inline-block;flex:0 0 auto}
+  .hero-pill{margin-left:auto;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(6,13,23,.5);border:1px solid rgba(55,227,174,.35);color:#9be6d1}
+  .hero-pill.warn{border-color:rgba(255,182,72,.5);color:#ffd79a;background:rgba(46,31,10,.5)}
+  .hero-pill.away{border-color:rgba(255,98,114,.5);color:#ffc0c7;background:rgba(48,12,18,.5)}
+  .hero-metric .v{font-size:46px;font-weight:800;letter-spacing:-1px;line-height:1.05;margin:6px 0 2px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";color:#f2fffb;text-shadow:0 0 26px rgba(55,227,174,.35)}
+  .hero-metric .v.paused{color:#a9bed6;text-shadow:none}
+  .hero-metric .sub{font-size:11.5px;font-weight:700;color:#7fc9b4}
+  .hero-metric .sub b{color:#d8fff2}
+
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .metric{padding:12px 13px;border-radius:14px;background:linear-gradient(180deg,rgba(18,33,54,.95),rgba(11,21,35,.95));border:1px solid var(--line)}
+  .metric .k{font-size:11px;font-weight:800;color:var(--muted2);letter-spacing:.3px}
+  .metric .v{font-size:22px;font-weight:800;margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+  .metric .v small{font-size:11.5px;font-weight:800;color:var(--muted2);margin-left:3px;letter-spacing:0}
+  .metric.warn .v{color:var(--amber)} .metric.away .v{color:var(--red)} .metric.mint .v{color:var(--mint)}
+
+  .score-card{display:flex;align-items:center;gap:14px;padding:13px;border-radius:14px;background:linear-gradient(180deg,rgba(18,33,54,.95),rgba(11,21,35,.95));border:1px solid var(--line)}
+  .ring{position:relative;width:80px;height:80px;flex:0 0 auto}
+  .ring svg{transform:rotate(-90deg);display:block}
+  .ring .num{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+  .score-card .txt{min-width:0}
+  .score-card .txt b{display:block;font-size:12.5px;font-weight:800;color:#dbe9f8}
+  .score-card .txt span{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:3px;line-height:1.5}
+
+  .tl-card{padding:13px 14px;border-radius:14px;background:linear-gradient(180deg,rgba(18,33,54,.95),rgba(11,21,35,.95));border:1px solid var(--line)}
+  .tl-card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px}
+  .tl-card .hd b{font-size:12.5px;font-weight:800}
+  .tl-card .hd span{font-size:11px;font-weight:800;color:var(--muted2);font-variant-numeric:tabular-nums}
+  .tl{display:flex;height:13px;border-radius:7px;overflow:hidden;background:#0a1524;border:1px solid #17293f}
+  .tl .seg{height:100%;transition:width .35s linear}
+  .tl .seg.focus{background:linear-gradient(180deg,#4bf0c0,#1dbf93)}
+  .tl .seg.warn{background:linear-gradient(180deg,#ffc46a,#e09a2c)}
+  .tl .seg.away{background:linear-gradient(180deg,#ff7b88,#d93b4c)}
+  .legend{display:flex;gap:12px;margin-top:9px;flex-wrap:wrap}
+  .legend span{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--muted)}
+  .legend i{width:8px;height:8px;border-radius:2.5px;display:inline-block}
+  .legend i.f{background:#2cd7a6} .legend i.w{background:var(--amber)} .legend i.a{background:var(--red)}
+  .spark{width:100%;height:52px;display:block;margin-top:10px;border-radius:9px;background:rgba(6,13,23,.55);border:1px solid #16273d}
+
+  .end-row{display:flex;gap:8px}
+  .end-row .btn{flex:1 1 auto}
+
+  /* ── modal ── */
+  .modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,7,13,.74);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+  .modal.show{display:flex}
+  .modal .sheet{
+    width:min(580px,100%);max-height:90vh;overflow:auto;-webkit-overflow-scrolling:touch;
+    background:linear-gradient(180deg,#101f34,#0a1524);border:1px solid var(--line2);border-radius:20px;
+    box-shadow:0 34px 80px rgba(0,0,0,.6);padding:20px 18px 18px;animation:sheetIn .22s ease;
+  }
+  @keyframes sheetIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  .sheet .rhead{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+  .sheet .rhead .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:linear-gradient(150deg,#3ff0bb,#12b489);color:#04231c;flex:0 0 auto}
+  .sheet .rhead h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.3px}
+  .sheet .rhead p{margin:4px 0 0;font-size:11.5px;color:var(--muted2);font-weight:700}
+  .rscores{display:grid;grid-template-columns:1.15fr 1fr;gap:9px;margin-bottom:10px}
+  .rbox{padding:12px 13px;border-radius:13px;border:1px solid var(--line);background:rgba(12,24,39,.9)}
+  .rbox .k{font-size:11px;font-weight:800;color:var(--muted2);letter-spacing:.3px}
+  .rbox .v{font-size:25px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-.6px}
+  .rbox .v.mint{color:var(--mint)}
+  .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .rgrid .rbox{padding:11px 10px}
+  .rgrid .rbox .v{font-size:18px}
+  .rgrid .rbox .v.amber{color:var(--amber)} .rgrid .rbox .v.red{color:var(--red)} .rgrid .rbox .v.plain{color:#dbe9f8;font-size:15px}
+  @media (max-width:420px){
+    .rbox{padding:10px 11px}
+    .rscores .rbox .v{font-size:21px}
+    .rgrid .rbox .k{font-size:9.5px}
+    .rgrid .rbox .v{font-size:15px}
+    .rgrid .rbox .v.plain{font-size:13px}
+    .sheet .foot #btnCopy{flex:1 1 100%}
+  }
+  .coach{
+    border-radius:14px;padding:13px 14px;margin-bottom:12px;
+    background:linear-gradient(140deg,rgba(55,227,174,.14),rgba(55,227,174,.03));
+    border:1px solid rgba(55,227,174,.30);
+  }
+  .coach .k{font-size:11px;font-weight:800;color:#8fe8d2;letter-spacing:.4px;margin-bottom:6px}
+  .coach p{margin:0;font-size:13px;line-height:1.65;font-weight:700;color:#dff9f1}
+  .rmodal-tl{margin-bottom:14px}
+  .sheet .foot{display:flex;gap:8px;flex-wrap:wrap}
+  .sheet .foot .btn{flex:1 1 140px}
+  .copied-tip{font-size:11.5px;font-weight:800;color:var(--mint);align-self:center;display:none}
+  .copied-tip.show{display:inline}
+
+  /* toast */
+  .toast{
+    position:fixed;z-index:80;left:50%;bottom:20px;transform:translate(-50%,18px);
+    background:rgba(11,22,37,.97);border:1px solid var(--line2);border-radius:13px;
+    padding:12px 16px;font-size:12.5px;font-weight:800;color:#dbe9f8;
+    box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s ease;max-width:min(420px,92vw);
+    text-align:center;line-height:1.45;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{border-color:rgba(255,182,72,.55);color:#ffe3b8}
+  .toast.away{border-color:rgba(255,98,114,.55);color:#ffc9cf}
+
+
+  /* ══════════ v2: 사용 모드 · 폰 이탈 · 자동 전송 ══════════ */
+  [hidden]{display:none!important}
+  .settings-btn{white-space:nowrap;flex:0 0 auto}
+  .metric.phone .v{color:#8aa4ff}
+  .rgrid .rbox .v.phone{color:#8aa4ff}
+  .tl .seg.phone{background:linear-gradient(180deg,#9db4ff,#5568e6)}
+  .legend i.p{background:#7186ff}
+
+  .device-row{display:flex;gap:8px;margin:0 0 10px;align-items:stretch}
+  .device-btn{
+    flex:1 1 0;display:flex;align-items:center;gap:9px;text-align:left;min-width:0;
+    padding:9px 11px;border-radius:12px;cursor:pointer;
+    background:rgba(11,22,37,.85);border:1px solid var(--line);color:var(--muted);
+    transition:.18s ease;
+  }
+  .device-btn:hover{border-color:var(--line2)}
+  .device-btn .di{font-size:17px;line-height:1;flex:0 0 auto}
+  .device-btn .dt{display:flex;flex-direction:column;min-width:0;gap:1px}
+  .device-btn .dt b{font-size:12.5px;font-weight:800;color:#cfe2f6;white-space:nowrap}
+  .device-btn .dt i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .device-btn.on{
+    background:linear-gradient(180deg,rgba(55,227,174,.18),rgba(55,227,174,.06));
+    border-color:rgba(55,227,174,.55);
+    box-shadow:0 0 0 1px rgba(55,227,174,.14), 0 8px 20px rgba(55,227,174,.10);
+  }
+  .device-btn.on .dt b{color:#d8fff2}
+  .device-btn.on .dt i{color:#7fc9b4}
+  .device-btn.on .di{filter:drop-shadow(0 0 6px rgba(55,227,174,.6))}
+
+  .away-banner{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(90deg,rgba(138,164,255,.22),rgba(138,164,255,.06));
+    border:1px solid rgba(138,164,255,.60);border-radius:14px;padding:12px 14px;margin:0 0 14px;
+    box-shadow:0 10px 30px rgba(80,100,230,.18);
+    animation:bannerIn .22s ease;
+  }
+  @keyframes bannerIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .away-banner .ab-ic{font-size:21px;line-height:1;flex:0 0 auto}
+  .away-banner .ab-txt{flex:1 1 240px;min-width:0}
+  .away-banner .ab-txt b{display:block;font-size:13.5px;font-weight:800;color:#eef1ff;line-height:1.35;letter-spacing:-.1px;word-break:keep-all}
+  .away-banner .ab-txt span{display:block;font-size:11.5px;font-weight:700;color:#aebbea;margin-top:3px;line-height:1.5;word-break:keep-all}
+  .away-banner .btn{flex:0 0 auto}
+
+  .sendbox{
+    display:flex;align-items:center;gap:11px;flex-wrap:wrap;
+    padding:12px 13px;border-radius:14px;margin-bottom:12px;
+    border:1px solid var(--line);background:rgba(12,24,39,.9);
+  }
+  .sendbox[data-state="ok"]{border-color:rgba(55,227,174,.55);background:rgba(11,38,33,.62)}
+  .sendbox[data-state="fail"]{border-color:rgba(255,98,114,.55);background:rgba(48,12,18,.55)}
+  .sendbox[data-state="sending"]{border-color:rgba(138,164,255,.55);background:rgba(16,24,52,.6)}
+  .sendbox .sb-ic{font-size:19px;line-height:1;flex:0 0 auto}
+  .sendbox .sb-txt{flex:1 1 190px;min-width:0}
+  .sendbox .sb-txt b{display:block;font-size:12.5px;font-weight:800;color:#dbe9f8}
+  .sendbox .sb-txt span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px;line-height:1.5;word-break:break-word}
+  .sendbox[data-state="ok"] .sb-txt b{color:#9be6d1}
+  .sendbox[data-state="fail"] .sb-txt b{color:#ffc0c7}
+
+  .set-field{margin-bottom:12px}
+  .set-field label{display:block;font-size:12px;font-weight:800;color:#cfe2f6;margin-bottom:6px;letter-spacing:.2px}
+  .set-field .inp{
+    width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line2);
+    background:rgba(8,16,28,.9);color:var(--text);font-size:13px;font-weight:700;font-family:inherit;
+    outline:none;transition:.15s ease;
+  }
+  .set-field .inp:focus{border-color:rgba(55,227,174,.7);box-shadow:0 0 0 3px rgba(55,227,174,.14)}
+  .set-field small{display:block;margin-top:6px;font-size:11px;font-weight:600;color:var(--muted2);line-height:1.6}
+  .set-field small b{color:#9be6d1;font-weight:800}
+  .set-toggle{width:100%;justify-content:flex-start;font-size:12.5px;color:#cfe2f6;padding:10px 12px;margin-bottom:12px;border-radius:12px}
+  .set-toggle b{margin-left:4px;padding:2px 7px;border-radius:6px;font-size:11px;background:rgba(6,13,23,.6);border:1px solid var(--line2);color:#9be6d1;font-weight:800}
+  .set-toggle.off b{color:var(--muted2)}
+  .set-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .tg-status{font-size:11.5px;font-weight:800;color:var(--muted);flex:1 1 100%;line-height:1.5;word-break:break-word}
+  .tg-status.ok{color:var(--mint)} .tg-status.fail{color:#ff9aa5} .tg-status.sending{color:#a9b8e8}
+  .set-note{font-size:11px;font-weight:600;color:var(--muted2);line-height:1.6;border-top:1px solid var(--line);padding-top:10px}
+  @media (max-width:560px){
+    .device-btn{padding:8px 9px;gap:6px}
+    .device-btn .dt b{font-size:11.5px}
+    .device-btn .dt i{font-size:9.5px}
+    .away-banner{padding:11px 12px;gap:9px}
+    .away-banner .ab-txt b{font-size:12.5px}
+    .away-banner .btn{width:100%}
+  }
+
+  footer.foot-note{margin-top:18px;text-align:center;font-size:11px;color:var(--muted2);font-weight:700;line-height:1.7}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo">⏱️</div>
+    <div class="brand-txt">
+      <h1>순공코치</h1>
+      <p>입시 마인드코치 · AI 공부자세 &amp; 순공 코치</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="clock" id="clock">--:--</div>
+    <button class="btn sm ghost settings-btn" id="btnSettings" type="button" aria-haspopup="dialog">⚙️ 자동 전송 설정</button>
+  </header>
+
+  <div class="privacy">
+    <span class="lock">🔒</span>
+    <div>
+      영상·사진은 저장되거나 외부로 전송되지 않고 폰 안에서만 AI 분석
+      <small>영상 파일을 만들지 않으며 분석이 끝나면 화면에서 바로 사라집니다. (공부 리포트만 설정한 텔레그램으로 보냅니다)</small>
+    </div>
+  </div>
+
+  <!-- 학생 폰 모드: 다른 앱으로 이동했다가 돌아왔을 때 표시되는 알림 배너 -->
+  <div class="away-banner" id="awayBanner" role="alert" hidden>
+    <span class="ab-ic">📱</span>
+    <div class="ab-txt">
+      <b id="awayBannerTitle">다른 앱 이동이 감지되어 순공이 일시정지됐어요 (+1회)</b>
+      <span id="awayBannerSub">이탈 중에는 순공 시간이 늘지 않아요. [▶ 순공 재개]를 누르면 이어서 셉니다.</span>
+    </div>
+    <button class="btn primary sm" id="btnResume" type="button">▶ 순공 재개</button>
+  </div>
+
+  <main class="grid">
+    <!-- ══ 좌: 카메라/데모 스테이지 ══ -->
+    <section class="card stage-card" aria-label="AI 분석 화면">
+      <div class="device-row" role="radiogroup" aria-label="사용 모드">
+        <button class="device-btn on" id="devPhone" type="button" role="radio" aria-checked="true" title="학생 본인 폰 1대로 사용 — 다른 앱을 열면 순공이 자동으로 멈춥니다">
+          <span class="di">📱</span><span class="dt"><b>학생 폰 모드</b><i>앱 이탈 시 순공 정지</i></span>
+        </button>
+        <button class="device-btn" id="devDesk" type="button" role="radio" aria-checked="false" title="공기계·노트북을 책상에 세워 두고 카메라 AI로만 측정">
+          <span class="di">💻</span><span class="dt"><b>책상 캠 모드</b><i>공기계·노트북</i></span>
+        </button>
+      </div>
+      <div class="mode-row">
+        <button class="mode-btn on" id="tabCamera" type="button">📷 실제 AI 카메라</button>
+        <button class="mode-btn" id="tabDemo" type="button">🎬 데모 시연 모드</button>
+      </div>
+
+      <div class="stage" id="stage" data-state="idle" data-mode="idle">
+        <video class="stage-video mirror" id="video" playsinline muted autoplay></video>
+        <canvas class="stage-canvas mirror" id="canvas"></canvas>
+
+        <!-- idle poster -->
+        <div class="poster" id="poster">
+          <div class="ic">🎯</div>
+          <h2>오늘의 순공, 정확하게 재볼까요?</h2>
+          <p>카메라를 켜면 AI가 고개 각도·자세·졸음을 보고<br>‘집중한 시간’만 순공으로 셉니다. 영상은 저장되지 않습니다.</p>
+          <div class="btns">
+            <button class="btn primary" id="btnStartCam" type="button">📷 카메라로 순공 측정 시작</button>
+            <button class="btn ghost" id="btnStartDemo" type="button">🎬 데모 모드로 체험하기</button>
+          </div>
+        </div>
+
+        <!-- blocker (권한/모델 실패 안내) -->
+        <div class="blocker" id="blocker">
+          <div class="ic" id="blockerIc">📷</div>
+          <h3 id="blockerTitle">카메라를 켤 수 없습니다</h3>
+          <p id="blockerDesc">카메라 권한을 허용하면 바로 시작할 수 있어요.</p>
+          <div class="btns">
+            <button class="btn primary" id="btnBlockerDemo" type="button">🎬 데모 모드로 체험하기</button>
+            <button class="btn ghost" id="btnBlockerRetry" type="button">🔄 다시 시도</button>
+          </div>
+        </div>
+
+        <!-- HUD -->
+        <div class="hud hud-top">
+          <span class="chip state-chip"><span class="dot" id="stateDot"></span><span id="stateText">대기 중</span></span>
+          <span class="chip"><span id="sourceText">카메라 대기</span> · <span class="mono" id="fpsText">-- fps</span></span>
+        </div>
+        <div class="hud hud-bottom" id="hudBottom">
+          <div class="kv"><b>고개 숙임</b><i id="mPitch">--°</i></div>
+          <div class="kv"><b>좌우 회전</b><i id="mYaw">--°</i></div>
+          <div class="kv"><b>기울기</b><i id="mRoll">--°</i></div>
+          <div class="kv"><b>눈 감김</b><i id="mEye">--%</i></div>
+        </div>
+      </div>
+
+      <div class="stage-actions">
+        <button class="btn danger sm" id="btnStop" type="button" disabled>⏹ 측정 중지</button>
+        <label class="toggle" title="주의·이탈로 바뀔 때 부드러운 알림음이 납니다">
+          <input type="checkbox" id="chkSound"> 🔔 알림음
+        </label>
+        <span class="grow"></span>
+        <button class="btn sm ghost" id="btnFullscreen" type="button">⛶ 크게 보기</button>
+      </div>
+      <div class="phase-line"><span class="tag" id="phaseTag">대기</span><span id="phaseText">측정을 시작하면 AI가 자세를 분석합니다.</span></div>
+    </section>
+
+    <!-- ══ 우: 지표 ══ -->
+    <aside class="side">
+      <div class="hero-metric">
+        <div class="k"><span class="hero-dot" id="heroDot"></span> 순공 시간 <span class="hero-pill" id="heroState">대기</span></div>
+        <div class="v" id="vFocus">00:00</div>
+        <div class="sub">총 경과 <b id="vElapsed">00:00</b> · 자리 비움·딴짓·앱 이탈일 때 멈춥니다</div>
+      </div>
+
+      <div class="score-card">
+        <div class="ring">
+          <svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="34" fill="none" stroke="#1b2f49" stroke-width="7"/>
+            <circle id="ringArc" cx="40" cy="40" r="34" fill="none" stroke="#37e3ae" stroke-width="7"
+                    stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"/>
+          </svg>
+          <div class="num" id="vScore">0</div>
+        </div>
+        <div class="txt">
+          <b>집중도 점수</b>
+          <span id="scoreHint">측정을 시작하면 0~100점으로 계산됩니다.</span>
+        </div>
+      </div>
+
+      <div class="mini-grid">
+        <div class="metric warn"><div class="k">자세·졸음 주의</div><div class="v" id="vWarn">0<small>회</small></div></div>
+        <div class="metric away"><div class="k">자리 비움·딴짓</div><div class="v" id="vAway">0<small>회</small></div></div>
+        <div class="metric phone"><div class="k">📱 폰 이탈</div><div class="v" id="vPhone">0<small>회</small></div></div>
+        <div class="metric phone"><div class="k">📱 폰 이탈 누적</div><div class="v" id="vPhoneTime" style="font-size:19px">00:00</div></div>
+        <div class="metric mint"><div class="k">최장 집중</div><div class="v" id="vBest" style="font-size:19px">0초</div></div>
+        <div class="metric"><div class="k">현재 상태</div><div class="v" id="vState" style="font-size:15px">대기</div></div>
+      </div>
+
+      <div class="tl-card">
+        <div class="hd"><b>상태 타임라인</b><span id="tlTime">0:00</span></div>
+        <div class="tl" id="timeline"><div class="seg focus" style="width:100%;opacity:.18"></div></div>
+        <div class="legend">
+          <span><i class="f"></i>집중 <b id="pFocus" style="color:#a9f3dd">0%</b></span>
+          <span><i class="w"></i>주의 <b id="pWarn" style="color:#ffe3b8">0%</b></span>
+          <span><i class="a"></i>이탈 <b id="pAway" style="color:#ffc9cf">0%</b></span>
+          <span><i class="p"></i>폰 이탈 <b id="pPhone" style="color:#c3d0ff">0%</b></span>
+        </div>
+        <canvas class="spark" id="spark" width="600" height="104"></canvas>
+      </div>
+
+      <div class="end-row">
+        <button class="btn primary" id="btnReport" type="button" disabled>📊 학습 종료 · 리포트 보기</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot-note">
+    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v2.0 — AI 공부자세 &amp; 순공 코치<br>
+    자세 판정은 참고용입니다. 절대 평가가 아니라 ‘집중을 되찾는 신호’로만 사용하세요.
+  </footer>
+</div>
+
+<!-- ══ 리포트 모달 ══ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <div class="rhead">
+      <div class="ic">📊</div>
+      <div>
+        <h2 id="modalTitle">오늘의 집중 리포트</h2>
+        <p id="modalSub">2026-12-19 · AI 순공 타이머</p>
+      </div>
+    </div>
+
+    <div class="rscores">
+      <div class="rbox"><div class="k">순공 시간 <span style="font-weight:700;color:#6f8bab">집중+주의</span></div><div class="v mint" id="rFocus">00:00</div></div>
+      <div class="rbox"><div class="k">집중도 점수</div><div class="v" id="rScore">0점</div></div>
+    </div>
+
+    <div class="rgrid">
+      <div class="rbox"><div class="k">총 학습 시간</div><div class="v plain" id="rElapsed">00:00</div></div>
+      <div class="rbox"><div class="k">자세·졸음 주의</div><div class="v amber" id="rWarn">0회</div></div>
+      <div class="rbox"><div class="k">자리 비움·딴짓</div><div class="v red" id="rAway">0회</div></div>
+      <div class="rbox"><div class="k">📱 폰 이탈</div><div class="v phone" id="rPhone">0회</div></div>
+      <div class="rbox"><div class="k">📱 폰 이탈 누적</div><div class="v plain" id="rPhoneTime">00:00</div></div>
+      <div class="rbox"><div class="k">최장 집중</div><div class="v plain" id="rBest">0분</div></div>
+    </div>
+
+    <div class="tl-card rmodal-tl">
+      <div class="hd"><b>오늘의 상태 흐름</b><span id="rRatio">집중 0%</span></div>
+      <div class="tl" id="rTimeline"><div class="seg focus" style="width:100%;opacity:.18"></div></div>
+      <div class="legend">
+        <span><i class="f"></i>집중</span><span><i class="w"></i>주의</span><span><i class="a"></i>자리 이탈</span><span><i class="p"></i>폰 이탈</span>
+        <span style="margin-left:auto">폰 이탈 <b id="rPhoneCnt" style="color:#c3d0ff">0회</b></span>
+      </div>
+    </div>
+
+    <div class="coach">
+      <div class="k">🤖 AI 코치 한 줄 피드백</div>
+      <p id="rCoach">—</p>
+    </div>
+
+    <div class="sendbox" id="sendBox" data-state="idle">
+      <span class="sb-ic" id="sendIcon">📨</span>
+      <div class="sb-txt">
+        <b id="sendTitle">텔레그램 자동 전송</b>
+        <span id="sendStatus">설정에서 자동 전송을 켜면 공부 종료 시 이 리포트를 텔레그램으로 보냅니다.</span>
+      </div>
+      <button class="btn sm ghost" id="btnSendNow" type="button">📨 지금 전송</button>
+    </div>
+
+    <div class="foot">
+      <button class="btn primary" id="btnCopy" type="button">📋 카톡용 리포트 복사</button>
+      <button class="btn ghost" id="btnShare" type="button">📤 카톡·문자로 공유</button>
+      <button class="btn ghost" id="btnAgain" type="button">🔁 다시 측정</button>
+      <button class="btn ghost" id="btnCloseModal" type="button">닫기</button>
+      <span class="copied-tip" id="copiedTip">복사됐어요 ✓</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 자동 전송 설정 모달 ══ -->
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="sheet">
+    <div class="rhead">
+      <div class="ic">⚙️</div>
+      <div>
+        <h2 id="settingsTitle">자동 리포트 전송 설정</h2>
+        <p>공부를 마치면 순공 리포트를 텔레그램으로 자동 발송합니다 · 이 기기에만 저장</p>
+      </div>
+    </div>
+
+    <div class="set-field">
+      <label for="tgToken">Bot Token</label>
+      <input class="inp" id="tgToken" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 1234567890:AAH... (BotFather가 준 토큰)">
+      <small>텔레그램에서 <b>@BotFather</b> → /newbot 으로 봇을 만들면 Bot Token을 줍니다.</small>
+    </div>
+
+    <div class="set-field">
+      <label for="tgChat">Chat ID</label>
+      <input class="inp" id="tgChat" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 123456789 (내 텔레그램 숫자 ID)">
+      <small>받는 사람의 Chat ID — 본인·자녀는 텔레그램에서 <b>@userinfobot</b> 에게 아무 말이나 보내면 숫자 ID를 알려 줍니다. 부모님·선생님께 받으려면 그분이 이 봇을 열고 <b>/start</b> 를 누른 뒤 그분의 ID를 넣으세요.</small>
+    </div>
+
+    <label class="toggle set-toggle off" for="tgAuto" id="tgAutoLabel">
+      <input type="checkbox" id="tgAuto"> <span>공부 종료 시 자동 전송 <b id="tgAutoText">OFF</b></span>
+    </label>
+
+    <div class="set-actions">
+      <button class="btn ghost sm" id="btnTgTest" type="button">📨 테스트 전송</button>
+      <button class="btn primary sm" id="btnTgSave" type="button">💾 저장</button>
+      <span class="tg-status" id="tgTestStatus" aria-live="polite"></span>
+    </div>
+
+    <div class="set-note">🔒 Bot Token·Chat ID는 이 브라우저(localStorage)에만 저장되고, 리포트는 텔레그램 API(api.telegram.org)로만 전송됩니다. 영상·사진은 여전히 기기 밖으로 나가지 않습니다.</div>
+
+    <div class="foot" style="margin-top:14px">
+      <button class="btn ghost" id="btnCloseSettings" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ═══════════════════════════════════════════════
+     0. 유틸
+     ═══════════════════════════════════════════════ */
+  const $  = (s) => document.querySelector(s);
+  const $$ = (s) => Array.prototype.slice.call(document.querySelectorAll(s));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const pad2 = (n) => (n < 10 ? "0" + n : "" + n);
+  const fmtClock = (ms) => {
+    const t = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+    return h > 0 ? h + ":" + pad2(m) + ":" + pad2(s) : pad2(m) + ":" + pad2(s);
+  };
+  const fmtKo = (ms) => {
+    const t = Math.max(0, Math.round(ms / 1000));
+    const m = Math.floor(t / 60), s = t % 60;
+    if (m > 0) return m + "분 " + s + "초";
+    return s + "초";
+  };
+  const fmtBest = (ms) => {
+    const t = Math.max(0, Math.round(ms / 1000));
+    if (t < 60) return t + "초";
+    const m = Math.floor(t / 60), s = t % 60;
+    return s > 0 && m < 10 ? m + "분 " + s + "초" : m + "분";
+  };
+  const fmtDate = (d) => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  const fmtTime = (d) => pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  const lerp = (a, b, p) => a + (b - a) * p;
+
+  /* ═══════════════════════════════════════════════
+     0-1. 사용자 설정 (localStorage) — 텔레그램 자동 전송 · 사용 모드
+     ═══════════════════════════════════════════════ */
+  const LS_KEYS = {
+    token: "sungong.tg.token",
+    chat: "sungong.tg.chatId",
+    auto: "sungong.tg.auto",
+    device: "sungong.deviceMode"
+  };
+  function lsGet(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 저장 불가 환경 무시 */ } }
+
+  const tg = {
+    token: lsGet(LS_KEYS.token, ""),
+    chatId: lsGet(LS_KEYS.chat, ""),
+    auto: lsGet(LS_KEYS.auto, "0") === "1",
+    sending: false
+  };
+  let deviceMode = lsGet(LS_KEYS.device, "phone") === "desk" ? "desk" : "phone";
+
+  /* ═══════════════════════════════════════════════
+     1. 세션 상태 (카메라·데모 공통)
+     ═══════════════════════════════════════════════ */
+  const session = {
+    running: false,
+    mode: null,             // 'camera' | 'demo'
+    elapsed: 0,             // 총 경과 (ms)
+    focus: 0, warn: 0, away: 0,
+    state: null,            // 'focus' | 'warn' | 'away'
+    segs: [],               // [{state, dur}]
+    warnCount: 0, awayCount: 0,
+    curFocus: 0, maxFocus: 0,
+    startWall: null,
+    scoreHist: [],          // [{t, score}]
+    lastScoreAt: 0,
+    lastDomAt: 0,
+    lastBeepAt: 0,
+    paused: false,
+    // v2: 학생 폰 모드 앱 이탈
+    phoneAwayCount: 0,      // 앱 이탈 횟수
+    phoneAwayMs: 0,         // 앱 이탈 누적 시간
+    phonePaused: false,     // 앱 이탈로 순공 일시정지 중
+    phoneAwaySinceWall: 0   // 이번 이탈 시작 시각(Date.now)
+  };
+
+  const stateLabel = { focus: "집중 (순공 진행)", warn: "자세·졸음 주의", away: "자리 비움·딴짓" };
+  const shortLabel = { focus: "집중", warn: "주의", away: "이탈" };
+
+  function resetSession() {
+    session.running = false;
+    session.mode = null;
+    session.elapsed = 0; session.focus = 0; session.warn = 0; session.away = 0;
+    session.state = null; session.segs = [];
+    session.warnCount = 0; session.awayCount = 0;
+    session.curFocus = 0; session.maxFocus = 0;
+    session.startWall = null;
+    session.scoreHist = [];
+    session.lastScoreAt = 0; session.lastDomAt = 0; session.lastBeepAt = 0;
+    session.paused = false;
+    session.phoneAwayCount = 0; session.phoneAwayMs = 0;
+    session.phonePaused = false; session.phoneAwaySinceWall = 0;
+    const ab = $("#awayBanner"); if (ab) ab.hidden = true;
+  }
+
+  function score() {
+    const e = session.elapsed / 1000;
+    if (e < 1) return 0;
+    // 정면 집중 100%, 자세·졸음 주의는 60% 가중 (앉아서 공부는 계속한 시간)
+    const eff = (session.focus / 1000 + 0.6 * (session.warn / 1000)) / e;
+    const pen = Math.min(session.warnCount * 3 + session.awayCount * 6 + session.phoneAwayCount * 5, 24);
+    return clamp(Math.round(eff * 100 - pen), 0, 100);
+  }
+
+  // 순공 시간 = 앉아서 공부한 시간(집중 + 자세 주의). 자리 비움·딴짓은 제외.
+  function studyMs() { return session.focus + session.warn; }
+
+  function scoreColor(v) {
+    if (v >= 80) return "#37e3ae";
+    if (v >= 55) return "#ffb648";
+    return "#ff6272";
+  }
+
+  function tick(dtRaw) {
+    if (!session.running) return;
+    if (session.phonePaused) return;   // v2: 앱 이탈 중에는 순공 시간이 늘지 않음
+    const dt = Math.min(dtRaw, 260);
+    session.elapsed += dt;
+    if (session.state === "focus") {
+      session.focus += dt;
+      session.curFocus += dt;
+      if (session.curFocus > session.maxFocus) session.maxFocus = session.curFocus;
+    } else if (session.state === "warn") {
+      session.warn += dt;
+    } else if (session.state === "away") {
+      session.away += dt;
+    }
+    if (session.segs.length) session.segs[session.segs.length - 1].dur += dt;
+
+    if (session.elapsed - session.lastScoreAt > 700) {
+      session.lastScoreAt = session.elapsed;
+      session.scoreHist.push({ t: session.elapsed, score: score() });
+      if (session.scoreHist.length > 900) session.scoreHist.shift();
+    }
+  }
+
+  function setState(next, opts) {
+    if (!session.running) return;
+    if (session.phonePaused) return;   // v2: 앱 이탈 정지 중에는 상태·카운트 고정
+    opts = opts || {};
+    if (session.state === next && !opts.force) return;
+    const prev = session.state;
+    if (prev !== null) {
+      if (next === "warn") session.warnCount++;
+      if (next === "away") session.awayCount++;
+      if (prev === "focus") {
+        if (session.curFocus > session.maxFocus) session.maxFocus = session.curFocus;
+        session.curFocus = 0;
+      }
+    }
+    session.state = next;
+    session.segs.push({ state: next, dur: 0 });
+    applyStateUI(next);
+    notifyState(next, opts.reason);
+  }
+
+  /* ── 사운드 ── */
+  let audioCtx = null;
+  function beep(kind) {
+    if (!$("#chkSound").checked) return;
+    const now = performance.now();
+    if (now - session.lastBeepAt < 2500) return;
+    session.lastBeepAt = now;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const t0 = audioCtx.currentTime;
+      const tones = kind === "away" ? [392, 294] : [660, 520];
+      tones.forEach(function (f, i) {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0 + i * 0.13);
+        g.gain.exponentialRampToValueAtTime(0.09, t0 + i * 0.13 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.13 + 0.22);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t0 + i * 0.13); o.stop(t0 + i * 0.13 + 0.26);
+      });
+    } catch (e) { /* 사운드는 실패해도 무시 */ }
+  }
+
+  /* ── 화면 알림 ── */
+  let toastTimer = 0;
+  function toast(msg, kind) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.className = "toast show" + (kind ? " " + kind : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.className = "toast"; }, 4200);
+  }
+
+  function notifyState(next, reason) {
+    if (next === "warn") {
+      beep("warn");
+      toast(reason === "sleep"
+        ? "눈이 감기고 있어요. 일어나서 30초만 물 한 잔 마셔 볼까요?"
+        : "고개가 많이 숙여졌어요. 턱을 살짝 당기고 어깨를 펴 볼까요?", "warn");
+    } else if (next === "away") {
+      beep("away");
+      toast(reason === "noFace"
+        ? "사람이 보이지 않아 순공 타이머를 잠시 멈췄어요."
+        : "시선이 화면에서 벗어났어요. 돌아오면 다시 세기 시작할게요.", "away");
+    } else if (next === "focus" && session.elapsed > 4000) {
+      toast("좋아요, 다시 집중 구간입니다. 순공 타이머를 이어 갑니다.", "");
+    }
+  }
+
+  /* ═══════════════════════════════════════════════
+     2. UI 갱신
+     ═══════════════════════════════════════════════ */
+  function applyStateUI(st) {
+    const stage = $("#stage");
+    stage.setAttribute("data-state", st || "idle");
+    $("#stateText").textContent = st ? stateLabel[st] : "대기 중";
+    $("#vState").textContent = st ? shortLabel[st] : "대기";
+    $("#vState").style.color = st === "warn" ? "var(--amber)" : st === "away" ? "var(--red)" : st === "focus" ? "var(--mint)" : "#dbe9f8";
+  }
+
+  function updateHUD() {
+    const sc = score();
+    $("#vFocus").textContent = fmtClock(studyMs());
+    $("#vElapsed").textContent = fmtClock(session.elapsed);
+    $("#vWarn").innerHTML = session.warnCount + "<small>회</small>";
+    $("#vAway").innerHTML = session.awayCount + "<small>회</small>";
+    $("#vBest").textContent = fmtBest(session.maxFocus);
+    $("#vPhone").innerHTML = session.phoneAwayCount + "<small>회</small>";
+    $("#vPhoneTime").textContent = fmtClock(session.phoneAwayMs);
+
+    $("#vScore").textContent = sc;
+    const arc = $("#ringArc");
+    const C = 2 * Math.PI * 34;
+    arc.setAttribute("stroke-dasharray", C.toFixed(1));
+    arc.setAttribute("stroke-dashoffset", (C * (1 - sc / 100)).toFixed(1));
+    arc.setAttribute("stroke", session.elapsed < 500 ? "#2c4763" : scoreColor(sc));
+    $("#vScore").style.color = session.elapsed < 500 ? "#6f8bab" : scoreColor(sc);
+    $("#scoreHint").textContent = sc === 0 && session.elapsed < 1500
+      ? "측정을 시작하면 0~100점으로 계산됩니다."
+      : sc >= 85 ? "훌륭한 몰입입니다. 이 리듬이면 오늘 목표 달성!"
+      : sc >= 70 ? "안정적이에요. 주의 구간만 줄이면 90점대입니다."
+      : sc >= 50 ? "집중 구간이 살아 있어요. 자리 비움을 줄여 봅시다."
+      : "앉아 있는 시간 대비 집중 시간이 짧아요. 25분 세션부터.";
+
+    const tot = Math.max(1, session.elapsed + session.phoneAwayMs);
+    let pf = 0, pw = 0, pa = 0, pp = 0;
+    if (session.elapsed >= 500) {
+      pf = Math.round(session.focus / tot * 100);
+      pw = Math.round(session.warn / tot * 100);
+      pa = Math.round(session.away / tot * 100);
+      pp = Math.max(0, 100 - pf - pw - pa);
+    }
+    $("#pFocus").textContent = pf + "%";
+    $("#pWarn").textContent = pw + "%";
+    $("#pAway").textContent = pa + "%";
+    $("#pPhone").textContent = pp + "%";
+    $("#tlTime").textContent = fmtClock(session.elapsed);
+    renderTimeline($("#timeline"), session.segs);
+
+    const big = $("#vFocus");
+    big.classList.toggle("paused", session.state === "away" || session.phonePaused);
+    const hp = $("#heroState");
+    const hd = $("#heroDot");
+    if (session.phonePaused) {
+      hp.textContent = "📱 앱 이탈 정지"; hp.className = "hero-pill away";
+      hd.style.background = "#8aa4ff"; hd.style.boxShadow = "0 0 9px #8aa4ff";
+    } else if (session.state === "focus") {
+      hp.textContent = "측정 중"; hp.className = "hero-pill";
+      hd.style.background = "#37e3ae"; hd.style.boxShadow = "0 0 9px #37e3ae";
+    } else if (session.state === "warn") {
+      hp.textContent = "자세 주의"; hp.className = "hero-pill warn";
+      hd.style.background = "#ffb648"; hd.style.boxShadow = "0 0 9px #ffb648";
+    } else if (session.state === "away") {
+      hp.textContent = "일시 정지"; hp.className = "hero-pill away";
+      hd.style.background = "#ff6272"; hd.style.boxShadow = "0 0 9px #ff6272";
+    } else {
+      hp.textContent = session.running ? "준비" : "대기"; hp.className = "hero-pill";
+      hd.style.background = "#5c7695"; hd.style.boxShadow = "none";
+    }
+
+    $("#btnReport").disabled = session.elapsed < 1000;
+    drawSpark();
+  }
+
+  function renderTimeline(el, segs) {
+    if (!el) return;
+    const total = Math.max(1, session.elapsed + session.phoneAwayMs);
+    let html = "";
+    if (!segs.length) {
+      html = '<div class="seg focus" style="width:100%;opacity:.16"></div>';
+    } else {
+      for (let i = 0; i < segs.length; i++) {
+        const s = segs[i];
+        const w = Math.max(0.4, s.dur / total * 100);
+        html += '<div class="seg ' + s.state + '" style="width:' + w.toFixed(3) + '%"></div>';
+      }
+    }
+    el.innerHTML = html;
+  }
+
+  function drawSpark() {
+    const c = $("#spark");
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    const W = c.width, H = c.height;
+    ctx.clearRect(0, 0, W, H);
+    // guide lines
+    ctx.strokeStyle = "rgba(120,170,230,.13)";
+    ctx.lineWidth = 1;
+    [0.25, 0.5, 0.75].forEach(function (p) {
+      ctx.beginPath(); ctx.moveTo(0, H * p); ctx.lineTo(W, H * p); ctx.stroke();
+    });
+    const hist = session.scoreHist;
+    if (hist.length < 2) {
+      ctx.fillStyle = "rgba(139,164,192,.65)";
+      ctx.font = "600 20px system-ui, -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("집중도 흐름이 여기에 그려집니다", W / 2, H / 2 + 7);
+      return;
+    }
+    const last = session.elapsed;
+    const span = Math.max(20000, last);
+    const x = function (t) { return (1 - (last - t) / span) * W; };
+    const y = function (v) { return H - 8 - (v / 100) * (H - 18); };
+
+    // area
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, "rgba(55,227,174,.34)");
+    grad.addColorStop(1, "rgba(55,227,174,0)");
+    ctx.beginPath();
+    ctx.moveTo(x(hist[0].t), H);
+    hist.forEach(function (p) { ctx.lineTo(x(p.t), y(p.score)); });
+    ctx.lineTo(x(hist[hist.length - 1].t), H);
+    ctx.closePath();
+    ctx.fillStyle = grad; ctx.fill();
+
+    // line
+    ctx.beginPath();
+    hist.forEach(function (p, i) {
+      if (i === 0) ctx.moveTo(x(p.t), y(p.score)); else ctx.lineTo(x(p.t), y(p.score));
+    });
+    ctx.strokeStyle = "#37e3ae"; ctx.lineWidth = 3; ctx.lineJoin = "round";
+    ctx.shadowColor = "rgba(55,227,174,.6)"; ctx.shadowBlur = 10;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // head dot
+    const l = hist[hist.length - 1];
+    ctx.beginPath(); ctx.arc(x(l.t), y(l.score), 4.2, 0, Math.PI * 2);
+    ctx.fillStyle = "#eafff9"; ctx.fill();
+  }
+
+
+  /* ═══════════════════════════════════════════════
+     2-1. 학생 폰 모드 — 앱 이탈 감지 (v2)
+     다른 앱(카톡·유튜브 등)이나 다른 탭으로 넘어가면 즉시 순공 정지,
+     이탈 횟수·누적 시간을 기록하고 돌아오면 상단 배너로 재개를 안내합니다.
+     ═══════════════════════════════════════════════ */
+  function applyDeviceModeUI() {
+    const phone = deviceMode === "phone";
+    const p = $("#devPhone"), d = $("#devDesk");
+    if (p) { p.classList.toggle("on", phone); p.setAttribute("aria-checked", phone ? "true" : "false"); }
+    if (d) { d.classList.toggle("on", !phone); d.setAttribute("aria-checked", phone ? "false" : "true"); }
+    document.body.setAttribute("data-device-mode", deviceMode);
+  }
+
+  function setDeviceMode(m) {
+    const next = m === "desk" ? "desk" : "phone";
+    if (next === deviceMode) return;
+    deviceMode = next;
+    lsSet(LS_KEYS.device, deviceMode);
+    applyDeviceModeUI();
+    if (deviceMode === "phone") {
+      toast("📱 학생 폰 모드 — 다른 앱을 열면 순공이 자동으로 멈춰요.", "");
+    } else {
+      if (session.phonePaused) resumeFromPhone(true);
+      toast("💻 책상 캠 모드 — 공기계·노트북에 세워 두고 AI 자세 분석으로만 셉니다.", "");
+    }
+  }
+
+  function phoneAwayBegin(source) {
+    if (deviceMode !== "phone") return;
+    if (!session.running || session.phonePaused) return;
+    if (session.state === "focus") {
+      if (session.curFocus > session.maxFocus) session.maxFocus = session.curFocus;
+      session.curFocus = 0;   // 연속 집중 끊김
+    }
+    session.phonePaused = true;
+    session.phoneAwayCount++;
+    session.phoneAwaySinceWall = Date.now();
+
+    // 즉시 일시정지 표시
+    $("#stateText").textContent = "📱 앱 이탈로 일시정지";
+    $("#stage").setAttribute("data-state", "away");
+    $("#vState").textContent = "폰 이탈 정지";
+    $("#vState").style.color = "#8aa4ff";
+    $("#phaseTag").textContent = "앱 이탈";
+    $("#phaseText").textContent = "다른 앱으로 이동해 순공이 일시정지됐어요. 돌아와서 [▶ 순공 재개]를 누르면 이어서 셉니다.";
+    updateHUD();
+    showAwayBanner();
+  }
+
+  function phoneAwaySettle() {
+    if (!session.phonePaused || !session.phoneAwaySinceWall) return;
+    const delta = Math.max(0, Date.now() - session.phoneAwaySinceWall);
+    session.phoneAwaySinceWall = 0;
+    session.phoneAwayMs += delta;
+    if (delta >= 300) session.segs.push({ state: "phone", dur: delta });
+    updateHUD();
+  }
+
+  function phoneAwayReturn() {
+    if (!session.phonePaused) return;
+    if (document.visibilityState === "hidden") return;
+    phoneAwaySettle();
+    showAwayBanner();
+  }
+
+  function resumeFromPhone(quiet) {
+    if (!session.phonePaused) return;
+    phoneAwaySettle();
+    session.phonePaused = false;
+    const ab = $("#awayBanner"); if (ab) ab.hidden = true;
+    // 타임라인: 폰 이탈 구간 뒤에 마지막 상태의 새 구간을 열어 이어서 셉니다.
+    const prev = session.state || "focus";
+    const last = session.segs[session.segs.length - 1];
+    if (!last || last.state !== prev) session.segs.push({ state: prev, dur: 0 });
+    applyStateUI(prev);
+    if (typeof lastFrame !== "undefined") lastFrame = performance.now();
+    updateHUD();
+    if (!quiet) toast("▶ 순공 재개 — 이어서 셉니다. 이탈 " + session.phoneAwayCount + "회 기록됨", "");
+  }
+
+  function showAwayBanner() {
+    const ab = $("#awayBanner");
+    if (!ab) return;
+    if (!session.phonePaused || document.visibilityState === "hidden") { ab.hidden = true; return; }
+    ab.hidden = false;
+    $("#awayBannerTitle").textContent = "다른 앱 이동이 감지되어 순공이 일시정지됐어요 (+" + session.phoneAwayCount + "회)";
+    const awayNow = session.phoneAwaySinceWall ? Math.max(0, Date.now() - session.phoneAwaySinceWall) : 0;
+    $("#awayBannerSub").textContent = session.phoneAwaySinceWall
+      ? "이번 이탈이 계속 세어지고 있어요. [▶ 순공 재개]를 누르면 이어서 셉니다."
+      : "이탈 누적 " + fmtClock(session.phoneAwayMs) + " · 폰 이탈 " + session.phoneAwayCount + "회 — [▶ 순공 재개]를 누르면 이어서 셉니다.";
+  }
+
+  function onVisibilityChange() {
+    if (deviceMode !== "phone") return;
+    if (document.visibilityState === "hidden") phoneAwayBegin("hidden");
+    else phoneAwayReturn();
+  }
+  function onWindowBlur() {
+    if (deviceMode !== "phone") return;
+    if (!session.running || session.phonePaused) return;
+    phoneAwayBegin("blur");
+  }
+  function onWindowFocus() {
+    if (deviceMode !== "phone") return;
+    phoneAwayReturn();
+  }
+  document.addEventListener("visibilitychange", onVisibilityChange);
+  window.addEventListener("blur", onWindowBlur);
+  window.addEventListener("focus", onWindowFocus);
+  if (typeof document !== "undefined") {
+    // 모바일 브라우저에서 탭/앱 전환 시 발생하는 pagehide도 보조적으로 감지
+    window.addEventListener("pagehide", function () { if (deviceMode === "phone") phoneAwayBegin("pagehide"); });
+  }
+
+  /* ═══════════════════════════════════════════════
+     3. 데모 모드 (가상 학생 스켈레톤)
+     ═══════════════════════════════════════════════ */
+  const DEMO_SCENARIO = [
+    { state: "focus", dur: 10000, pose: "focus", tag: "집중", text: "정면 착석 · 바른 자세 → 순공 타이머 증가" },
+    { state: "warn",  dur: 7000,  pose: "neck",  tag: "거북목 주의", text: "고개가 앞·아래로 34° 숙여짐 → 주의 카운트" },
+    { state: "away",  dur: 6000,  pose: "gone",  tag: "자리 비움", text: "사람 미감지 → 순공 타이머 일시 정지" },
+    { state: "focus", dur: 9000,  pose: "focus", tag: "다시 집중", text: "자세 회복 → 순공 타이머 재개" },
+    { state: "warn",  dur: 5000,  pose: "sleep", tag: "졸음 주의", text: "눈 감김 1.5초 지속 → 부드러운 알림" },
+    { state: "away",  dur: 4500,  pose: "turn",  tag: "딴짓", text: "고개 좌측 42° 회전 → 시선 이탈" },
+    { state: "focus", dur: 12000, pose: "focus", tag: "집중 복귀", text: "정면 복귀 → 집중도 점수 회복" }
+  ];
+  const DEMO_TOTAL = DEMO_SCENARIO.reduce(function (a, p) { return a + p.dur; }, 0);
+
+  const demo = {
+    active: false,
+    t: 0,
+    phase: null,
+    poseKey: "focus",
+    // 현재/목표 포즈 (보간)
+    cur: { hx: 0.5, hy: 0.375, rot: 0, fw: 1, eye: 1, alpha: 1, lean: 0 },
+    tgt: { hx: 0.5, hy: 0.375, rot: 0, fw: 1, eye: 1, alpha: 1, lean: 0 },
+    metrics: { pitch: 4, yaw: 0, roll: 0, eye: 4 },
+    lastPhaseIdx: -1
+  };
+  const DEMO_POSE = {
+    focus: { hx: 0.5,  hy: 0.375, rot: 0.00, fw: 1.00, eye: 1, alpha: 1,   lean: 0 },
+    neck:  { hx: 0.556, hy: 0.452, rot: 0.17, fw: 0.94, eye: 1, alpha: 1,   lean: 0.6 },
+    sleep: { hx: 0.5,  hy: 0.470, rot: 0.06, fw: 1.00, eye: 0, alpha: 1,   lean: 0.35 },
+    gone:  { hx: 0.5,  hy: 0.375, rot: 0.00, fw: 1.00, eye: 1, alpha: 0.07, lean: 0 },
+    turn:  { hx: 0.715, hy: 0.378, rot: -0.06, fw: 0.52, eye: 1, alpha: 1, lean: 0 }
+  };
+
+  const demoCanvas = $("#canvas");
+  const dctx = demoCanvas.getContext("2d");
+  const DEMO_W = 960, DEMO_H = 720;
+
+  function demoPhaseAt(t) {
+    let x = t % DEMO_TOTAL;
+    for (let i = 0; i < DEMO_SCENARIO.length; i++) {
+      const p = DEMO_SCENARIO[i];
+      if (x < p.dur) return { p: p, idx: i, local: x };
+      x -= p.dur;
+    }
+    return { p: DEMO_SCENARIO[0], idx: 0, local: 0 };
+  }
+
+  function startDemo() {
+    stopCamera(true);
+    resetSession();
+    session.running = true;
+    session.mode = "demo";
+    session.startWall = new Date();
+    demo.active = true;
+    demo.t = 0;
+    demo.lastPhaseIdx = -1;
+    demo.cur = Object.assign({}, DEMO_POSE.focus);
+    demo.tgt = Object.assign({}, DEMO_POSE.focus);
+    demo.phase = DEMO_SCENARIO[0];
+    demo.metrics = { pitch: 4, yaw: 0, roll: 0, eye: 4 };
+    demoCanvas.width = DEMO_W; demoCanvas.height = DEMO_H;
+    demoCanvas.classList.remove("mirror");
+    $("#video").classList.add("mirror");
+    $("#stage").setAttribute("data-mode", "demo");
+    $("#poster").classList.add("hide");
+    $("#blocker").classList.remove("show");
+    $("#sourceText").textContent = "데모(가상 학생)";
+    $("#btnStop").disabled = false;
+    $("#btnReport").disabled = true;
+    $("#tabDemo").classList.add("on");
+    $("#tabCamera").classList.remove("on");
+    $("#btnStartCam").textContent = "📷 카메라로 순공 측정 시작";
+    setState("focus", { force: true });
+    updateHUD();
+    $("#phaseTag").textContent = "데모";
+    $("#phaseText").textContent = "가상 학생으로 집중→주의→이탈 시나리오를 재생합니다.";
+    toast("데모 모드 시작 — 카메라 없이 전체 기능을 체험할 수 있어요.", "");
+  }
+
+  function stopDemo() {
+    demo.active = false;
+    demo.t = 0;
+    demo.lastPhaseIdx = -1;
+  }
+
+  function demoStep(dt) {
+    demo.t += dt;
+    const ph = demoPhaseAt(demo.t);
+    demo.phase = ph.p;
+    if (ph.idx !== demo.lastPhaseIdx) {
+      demo.lastPhaseIdx = ph.idx;
+      demo.tgt = Object.assign({}, DEMO_POSE[ph.p.pose]);
+      $("#phaseTag").textContent = ph.p.tag;
+      $("#phaseText").textContent = ph.p.text;
+    }
+    // 지수 보간 (부드러운 자세 전환)
+    const k = 1 - Math.exp(-dt / 210);
+    for (const key in demo.tgt) demo.cur[key] = lerp(demo.cur[key], demo.tgt[key], k);
+
+    // 상태 전환 (주의/이탈 진입 시 카운트)
+    setState(ph.p.state, { reason: ph.p.pose === "sleep" ? "sleep" : ph.p.pose === "gone" ? "noFace" : ph.p.pose === "turn" ? "turn" : "neck" });
+
+    // 가상 HUD 수치
+    const c = demo.cur;
+    const m = demo.metrics;
+    m.pitch = lerp(m.pitch, c.rot * 190 + (1 - c.eye) * 6 + 4, k);
+    m.yaw = lerp(m.yaw, c.hx > 0.6 ? 42 : (c.hx - 0.5) * 120, k);
+    m.roll = lerp(m.roll, -c.rot * 40, k);
+    m.eye = lerp(m.eye, (1 - c.eye) * 96, k);
+    $("#mPitch").textContent = Math.round(m.pitch) + "°";
+    $("#mYaw").textContent = Math.round(m.yaw) + "°";
+    $("#mRoll").textContent = Math.round(m.roll) + "°";
+    $("#mEye").textContent = Math.round(m.eye) + "%";
+    $("#mPitch").className = m.pitch > 20 ? "amber" : "mint";
+    $("#mYaw").className = Math.abs(m.yaw) > 30 ? "red" : "";
+    $("#mRoll").className = Math.abs(m.roll) > 12 ? "amber" : "";
+    $("#mEye").className = m.eye > 60 ? "amber" : "mint";
+    $("#fpsText").textContent = "30 fps";
+
+    drawDemo(demo.t);
+  }
+
+  function drawDemo(time) {
+    const W = DEMO_W, H = DEMO_H;
+    const ctx = dctx;
+    const c = demo.cur;
+    const px = function (nx) { return nx * W; };
+    const py = function (ny) { return ny * H; };
+
+    ctx.clearRect(0, 0, W, H);
+
+    // ── 배경: 공부방 ──
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#0d2136");
+    bg.addColorStop(0.55, "#0a1729");
+    bg.addColorStop(1, "#070f1a");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 창문 빛
+    const win = ctx.createRadialGradient(px(0.16), py(0.16), 10, px(0.16), py(0.16), px(0.4));
+    win.addColorStop(0, "rgba(86,160,255,.20)");
+    win.addColorStop(1, "rgba(86,160,255,0)");
+    ctx.fillStyle = win; ctx.fillRect(0, 0, W, H);
+
+    // 격자(모눈) 느낌의 배경 그리드
+    ctx.strokeStyle = "rgba(110,170,230,.06)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    // 스캔 라인 (AI 분석 느낌)
+    const scanY = ((time / 2600) % 1) * H;
+    const sg = ctx.createLinearGradient(0, scanY - 60, 0, scanY + 60);
+    sg.addColorStop(0, "rgba(55,227,174,0)");
+    sg.addColorStop(0.5, "rgba(55,227,174,.10)");
+    sg.addColorStop(1, "rgba(55,227,174,0)");
+    ctx.fillStyle = sg; ctx.fillRect(0, scanY - 60, W, 120);
+
+    const alpha = c.alpha;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    const breathe = Math.sin(time / 900) * 0.006;
+    const cx = px(0.5);
+    const headX = px(c.hx);
+    const headY = py(c.hy) + breathe * H;
+    const headRX = px(0.088) * c.fw;
+    const headRY = py(0.104);
+    const shoulderY = py(0.63 + breathe);
+    const deskY = py(0.80);
+    const hipY = py(0.90);
+    const shHalf = px(c.lean ? 0.155 : 0.145);
+
+    // ── 의자 등받이 ──
+    ctx.fillStyle = "rgba(30,58,88,.75)";
+    roundRect(ctx, cx - px(0.17), py(0.60), px(0.34), py(0.34), 26);
+    ctx.fill();
+
+    // ── 몸통 ──
+    ctx.beginPath();
+    ctx.moveTo(cx - shHalf, shoulderY);
+    ctx.quadraticCurveTo(cx - px(0.16), py(0.74), cx - px(0.135), hipY);
+    ctx.lineTo(cx + px(0.135), hipY);
+    ctx.quadraticCurveTo(cx + px(0.16), py(0.74), cx + shHalf, shoulderY);
+    ctx.quadraticCurveTo(cx, shoulderY - px(0.045), cx - shHalf, shoulderY);
+    ctx.closePath();
+    const bodyGrad = ctx.createLinearGradient(0, shoulderY, 0, hipY);
+    bodyGrad.addColorStop(0, "#2a5580");
+    bodyGrad.addColorStop(1, "#16324f");
+    ctx.fillStyle = bodyGrad;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(120,190,235,.35)";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // ── 팔 (책상으로) ──
+    const armReachX = px(0.30), armReachX2 = px(0.70);
+    ctx.strokeStyle = "#1f4568";
+    ctx.lineWidth = px(0.038);
+    ctx.lineCap = "round";
+    // 왼팔
+    ctx.beginPath();
+    ctx.moveTo(cx - shHalf + px(0.01), shoulderY + px(0.02));
+    ctx.quadraticCurveTo(cx - px(0.24), py(0.73), armReachX, deskY - px(0.02));
+    ctx.stroke();
+    // 오른팔
+    ctx.beginPath();
+    ctx.moveTo(cx + shHalf - px(0.01), shoulderY + px(0.02));
+    ctx.quadraticCurveTo(cx + px(0.24), py(0.73), armReachX2, deskY - px(0.02));
+    ctx.stroke();
+
+    // ── 목 ──
+    ctx.beginPath();
+    ctx.moveTo(cx, shoulderY - px(0.01));
+    ctx.lineTo(headX, headY + headRY * 0.75);
+    ctx.lineWidth = px(0.048);
+    ctx.strokeStyle = "#2f5c86";
+    ctx.stroke();
+
+    // ── 머리 ──
+    const hg = ctx.createRadialGradient(headX - headRX * 0.3, headY - headRY * 0.4, 6, headX, headY, headRX * 1.9);
+    hg.addColorStop(0, "#f0c9a0");
+    hg.addColorStop(1, "#d3a175");
+    ctx.beginPath();
+    ctx.ellipse(headX, headY, headRX, headRY, c.rot, 0, Math.PI * 2);
+    ctx.fillStyle = hg;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,224,190,.5)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 머리카락
+    ctx.beginPath();
+    ctx.ellipse(headX, headY - headRY * 0.42, headRX * 1.03, headRY * 0.72, c.rot, Math.PI * 1.02, Math.PI * 2.02);
+    ctx.fillStyle = "#20344b";
+    ctx.fill();
+
+    // ── 얼굴 (눈/입) ──
+    const eyeY = headY - headRY * 0.10;
+    const eyeDX = headRX * 0.40;
+    ctx.strokeStyle = "#3a2a22";
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    [-1, 1].forEach(function (sgn) {
+      const ex = headX + sgn * eyeDX * Math.cos(c.rot) - 0 * Math.sin(c.rot);
+      const ey = eyeY + sgn * eyeDX * Math.sin(c.rot) * 0.0;
+      if (c.eye > 0.35) {
+        ctx.beginPath(); ctx.arc(ex, ey, headRX * 0.105, 0, Math.PI * 2); ctx.fillStyle = "#2b2b33"; ctx.fill();
+        ctx.beginPath(); ctx.arc(ex - headRX * 0.03, ey - headRY * 0.03, headRX * 0.032, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.moveTo(ex - headRX * 0.12, ey); ctx.quadraticCurveTo(ex, ey + headRY * 0.05, ex + headRX * 0.12, ey); ctx.stroke();
+      }
+    });
+    // 입
+    ctx.beginPath();
+    ctx.moveTo(headX - headRX * 0.13, headY + headRY * 0.36);
+    ctx.quadraticCurveTo(headX, headY + headRY * (0.36 + 0.06 * (1 - Math.abs(c.rot))), headX + headRX * 0.13, headY + headRY * 0.36);
+    ctx.strokeStyle = "#8a5b42"; ctx.lineWidth = 2.5; ctx.stroke();
+
+    // ── 랜드마크(얼굴 링 + 관절) ──
+    ctx.strokeStyle = "rgba(55,227,174,.55)";
+    ctx.fillStyle = "rgba(120,255,220,.9)";
+    ctx.lineWidth = 1.6;
+
+    // 얼굴 링 (12점)
+    const ringPts = [];
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * Math.PI * 2 + c.rot;
+      const rx = headRX * 1.14, ry = headRY * 1.12;
+      ringPts.push([headX + Math.cos(a) * rx, headY + Math.sin(a) * ry]);
+    }
+    ctx.beginPath();
+    ringPts.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
+    ctx.closePath();
+    ctx.stroke();
+    ringPts.forEach(function (p) {
+      ctx.beginPath(); ctx.arc(p[0], p[1], 2.6, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // 눈 랜드마크
+    [-1, 1].forEach(function (sgn) {
+      const ex = headX + sgn * eyeDX, ey = eyeY;
+      ctx.beginPath(); ctx.arc(ex, ey, 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fill();
+      ctx.beginPath(); ctx.arc(ex, ey, 8.5, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(55,227,174,.75)"; ctx.stroke();
+    });
+
+    // 어깨·팔꿈치·손목 관절
+    const joints = [
+      [cx - shHalf, shoulderY],
+      [cx + shHalf, shoulderY],
+      [cx - px(0.235), py(0.725)],
+      [cx + px(0.235), py(0.725)],
+      [armReachX, deskY - px(0.02)],
+      [armReachX2, deskY - px(0.02)],
+      [cx, py(0.76)],
+      [cx, py(0.86)]
+    ];
+    ctx.strokeStyle = "rgba(55,227,174,.42)";
+    ctx.lineWidth = 2;
+    // 골격 연결
+    ctx.beginPath();
+    ctx.moveTo(joints[0][0], joints[0][1]); ctx.lineTo(joints[2][0], joints[2][1]); ctx.lineTo(joints[4][0], joints[4][1]);
+    ctx.moveTo(joints[1][0], joints[1][1]); ctx.lineTo(joints[3][0], joints[3][1]); ctx.lineTo(joints[5][0], joints[5][1]);
+    ctx.moveTo(joints[6][0], joints[6][1]); ctx.lineTo(joints[7][0], joints[7][1]);
+    ctx.moveTo(joints[0][0], joints[0][1]); ctx.lineTo(joints[6][0], joints[6][1]); ctx.lineTo(joints[1][0], joints[1][1]);
+    ctx.stroke();
+    // 목-머리 연결
+    ctx.beginPath();
+    ctx.moveTo(cx, shoulderY - px(0.01)); ctx.lineTo(headX, headY + headRY * 0.72);
+    ctx.strokeStyle = "rgba(55,227,174,.42)";
+    ctx.stroke();
+
+    joints.forEach(function (j) {
+      ctx.beginPath(); ctx.arc(j[0], j[1], 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(140,255,225,.95)"; ctx.fill();
+    });
+
+    ctx.restore();
+
+    // ── 책상 ──
+    const deskGrad = ctx.createLinearGradient(0, deskY, 0, H);
+    deskGrad.addColorStop(0, "#1d3550");
+    deskGrad.addColorStop(1, "#0c1828");
+    ctx.fillStyle = deskGrad;
+    ctx.fillRect(0, deskY, W, H - deskY);
+    ctx.strokeStyle = "rgba(120,190,235,.28)";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, deskY); ctx.lineTo(W, deskY); ctx.stroke();
+
+    // 노트/교재
+    ctx.save();
+    ctx.translate(px(0.30), deskY + py(0.045));
+    ctx.rotate(-0.03);
+    ctx.fillStyle = "#e8eef7";
+    roundRect(ctx, 0, 0, px(0.17), py(0.075), 6); ctx.fill();
+    ctx.strokeStyle = "rgba(60,90,130,.55)"; ctx.lineWidth = 1.5;
+    for (let i = 1; i < 5; i++) {
+      ctx.beginPath(); ctx.moveTo(px(0.012), i * py(0.014)); ctx.lineTo(px(0.158), i * py(0.014)); ctx.stroke();
+    }
+    ctx.restore();
+
+    // 필통/컵
+    ctx.fillStyle = "rgba(60,120,170,.55)";
+    roundRect(ctx, px(0.72), deskY + py(0.03), px(0.05), py(0.06), 6); ctx.fill();
+
+    // ── 상태별 효과 ──
+    const st = session.state;
+    if (st === "focus") {
+      // 회전하는 민트 링
+      ctx.save();
+      ctx.translate(headX, headY);
+      ctx.rotate(time / 1400);
+      ctx.strokeStyle = "rgba(55,227,174,.95)";
+      ctx.lineWidth = 3;
+      ctx.setLineDash([12, 16]);
+      ctx.beginPath(); ctx.arc(0, 0, headRX * 1.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      ctx.font = "700 22px -apple-system, 'Malgun Gothic', sans-serif";
+      ctx.fillStyle = "rgba(120,255,225,.95)";
+      ctx.textAlign = "center";
+      ctx.fillText("✓ 집중 유지 · 순공 +", headX, headY - headRY * 1.85);
+    } else if (st === "warn") {
+      const sleeping = demo.phase && demo.phase.pose === "sleep";
+      ctx.strokeStyle = "rgba(255,182,72,.95)";
+      ctx.lineWidth = 3;
+      ctx.setLineDash([9, 9]);
+      ctx.beginPath(); ctx.arc(headX, headY, headRX * 1.55, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.font = "700 22px -apple-system, 'Malgun Gothic', sans-serif";
+      ctx.fillStyle = "rgba(255,205,130,.98)";
+      ctx.textAlign = "center";
+      ctx.fillText(sleeping ? "Zzz… 눈 감김 감지" : "고개 34° 숙임 · 거북목 주의", headX, headY - headRY * 1.95);
+      if (!sleeping) {
+        // 각도 호
+        ctx.strokeStyle = "rgba(255,182,72,.8)";
+        ctx.beginPath();
+        ctx.moveTo(cx, py(0.575));
+        ctx.lineTo(headX, headY + headRY * 0.7);
+        ctx.lineWidth = 2.4; ctx.stroke();
+      } else {
+        ctx.font = "700 20px -apple-system, sans-serif";
+        ctx.fillText("z z", headX + headRX * 1.3, headY - headRY * 1.1);
+      }
+    } else if (st === "away") {
+      // 붉은 비네트
+      const rv = ctx.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, H * 0.85);
+      rv.addColorStop(0, "rgba(255,98,114,0)");
+      rv.addColorStop(1, "rgba(255,98,114,.22)");
+      ctx.fillStyle = rv; ctx.fillRect(0, 0, W, H);
+
+      // 스캔 브래킷
+      ctx.strokeStyle = "rgba(255,120,135,.85)";
+      ctx.lineWidth = 3;
+      const bw = px(0.26), bh = py(0.34), bx = W / 2 - bw / 2, by = py(0.16);
+      const corner = 26;
+      [[bx, by, 1, 1], [bx + bw, by, -1, 1], [bx, by + bh, 1, -1], [bx + bw, by + bh, -1, -1]].forEach(function (c) {
+        ctx.beginPath();
+        ctx.moveTo(c[0] + c[2] * corner, c[1]);
+        ctx.lineTo(c[0], c[1]);
+        ctx.lineTo(c[0], c[1] + c[3] * corner);
+        ctx.stroke();
+      });
+      ctx.font = "700 22px -apple-system, 'Malgun Gothic', sans-serif";
+      ctx.fillStyle = "rgba(255,160,172,.98)";
+      ctx.textAlign = "center";
+      ctx.fillText("사람 미감지 · 타이머 일시정지", W / 2, by + bh + 42);
+      ctx.font = "600 16px -apple-system, 'Malgun Gothic', sans-serif";
+      ctx.fillStyle = "rgba(255,180,190,.7)";
+      ctx.fillText("돌아오면 자동으로 다시 측정합니다", W / 2, by + bh + 70);
+    }
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /* ═══════════════════════════════════════════════
+     4. 실제 AI 카메라 모드 (MediaPipe Tasks Vision)
+     ═══════════════════════════════════════════════ */
+  const MODEL_URL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+  const CDN_CANDIDATES = [
+    { js: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14", wasm: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm" },
+    { js: "https://unpkg.com/@mediapipe/tasks-vision@0.10.14", wasm: "https://unpkg.com/@mediapipe/tasks-vision@0.10.14/wasm" },
+    { js: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21", wasm: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm" }
+  ];
+
+  const cam = {
+    active: false,
+    starting: false,
+    stream: null,
+    landmarker: null,
+    video: $("#video"),
+    canvas: $("#canvas"),
+    ctx: null,
+    lastVideoTime: -1,
+    landmarks: null,
+    blendshapes: null,
+    fps: 0,
+    fpsCount: 0,
+    fpsAt: 0,
+    // 보정 기준값
+    base: null,
+    samples: [],
+    smooth: { yaw: 0, roll: 0, pitch: 0, near: 0, eye: 0 },
+    noFaceSince: 0,
+    pending: null,
+    pendingSince: 0,
+    lastAlertAt: 0
+  };
+  cam.ctx = cam.canvas.getContext("2d");
+
+  function setBlocker(icon, title, desc, showRetry) {
+    $("#blockerIc").textContent = icon;
+    $("#blockerTitle").textContent = title;
+    $("#blockerDesc").textContent = desc;
+    $("#btnBlockerRetry").style.display = showRetry ? "" : "none";
+    $("#blocker").classList.add("show");
+  }
+  function hideBlocker() { $("#blocker").classList.remove("show"); }
+
+  async function loadVision() {
+    let lastErr = null;
+    for (let i = 0; i < CDN_CANDIDATES.length; i++) {
+      const c = CDN_CANDIDATES[i];
+      try {
+        const mod = await import(/* webpackIgnore: true */ c.js);
+        if (mod && mod.FaceLandmarker && mod.FilesetResolver) return { mod: mod, wasm: c.wasm };
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error("vision_load_failed");
+  }
+
+  async function startCamera() {
+    if (cam.active || cam.starting) return;
+    cam.starting = true;
+    stopDemo();
+    resetSession();
+    applyStateUI(null);
+    updateHUD();
+    hideBlocker();
+    $("#poster").classList.add("hide");
+    $("#stage").setAttribute("data-mode", "camera");
+    $("#tabCamera").classList.add("on");
+    $("#tabDemo").classList.remove("on");
+    $("#sourceText").textContent = "모델 로딩 중…";
+    $("#phaseTag").textContent = "준비";
+    $("#phaseText").textContent = "AI 얼굴 분석 모델을 불러오고 있습니다…";
+
+    // 1) 모델
+    if (!cam.landmarker) {
+      let loaded;
+      try {
+        loaded = await loadVision();
+      } catch (e) {
+        cam.starting = false;
+        $("#sourceText").textContent = "모델 로드 실패";
+        setBlocker("📡", "AI 모델을 불러오지 못했어요",
+          "인터넷 연결(CDN)이 막혀 있거나 잠시 느린 상태예요. 데모 모드에서는 모든 기능을 그대로 체험할 수 있습니다.", true);
+        $("#phaseText").textContent = "네트워크 문제로 AI 모델을 받지 못했습니다. 데모 모드로 체험해 보세요.";
+        return;
+      }
+      try {
+        const fileset = await loaded.mod.FilesetResolver.forVisionTasks(loaded.wasm);
+        const opts = {
+          baseOptions: { modelAssetPath: MODEL_URL, delegate: "GPU" },
+          runningMode: "VIDEO",
+          numFaces: 1,
+          outputFaceBlendshapes: true,
+          outputFacialTransformationMatrixes: false,
+          minFaceDetectionConfidence: 0.5,
+          minFacePresenceConfidence: 0.5,
+          minTrackingConfidence: 0.5
+        };
+        try {
+          cam.landmarker = await loaded.mod.FaceLandmarker.createFromOptions(fileset, opts);
+        } catch (e) {
+          opts.baseOptions.delegate = "CPU";
+          cam.landmarker = await loaded.mod.FaceLandmarker.createFromOptions(fileset, opts);
+        }
+      } catch (e) {
+        cam.starting = false;
+        setBlocker("🧩", "AI 모델 초기화 실패",
+          "이 브라우저에서 모델을 초기화하지 못했어요. 크롬/사파리 최신 버전에서 다시 시도하거나 데모 모드로 체험해 주세요.", true);
+        return;
+      }
+    }
+
+    // 2) 카메라
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("unsupported");
+      cam.stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
+      });
+    } catch (e) {
+      cam.starting = false;
+      const n = e && e.name ? e.name : "";
+      if (n === "NotAllowedError" || n === "SecurityError") {
+        setBlocker("🔐", "카메라 권한이 꺼져 있어요",
+          "주소창 옆 자물쇠(또는 ⓘ) 아이콘 → 카메라 → ‘허용’으로 바꾼 뒤 다시 시도해 주세요. 영상은 기기 밖으로 나가지 않습니다.", true);
+      } else if (n === "NotFoundError" || n === "OverconstrainedError") {
+        setBlocker("📷", "카메라를 찾지 못했어요",
+          "연결된 카메라가 없거나 다른 앱이 사용 중일 수 있어요. 데모 모드로는 지금 바로 체험할 수 있습니다.", true);
+      } else if (n === "NotReadableError") {
+        setBlocker("⚠️", "카메라가 다른 앱에서 사용 중이에요",
+          "화상회의·카메라 앱을 닫고 다시 시도해 주세요.", true);
+      } else {
+        setBlocker("📷", "카메라를 켤 수 없어요",
+          "이 브라우저에서 카메라를 열 수 없습니다(파일을 직접 열었다면 브라우저 보안 설정일 수 있어요). 데모 모드로 전체 기능을 체험해 보세요.", true);
+      }
+      $("#sourceText").textContent = "카메라 대기";
+      return;
+    }
+
+    try {
+      cam.video.srcObject = cam.stream;
+      await cam.video.play();
+    } catch (e) {
+      cam.starting = false;
+      setBlocker("📷", "영상을 시작하지 못했어요", "잠시 후 다시 시도하거나 데모 모드로 체험해 주세요.", true);
+      return;
+    }
+
+    cam.canvas.classList.add("mirror");
+    cam.canvas.width = cam.video.videoWidth || 1280;
+    cam.canvas.height = cam.video.videoHeight || 720;
+
+    // 세션 시작
+    resetSession();
+    session.running = true;
+    session.mode = "camera";
+    session.startWall = new Date();
+    cam.active = true;
+    cam.starting = false;
+    cam.base = null; cam.samples = []; cam.noFaceSince = 0;
+    cam.pending = null; cam.pendingSince = 0;
+    cam.smooth = { yaw: 0, roll: 0, pitch: 0, near: 0, eye: 0 };
+    $("#sourceText").textContent = "실시간 카메라";
+    $("#btnStop").disabled = false;
+    $("#btnReport").disabled = true;
+    $("#phaseTag").textContent = "자세 보정";
+    $("#phaseText").textContent = "정면을 바라보고 바른 자세를 2초만 유지해 주세요. 기준 자세를 저장합니다.";
+    setState("focus", { force: true });
+    updateHUD();
+  }
+
+  function stopCamera(silent) {
+    cam.active = false;
+    cam.starting = false;
+    cam.landmarks = null;
+    cam.blendshapes = null;
+    cam.lastVideoTime = -1;
+    cam.base = null; cam.samples = [];
+    if (cam.stream) {
+      cam.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      cam.stream = null;
+    }
+    try { cam.video.srcObject = null; } catch (e) {}
+    if (!silent) {
+      const c = cam.canvas.getContext("2d");
+      c.clearRect(0, 0, cam.canvas.width, cam.canvas.height);
+    }
+  }
+
+  // 랜드마크 인덱스 묶음 (MediaPipe FaceMesh 표준)
+  const MESH = {
+    oval: [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109],
+    leftEye: [33, 7, 163, 144, 145, 153, 154, 155, 133, 173, 157, 158, 159, 160, 161, 246],
+    rightEye: [263, 249, 390, 373, 374, 380, 381, 382, 362, 398, 384, 385, 386, 387, 388, 466],
+    browL: [70, 63, 105, 66, 107, 55, 65, 52, 53, 46],
+    browR: [300, 293, 334, 296, 336, 285, 295, 282, 283, 276],
+    lips: [61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 375, 321, 405, 314, 17, 84, 181, 91, 146],
+    nose: [168, 6, 197, 195, 5, 4, 1, 2, 98, 327]
+  };
+
+  function bsValue(bs, name) {
+    if (!bs || !bs.categories) return 0;
+    for (let i = 0; i < bs.categories.length; i++) {
+      if (bs.categories[i].categoryName === name) return bs.categories[i].score;
+    }
+    return 0;
+  }
+
+  function measureFace(lm, bs) {
+    const l = lm[234], r = lm[454], top = lm[10], chin = lm[152], nose = lm[1];
+    const eL = lm[33], eR = lm[263];
+    const faceW = Math.hypot(r.x - l.x, r.y - l.y) || 0.001;
+    const faceH = Math.hypot(chin.x - top.x, chin.y - top.y) || 0.001;
+    const eyeMidX = (eL.x + eR.x) / 2, eyeMidY = (eL.y + eR.y) / 2;
+    const midX = (l.x + r.x) / 2;
+    const yaw = ((nose.x - midX) / (faceW / 2)) * 60;                       // 좌우 회전(도 근사)
+    const roll = Math.atan2(eR.y - eL.y, eR.x - eL.x) * 180 / Math.PI;      // 기울기
+    const pitchN = (eyeMidY - top.y) / faceH;                              // 고개 숙임 지표(0~1)
+    const centerY = (top.y + chin.y) / 2;
+    const blink = (bsValue(bs, "eyeBlinkLeft") + bsValue(bs, "eyeBlinkRight")) / 2;
+    return { yaw: yaw, roll: roll, pitch: pitchN, faceH: faceH, faceW: faceW, centerY: centerY, blink: blink };
+  }
+
+  function classify(m, now) {
+    // 기준 자세 보정 (앞 1.8초)
+    if (!cam.base) {
+      cam.samples.push(m);
+      if (cam.samples.length < 22) return null; // 아직 보정 중
+      const avg = function (k) {
+        return cam.samples.reduce(function (a, s) { return a + s[k]; }, 0) / cam.samples.length;
+      };
+      cam.base = { pitch: avg("pitch"), faceH: avg("faceH"), centerY: avg("centerY") };
+      $("#phaseTag").textContent = "측정 중";
+      $("#phaseText").textContent = "자세 판정 중입니다. 집중 상태에서 순공 시간이 올라갑니다.";
+    }
+
+    const b = cam.base;
+    let next = "focus", reason = "";
+
+    if (Math.abs(m.yaw) > 30) { next = "away"; reason = "turn"; }
+    else if (Math.abs(m.roll) > 24) { next = "warn"; reason = "tilt"; }
+    else if (m.blink > 0.55) { next = "warn"; reason = "sleep"; }
+    else if (m.faceH > b.faceH * 1.18) { next = "warn"; reason = "neck"; }
+    else if (m.pitch > b.pitch + 0.055) { next = "warn"; reason = "down"; }
+    else if (m.centerY > b.centerY + 0.13) { next = "warn"; reason = "lie"; }
+    return { state: next, reason: reason };
+  }
+
+  function camStep(now) {
+    if (!cam.active) return;
+    const v = cam.video;
+    if (!v || !v.videoWidth) return;
+    if (cam.canvas.width !== v.videoWidth) {
+      cam.canvas.width = v.videoWidth;
+      cam.canvas.height = v.videoHeight;
+    }
+    if (v.currentTime !== cam.lastVideoTime) {
+      cam.lastVideoTime = v.currentTime;
+      cam.fpsCount++;
+      if (now - cam.fpsAt > 900) {
+        cam.fps = Math.round(cam.fpsCount * 1000 / (now - cam.fpsAt));
+        cam.fpsCount = 0; cam.fpsAt = now;
+        $("#fpsText").textContent = cam.fps + " fps";
+      }
+      let res = null;
+      try {
+        res = cam.landmarker.detectForVideo(v, now);
+      } catch (e) {
+        res = null;
+      }
+      if (res && res.faceLandmarks && res.faceLandmarks.length) {
+        cam.landmarks = res.faceLandmarks[0];
+        cam.blendshapes = res.faceBlendshapes && res.faceBlendshapes.length ? res.faceBlendshapes[0] : null;
+        cam.noFaceSince = 0;
+        const m = measureFace(cam.landmarks, cam.blendshapes);
+        // 지수 평활
+        const k = 0.35;
+        cam.smooth.yaw = lerp(cam.smooth.yaw, m.yaw, k);
+        cam.smooth.roll = lerp(cam.smooth.roll, m.roll, k);
+        cam.smooth.pitch = lerp(cam.smooth.pitch, m.pitch, k);
+        cam.smooth.near = lerp(cam.smooth.near, m.faceH, k);
+        cam.smooth.blink = lerp(cam.smooth.blink || 0, m.blink, k);
+        const r = classify(m, now);
+        if (r) {
+          // 상태 디바운스 (0.45초 유지되어야 반영)
+          if (r.state === session.state) {
+            cam.pending = null;
+          } else {
+            if (cam.pending !== r.state) { cam.pending = r.state; cam.pendingSince = now; }
+            if (now - cam.pendingSince > 450) {
+              setState(r.state, { reason: r.reason });
+              cam.pending = null;
+              if (r.reason === "neck") $("#phaseText").textContent = "고개가 앞으로 나왔어요. 턱을 살짝 당겨 보세요.";
+              else if (r.reason === "sleep") $("#phaseText").textContent = "눈 감김이 감지됐어요. 고개를 들고 심호흡 한 번!";
+              else if (r.reason === "tilt") $("#phaseText").textContent = "고개가 기울어 있어요. 정면으로 맞춰 보세요.";
+              else if (r.reason === "turn") $("#phaseText").textContent = "시선이 화면을 벗어났어요. 돌아오면 다시 셉니다.";
+              else if (r.state === "focus") $("#phaseText").textContent = "정면·바른 자세 — 순공 시간이 쌓이고 있어요.";
+            }
+          }
+        }
+        // HUD
+        $("#mPitch").textContent = Math.round(cam.smooth.pitch * 100) + "%";
+        $("#mPitch").className = cam.base && cam.smooth.pitch > cam.base.pitch + 0.055 ? "amber" : "mint";
+        $("#mYaw").textContent = Math.round(cam.smooth.yaw) + "°";
+        $("#mYaw").className = Math.abs(cam.smooth.yaw) > 30 ? "red" : "";
+        $("#mRoll").textContent = Math.round(cam.smooth.roll) + "°";
+        $("#mRoll").className = Math.abs(cam.smooth.roll) > 24 ? "amber" : "";
+        $("#mEye").textContent = Math.round((cam.smooth.blink || 0) * 100) + "%";
+        $("#mEye").className = (cam.smooth.blink || 0) > 0.55 ? "amber" : "mint";
+      } else {
+        // 사람 미감지
+        if (!cam.noFaceSince) cam.noFaceSince = now;
+        cam.landmarks = null;
+        if (now - cam.noFaceSince > 1100) setState("away", { reason: "noFace" });
+        $("#mPitch").textContent = "--";
+        $("#mYaw").textContent = "--";
+        $("#mRoll").textContent = "--";
+        $("#mEye").textContent = "--";
+      }
+    }
+    drawCameraOverlay(now);
+  }
+
+  function drawCameraOverlay(now) {
+    const ctx = cam.ctx, W = cam.canvas.width, H = cam.canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const lm = cam.landmarks;
+
+    // 스캔 그리드 (항상)
+    ctx.strokeStyle = "rgba(55,227,174,.07)";
+    ctx.lineWidth = 1;
+    const step = Math.max(60, W / 16);
+    for (let x = 0; x < W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    if (!lm) {
+      // 스캔 라인
+      const sy = ((now / 14) % H);
+      const g = ctx.createLinearGradient(0, sy - 70, 0, sy + 70);
+      g.addColorStop(0, "rgba(55,227,174,0)");
+      g.addColorStop(0.5, "rgba(55,227,174,.16)");
+      g.addColorStop(1, "rgba(55,227,174,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, sy - 70, W, 140);
+      return;
+    }
+
+    const col = session.state === "warn" ? "rgba(255,182,72," : session.state === "away" ? "rgba(255,98,114," : "rgba(55,227,174,";
+
+    // 메시 윤곽
+    const drawPath = function (idx, close, width, alpha) {
+      ctx.beginPath();
+      for (let i = 0; i < idx.length; i++) {
+        const p = lm[idx[i]];
+        if (!p) continue;
+        const x = p.x * W, y = p.y * H;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      if (close) ctx.closePath();
+      ctx.strokeStyle = col + (alpha || 0.9) + ")";
+      ctx.lineWidth = width || 2;
+      ctx.stroke();
+    };
+    drawPath(MESH.oval, true, 2.4, 0.85);
+    drawPath(MESH.leftEye, true, 2, 0.95);
+    drawPath(MESH.rightEye, true, 2, 0.95);
+    drawPath(MESH.browL, false, 1.8, 0.7);
+    drawPath(MESH.browR, false, 1.8, 0.7);
+    drawPath(MESH.lips, true, 2, 0.85);
+    drawPath(MESH.nose, false, 1.6, 0.6);
+
+    // 전체 랜드마크 점 (3개마다)
+    ctx.fillStyle = col + "0.55)";
+    for (let i = 0; i < lm.length; i += 3) {
+      const p = lm[i];
+      ctx.beginPath();
+      ctx.arc(p.x * W, p.y * H, 1.7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 바운딩 박스 + 코너 브래킷
+    let minX = 1, minY = 1, maxX = 0, maxY = 0;
+    for (let i = 0; i < lm.length; i++) {
+      const p = lm[i];
+      if (p.x < minX) minX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y > maxY) maxY = p.y;
+    }
+    const pad = 0.03;
+    const bx = (minX - pad) * W, by = (minY - pad) * H;
+    const bw = (maxX - minX + pad * 2) * W, bh = (maxY - minY + pad * 2) * H;
+    ctx.strokeStyle = col + "0.85)";
+    ctx.lineWidth = 3;
+    const corner = Math.min(bw, bh) * 0.18;
+    [[bx, by, 1, 1], [bx + bw, by, -1, 1], [bx, by + bh, 1, -1], [bx + bw, by + bh, -1, -1]].forEach(function (c) {
+      ctx.beginPath();
+      ctx.moveTo(c[0] + c[2] * corner, c[1]);
+      ctx.lineTo(c[0], c[1]);
+      ctx.lineTo(c[0], c[1] + c[3] * corner);
+      ctx.stroke();
+    });
+
+    // 눈 중심 ↔ 코 ↔ 정면축 (각도 시각화)
+    const eL = lm[33], eR = lm[263], nose = lm[1];
+    const ex = (eL.x + eR.x) / 2 * W, ey = (eL.y + eR.y) / 2 * H;
+    ctx.strokeStyle = col + "0.95)";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(eL.x * W, eL.y * H); ctx.lineTo(eR.x * W, eR.y * H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(nose.x * W, nose.y * H); ctx.stroke();
+    ctx.beginPath(); ctx.arc(nose.x * W, nose.y * H, 5, 0, Math.PI * 2);
+    ctx.fillStyle = col + "1)"; ctx.fill();
+
+    // 상태 배지 (좌하단, 캔버스는 미러라 좌표 반전해서 그림)
+    ctx.save();
+    ctx.translate(W, 0);
+    ctx.scale(-1, 1);
+    ctx.font = "700 17px -apple-system, 'Malgun Gothic', sans-serif";
+    const txt = session.state === "focus" ? "● 집중 · 정면" : session.state === "warn" ? "● 자세 주의" : "● 시선 이탈";
+    const tw = ctx.measureText(txt).width;
+    ctx.fillStyle = "rgba(6,13,23,.72)";
+    roundRect(ctx, 18, H - 58, tw + 26, 34, 10);
+    ctx.fill();
+    ctx.fillStyle = col + "1)";
+    ctx.fillText(txt, 31, H - 35);
+    ctx.restore();
+  }
+
+  /* ═══════════════════════════════════════════════
+     5. 메인 루프
+     ═══════════════════════════════════════════════ */
+  let lastFrame = performance.now();
+  function frame(now) {
+    const dt = Math.max(0, Math.min(400, now - lastFrame));   // v2: rAF 타임스탬프가 performance.now()보다 살짝 이를 수 있어 음수 dt 방지
+    lastFrame = now;
+    if (demo.active) demoStep(dt);
+    if (cam.active) camStep(now);
+    tick(dt);
+    if (now - session.lastDomAt > 110) {
+      session.lastDomAt = now;
+      if (session.running) updateHUD();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ═══════════════════════════════════════════════
+     6. 시작 / 정지
+     ═══════════════════════════════════════════════ */
+  function endSession() {
+    if (!session.running && session.elapsed < 1000) {
+      toast("아직 측정 기록이 없어요. 먼저 측정을 시작해 주세요 🙂", "warn");
+      return;
+    }
+    if (session.phonePaused) { phoneAwaySettle(); session.phonePaused = false; }
+    const ab = $("#awayBanner"); if (ab) ab.hidden = true;
+    session.running = false;
+    demo.active = false;
+    stopCamera(true);
+    $("#btnStop").disabled = true;
+    $("#poster").classList.add("hide");
+    $("#sourceText").textContent = "측정 종료";
+    $("#phaseTag").textContent = "종료";
+    $("#phaseText").textContent = "리포트에서 오늘의 순공을 확인하세요.";
+    $("#stage").setAttribute("data-state", "idle");
+    $("#stateText").textContent = "측정 종료";
+    $("#vState").textContent = "종료";
+    openReport();
+  }
+
+  /* ═══════════════════════════════════════════════
+     7. 리포트
+     ═══════════════════════════════════════════════ */
+  let reportSnapshot = null;
+
+  function buildCoach(s) {
+    const sc = s.score;
+    const tot = Math.max(1, s.elapsed);
+    const pf = Math.round(s.focus / tot * 100);
+    let head;
+    if (s.elapsed < 20000) {
+      head = "짧지만 시작이 반이에요. 25분 한 세션을 완주해 보면 점수가 더 정확해집니다.";
+    } else if (sc >= 85) {
+      head = "오늘 몰입이 아주 좋았어요. 같은 시간대에 내일 한 세션 더 쌓아 봅시다.";
+    } else if (sc >= 70) {
+      head = "집중은 안정적이에요. 주의가 뜬 순간 고개를 한 번만 세워도 90점대가 됩니다.";
+    } else if (sc >= 50) {
+      head = "집중 구간은 분명히 있었어요. 자리 비움이 길었던 구간을 25분 단위로 끊어 봅시다.";
+    } else {
+      head = "앉아 있는 시간보다 집중한 시간이 짧았어요. 25분 타이머 하나만 목표로 다시 시작해 봅시다.";
+    }
+    const tail = [];
+    if (s.phoneAwayCount > 0) tail.push("다른 앱 이동(폰 이탈) " + s.phoneAwayCount + "회는 앱을 닫고 '방해금지·집중 모드'를 켜 두면 절반은 줄어요");
+    if (s.awayCount > 0) tail.push("자리 비움 " + s.awayCount + "회는 휴대폰을 책상 밖에 두는 것만으로 절반은 줄어요");
+    if (s.warnCount > 0) tail.push("자세 주의 " + s.warnCount + "회는 30분마다 1분 스트레칭으로 잡아 주세요");
+    if (s.maxFocus >= 15 * 60000) tail.push("최장 순공 " + Math.floor(s.maxFocus / 60000) + "분은 좋은 페이스예요");
+    const fact = "정면 집중 비율 " + pf + "%, 순공 " + fmtKo(s.study) + ".";
+    return head + " (" + fact + (tail.length ? " " + tail[0] + "." : "") + ")";
+  }
+
+  function snapshot() {
+    const total = Math.max(1, session.elapsed + session.phoneAwayMs);
+    const pF = Math.round(session.focus / total * 100);
+    const pW = Math.round(session.warn / total * 100);
+    const pA = Math.round(session.away / total * 100);
+    return {
+      start: session.startWall || new Date(),
+      end: new Date(),
+      mode: session.mode,
+      elapsed: session.elapsed,
+      study: session.focus + session.warn,
+      focus: session.focus,
+      warn: session.warn,
+      away: session.away,
+      warnCount: session.warnCount,
+      awayCount: session.awayCount,
+      maxFocus: session.maxFocus,
+      score: score(),
+      segs: session.segs.map(function (s) { return { state: s.state, dur: s.dur }; }),
+      phoneAwayCount: session.phoneAwayCount,
+      phoneAwayMs: session.phoneAwayMs,
+      deviceMode: deviceMode,
+      pFocus: pF,
+      pWarn: pW,
+      pAway: pA,
+      pPhone: Math.max(0, 100 - pF - pW - pA)
+    };
+  }
+
+  function openReport() {
+    if (session.elapsed < 500) {
+      toast("아직 측정 기록이 없어요. 먼저 측정을 시작해 주세요 🙂", "warn");
+      return;
+    }
+    const s = snapshot();
+    s.coach = buildCoach(s);
+    reportSnapshot = s;
+
+    $("#modalSub").textContent = fmtDate(s.start) + " " + fmtTime(s.start) + " ~ " + fmtTime(s.end) +
+      " · " + (s.mode === "demo" ? "데모 시연" : "AI 카메라");
+    $("#rFocus").textContent = fmtClock(s.study);
+    $("#rScore").textContent = s.score + "점";
+    $("#rScore").style.color = scoreColor(s.score);
+    $("#rElapsed").textContent = fmtClock(s.elapsed);
+    $("#rWarn").textContent = s.warnCount + "회";
+    $("#rAway").textContent = s.awayCount + "회";
+    $("#rPhone").textContent = s.phoneAwayCount + "회";
+    $("#rPhoneTime").textContent = fmtClock(s.phoneAwayMs);
+    $("#rPhoneCnt").textContent = s.phoneAwayCount + "회";
+    $("#rBest").textContent = fmtBest(s.maxFocus);
+    $("#rRatio").textContent = "집중 " + s.pFocus + "% · 주의 " + s.pWarn + "% · 자리 이탈 " + s.pAway + "% · 폰 이탈 " + s.pPhone + "%";
+    $("#rCoach").textContent = s.coach;
+    renderTimeline($("#rTimeline"), s.segs);
+    $("#copiedTip").classList.remove("show");
+    $("#btnCopy").textContent = "📋 카톡용 리포트 복사";
+    $("#modal").classList.add("show");
+    autoSendAfterReport(s);
+  }
+
+  function buildReportText() {
+    const s = reportSnapshot;
+    if (!s) return "";
+    const pAway = s.pAway != null ? s.pAway : Math.max(0, 100 - s.pFocus - s.pWarn);
+    const phoneN = s.phoneAwayCount || 0;
+    const phoneMs = s.phoneAwayMs || 0;
+    const lines = [
+      "⏱️ 순공코치 · 입시 마인드코치 순공 리포트",
+      fmtDate(s.start) + " " + fmtTime(s.start) + " ~ " + fmtTime(s.end) + " · " + (s.mode === "demo" ? "데모 시연" : "AI 카메라"),
+      "",
+      "· 순공 시간: " + fmtKo(s.study) + " (" + fmtClock(s.study) + ")",
+      "  - 정면 집중 " + fmtKo(s.focus) + " + 자세·졸음 주의 " + fmtKo(s.warn),
+      "· 총 학습 시간: " + fmtKo(s.elapsed) + " (앱 이탈 시간 제외)",
+      "· 집중도 점수: " + s.score + "점 / 100점",
+      "· 자세·졸음 주의: " + s.warnCount + "회",
+      "· 자리 비움·딴짓: " + s.awayCount + "회",
+      "· 📱 폰 이탈: " + phoneN + "회" + (phoneMs >= 1000 ? " (누적 " + fmtKo(phoneMs) + ")" : ""),
+      "· 최장 연속 집중: " + fmtBest(s.maxFocus),
+      "· 구간 비율: 집중 " + s.pFocus + "% / 주의 " + s.pWarn + "% / 자리 이탈 " + pAway + "% / 폰 이탈 " + (s.pPhone || 0) + "%",
+      "",
+      "🤖 AI 코치: " + s.coach,
+      "",
+      "— 입시 마인드코치 · 김학민"
+    ];
+    return lines.join("\n");
+  }
+
+  function copyReport() {
+    const text = buildReportText();
+    if (!text) return;
+    const done = function () {
+      $("#btnCopy").textContent = "✓ 복사 완료";
+      $("#copiedTip").classList.add("show");
+      toast("카톡에 붙여넣기만 하면 됩니다 📋", "");
+    };
+    const fallback = function () {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else toast("복사가 막혔어요. 길게 눌러 직접 복사해 주세요.", "warn");
+      } catch (e) {
+        toast("복사가 막혔어요. 길게 눌러 직접 복사해 주세요.", "warn");
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+
+  /* ═══════════════════════════════════════════════
+     7-2. 카톡·문자 공유 (navigator.share)
+     ═══════════════════════════════════════════════ */
+  function shareSupported() { return typeof navigator !== "undefined" && typeof navigator.share === "function"; }
+
+  function updateShareBtn() {
+    const btn = $("#btnShare");
+    if (!btn) return;
+    if (shareSupported()) {
+      btn.disabled = false;
+      btn.textContent = "📤 카톡·문자로 공유";
+      btn.title = "카카오톡·문자 등으로 순공 리포트 보내기";
+    } else {
+      btn.disabled = true;
+      btn.textContent = "📤 공유 (이 브라우저 미지원)";
+      btn.title = "이 브라우저는 공유 기능을 지원하지 않아요. 복사 후 카톡에 붙여넣어 주세요.";
+    }
+  }
+
+  function shareReport() {
+    const text = buildReportText();
+    if (!text) return;
+    if (!shareSupported()) { copyReport(); return; }
+    try {
+      const p = navigator.share({ title: "순공코치 · 순공 리포트", text: text });
+      if (p && p.then) {
+        p.then(function () { toast("공유 창을 열었어요.", ""); })
+         .catch(function (err) {
+           if (err && err.name === "AbortError") return;
+           copyReport();
+         });
+      }
+    } catch (e) { copyReport(); }
+  }
+
+  /* ═══════════════════════════════════════════════
+     7-3. 텔레그램 자동 전송
+     ═══════════════════════════════════════════════ */
+  function tgReady() { return !!(tg.token.trim() && tg.chatId.trim()); }
+
+  function setSendBox(state, icon, title, status) {
+    const box = $("#sendBox");
+    if (!box) return;
+    box.setAttribute("data-state", state || "idle");
+    $("#sendIcon").textContent = icon;
+    $("#sendTitle").textContent = title;
+    $("#sendStatus").textContent = status;
+    const btn = $("#btnSendNow");
+    if (btn) btn.disabled = (state === "sending") || !tgReady();
+  }
+
+  function refreshSendBoxIdle() {
+    if (tgReady()) {
+      if (tg.auto) {
+        setSendBox("auto", "📨", "공부 종료 시 자동 전송 ON",
+          "학습을 마치면 이 리포트를 텔레그램으로 자동 전송합니다. Chat ID " + tg.chatId.trim());
+      } else {
+        setSendBox("idle", "📨", "자동 전송 OFF",
+          "설정에서 ‘공부 종료 시 자동 전송’을 켜면 종료할 때마다 바로 보냅니다. [📨 지금 전송] 또는 복사·공유로도 보낼 수 있어요.");
+      }
+    } else {
+      setSendBox("idle", "📨", "텔레그램 자동 전송 미설정",
+        "⚙️ 자동 전송 설정에서 Bot Token과 Chat ID를 넣으면 공부 종료 시 바로 보내 드려요. 복사·공유로도 보낼 수 있어요.");
+    }
+  }
+
+  // https://api.telegram.org/bot{token}/sendMessage 로 전송
+  function tgSend(text) {
+    const token = tg.token.trim(), chatId = tg.chatId.trim();
+    if (!token || !chatId) return Promise.reject(new Error("Bot Token 또는 Chat ID가 비어 있습니다"));
+    if (tg.sending) return Promise.reject(new Error("이미 전송 중입니다"));
+    tg.sending = true;
+    const url = "https://api.telegram.org/bot" + token + "/sendMessage";
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chatId, text: text, disable_web_page_preview: true })
+    }).then(function (res) {
+      return res.text().then(function (t) {
+        let data = null;
+        try { data = JSON.parse(t); } catch (e) { data = null; }
+        if (!res.ok || !data || data.ok !== true) {
+          const desc = data && data.description ? data.description : ("HTTP " + res.status);
+          throw new Error(desc);
+        }
+        return data;
+      });
+    }, function (netErr) {
+      throw new Error("네트워크 오류 (" + (netErr && netErr.message ? netErr.message : "연결 실패") + ")");
+    }).then(function (data) { tg.sending = false; return data; }, function (err) { tg.sending = false; throw err; });
+  }
+
+  function sendReportNow(isAuto) {
+    const text = buildReportText();
+    if (!text) return;
+    if (!tgReady()) {
+      setSendBox("fail", "⚠️", "텔레그램 설정이 비어 있어요", "⚙️ 자동 전송 설정에서 Bot Token과 Chat ID를 입력해 주세요.");
+      toast("텔레그램 Bot Token·Chat ID를 먼저 설정해 주세요 ⚙️", "warn");
+      return;
+    }
+    setSendBox("sending", "📨", isAuto ? "공부 종료 — 텔레그램으로 자동 전송 중…" : "텔레그램으로 전송 중…",
+      "선생님·부모님께 순공 리포트를 보내고 있어요.");
+    tgSend(text).then(function () {
+      setSendBox("ok", "✅", isAuto ? "자동 전송 완료" : "텔레그램 전송 완료",
+        "순공 리포트를 텔레그램으로 보냈어요. (" + fmtTime(new Date()) + " · Chat ID " + tg.chatId.trim() + ")");
+      toast("✅ 순공 리포트를 텔레그램으로 보냈어요.", "");
+    }).catch(function (err) {
+      setSendBox("fail", "⚠️", "텔레그램 전송 실패",
+        String(err && err.message ? err.message : err) + " — ⚙️ 자동 전송 설정에서 Bot Token·Chat ID를 확인하거나, 복사·공유로 보내 주세요.");
+      toast("⚠️ 텔레그램 전송에 실패했어요. 복사·공유로 보내 주세요.", "warn");
+    });
+  }
+
+  function autoSendAfterReport(s) {
+    refreshSendBoxIdle();
+    if (tgReady() && tg.auto) {
+      sendReportNow(true);
+    }
+  }
+
+  /* ═══════════════════════════════════════════════
+     7-4. 자동 전송 설정 모달
+     ═══════════════════════════════════════════════ */
+  function updateAutoText() {
+    const on = !!$("#tgAuto").checked;
+    $("#tgAutoText").textContent = on ? "ON" : "OFF";
+    $("#tgAutoLabel").classList.toggle("off", !on);
+  }
+
+  function openSettings() {
+    $("#tgToken").value = tg.token;
+    $("#tgChat").value = tg.chatId;
+    $("#tgAuto").checked = !!tg.auto;
+    updateAutoText();
+    const st = $("#tgTestStatus");
+    st.textContent = tgReady() ? (tg.auto ? "현재: 공부 종료 시 자동 전송 ON" : "현재: 자동 전송 OFF ([테스트 전송]으로 연결을 확인해 보세요)") : "";
+    st.className = "tg-status";
+    $("#settingsModal").classList.add("show");
+  }
+  function closeSettings() {
+    saveTgSettings(true);
+    $("#settingsModal").classList.remove("show");
+  }
+
+  function saveTgSettings(silent) {
+    tg.token = $("#tgToken").value.trim();
+    tg.chatId = $("#tgChat").value.trim();
+    tg.auto = !!$("#tgAuto").checked;
+    lsSet(LS_KEYS.token, tg.token);
+    lsSet(LS_KEYS.chat, tg.chatId);
+    lsSet(LS_KEYS.auto, tg.auto ? "1" : "0");
+    updateAutoText();
+    refreshSendBoxIdle();
+    if (!silent) toast("저장됐어요 — 이 기기 브라우저에만 보관합니다.", "");
+  }
+
+  function testTelegram() {
+    saveTgSettings(true);
+    const st = $("#tgTestStatus");
+    if (!tgReady()) {
+      st.textContent = "⚠️ Bot Token과 Chat ID를 먼저 입력해 주세요.";
+      st.className = "tg-status fail";
+      return;
+    }
+    st.textContent = "📨 테스트 메시지 전송 중…";
+    st.className = "tg-status sending";
+    tgSend("🔔 순공코치 테스트 메시지입니다. 이 메시지가 보이면 자동 전송 설정이 정상입니다. — 입시 마인드코치").then(function () {
+      st.textContent = "✅ 테스트 전송 성공! 텔레그램에 도착한 메시지를 확인해 보세요.";
+      st.className = "tg-status ok";
+    }).catch(function (err) {
+      st.textContent = "⚠️ 테스트 전송 실패: " + (err && err.message ? err.message : err);
+      st.className = "tg-status fail";
+    });
+  }
+
+  function showIdlePoster() {
+    if (session.running || cam.active) return;
+    $("#poster").classList.remove("hide");
+  }
+
+  function closeModal() {
+    $("#modal").classList.remove("show");
+  }
+
+  /* ═══════════════════════════════════════════════
+     8. 이벤트 바인딩
+     ═══════════════════════════════════════════════ */
+  $("#btnStartCam").addEventListener("click", function () { startCamera(); });
+  $("#btnStartDemo").addEventListener("click", function () { startDemo(); });
+  $("#tabCamera").addEventListener("click", function () {
+    if (session.mode === "demo") { stopDemo(); resetSession(); }
+    startCamera();
+  });
+  $("#tabDemo").addEventListener("click", function () {
+    if (session.mode === "camera") { stopCamera(); resetSession(); }
+    startDemo();
+  });
+  $("#btnBlockerDemo").addEventListener("click", function () { hideBlocker(); startDemo(); });
+  $("#btnBlockerRetry").addEventListener("click", function () { hideBlocker(); startCamera(); });
+  $("#btnStop").addEventListener("click", function () { endSession(); });
+  $("#btnReport").addEventListener("click", function () { endSession(); });
+  $("#btnCopy").addEventListener("click", copyReport);
+  $("#btnShare").addEventListener("click", shareReport);
+  $("#btnSendNow").addEventListener("click", function () { sendReportNow(false); });
+  $("#btnCloseModal").addEventListener("click", function () { closeModal(); showIdlePoster(); });
+  // v2: 사용 모드 · 폰 이탈 재개 · 자동 전송 설정
+  $("#devPhone").addEventListener("click", function () { setDeviceMode("phone"); });
+  $("#devDesk").addEventListener("click", function () { setDeviceMode("desk"); });
+  $("#btnResume").addEventListener("click", function () { resumeFromPhone(false); });
+  $("#btnSettings").addEventListener("click", openSettings);
+  $("#btnCloseSettings").addEventListener("click", closeSettings);
+  $("#settingsModal").addEventListener("click", function (e) {
+    if (e.target === $("#settingsModal")) closeSettings();
+  });
+  $("#tgToken").addEventListener("input", function () { saveTgSettings(true); });
+  $("#tgChat").addEventListener("input", function () { saveTgSettings(true); });
+  $("#tgAuto").addEventListener("change", function () { saveTgSettings(true); });
+  $("#btnTgSave").addEventListener("click", function () { saveTgSettings(false); });
+  $("#btnTgTest").addEventListener("click", testTelegram);
+  $("#btnAgain").addEventListener("click", function () {
+    $("#modal").classList.remove("show");
+    const mode = reportSnapshot && reportSnapshot.mode;
+    if (mode === "demo") startDemo(); else startCamera();
+  });
+  $("#modal").addEventListener("click", function (e) {
+    if (e.target === $("#modal")) { closeModal(); showIdlePoster(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeSettings(); closeModal(); showIdlePoster(); }
+  });
+  $("#chkSound").addEventListener("change", function () {
+    if (this.checked) { toast("알림음 켜짐 — 주의·이탈로 바뀔 때 부드럽게 알려드려요.", ""); beep("warn"); }
+  });
+  $("#btnFullscreen").addEventListener("click", function () {
+    const el = $("#stage");
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) el.requestFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  });
+  window.addEventListener("beforeunload", function () {
+    if (cam.stream) cam.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+  });
+
+  // 시계
+  function paintClock() {
+    const d = new Date();
+    const days = ["일", "월", "화", "수", "목", "금", "토"];
+    $("#clock").textContent = fmtDate(d) + " (" + days[d.getDay()] + ") " + fmtTime(d);
+  }
+  paintClock();
+  setInterval(paintClock, 15000);
+
+  // 초기 화면
+  applyDeviceModeUI();
+  updateShareBtn();
+  refreshSendBoxIdle();
+  applyStateUI(null);
+  updateHUD();
+  $("#canvas").width = DEMO_W;
+  $("#canvas").height = DEMO_H;
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+  // PWA: 서비스워커 등록 (https 또는 localhost 에서만 — file:// 로 열면 건너뜀)
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () { /* 오프라인 캐시는 없어도 앱은 정상 동작 */ });
+    });
+  }
+</script>
+</body>
+</html>
