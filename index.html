@@ -211,6 +211,26 @@
     main.grid{grid-template-columns:1fr;gap:14px}
     .col{gap:14px}
   }
+  /* v7: PC(>920px) 첫 화면 — 1행 타이머 | 실시간 자세 분석(카메라), 2행 집중 기록 | 상태 타임라인, 3행 학습 종료.
+     모바일(≤920px)은 HTML/DOM 순서(타이머→카메라→집중 기록→타임라인→종료)와 v6 배치를 그대로 유지합니다. */
+  @media (min-width:921px){
+    main.grid{
+      grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+      grid-template-areas:
+        "hero stage"
+        "metrics timeline"
+        "end end";
+    }
+    main.grid > .col, main.grid > .side.col{display:contents}
+    main.grid > .col > .hero-card{grid-area:hero}
+    main.grid > .col > .stage-card{grid-area:stage}
+    main.grid > .side > .metrics-card{grid-area:metrics}
+    main.grid > .side > .tl-card{grid-area:timeline}
+    main.grid > .side > .end-row{grid-area:end}
+    .stage-head .sub{word-break:keep-all}
+    /* PC에서는 '3초 자세 기준 잡기' 버튼을 타이머 카드 한 곳으로 정리(모바일은 v6처럼 둘 다 유지) */
+    #btnBaseline2{display:none}
+  }
   .card{
     background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
     box-shadow:var(--shadow-md);padding:22px;
@@ -885,7 +905,7 @@
   </main>
 
   <footer class="foot-note">
-    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v6.0 — AI 공부자세 &amp; 순공 코치<br>
+    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v7.0 — AI 공부자세 &amp; 순공 코치<br>
     자세 판정은 참고용입니다. 절대 평가가 아니라 ‘집중을 되찾는 신호’로만 사용하세요.
   </footer>
 </div>
@@ -3063,10 +3083,10 @@
   $("#canvas").width = DEMO_W;
   $("#canvas").height = DEMO_H;
   window.__sgRedrawSpark = drawSpark;
-  window.__sgVersion = "6.0";
+  window.__sgVersion = "7.0";
   // 검수·디버그용 훅 (v5 자세 판정 · 기준 잡기 / v6 확대 뷰)
   window.__sgTest = {
-    version: "6.0",
+    version: "7.0",
     posture: posture,
     cam: cam,
     session: session,
