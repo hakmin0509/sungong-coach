@@ -228,8 +228,6 @@
     main.grid > .side > .tl-card{grid-area:timeline}
     main.grid > .side > .end-row{grid-area:end}
     .stage-head .sub{word-break:keep-all}
-    /* PC에서는 '3초 자세 기준 잡기' 버튼을 타이머 카드 한 곳으로 정리(모바일은 v6처럼 둘 다 유지) */
-    #btnBaseline2{display:none}
   }
   .card{
     background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -313,8 +311,8 @@
     flex:1 1 auto;min-height:58px;border-radius:18px;padding:16px 18px;font-size:17px;font-weight:800;letter-spacing:-.2px;
   }
   .hero-secondary{display:flex;width:100%;gap:8px;margin-top:9px}
-  .hero-secondary .btn{flex:1 1 0;min-height:44px;border-radius:14px;font-size:13px}
-  .btn-demo{flex:0 0 auto!important;padding:0 16px}
+  .hero-secondary .btn{flex:1 1 auto;min-height:44px;border-radius:14px;font-size:13px}
+  .btn-demo{padding:0 16px}
 
   /* ── segmented control ── */
   .segmented{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--surface-2)}
@@ -422,22 +420,51 @@
   .blocker p{margin:0 0 14px;font-size:12.5px;color:var(--muted);line-height:1.6;max-width:340px;font-weight:600;word-break:keep-all}
   .blocker .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 
-  /* 3초 자세 기준 잡기 오버레이 */
+  /* v8: 3초 자세 기준 잡기 오버레이 — 반투명(카메라가 비쳐 보임) + 큰 3·2·1 카운트다운 + 진행 링 */
   .baseline-overlay{
-    position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-    background:rgba(8,12,20,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+    position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    background:linear-gradient(180deg, rgba(8,12,20,.50) 0%, rgba(8,12,20,.30) 46%, rgba(8,12,20,.54) 100%);
+    backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);
     color:#fff;text-align:center;padding:18px;
   }
-  .baseline-overlay .bo-num{
-    width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
-    font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;
-    background:radial-gradient(circle at 35% 28%, rgba(99,102,241,.95), rgba(16,185,129,.85));
-    box-shadow:0 0 0 8px rgba(99,102,241,.16), 0 0 34px rgba(99,102,241,.55);
-    animation:boPulse 1s ease-in-out infinite;
+  .baseline-overlay .bo-ring{
+    --p:0;
+    width:118px;height:118px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+    background:conic-gradient(#34d399 calc(var(--p) * 1%), rgba(255,255,255,.20) 0);
+    box-shadow:0 0 36px rgba(99,102,241,.5), 0 8px 26px rgba(0,0,0,.35);
   }
-  @keyframes boPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-  .baseline-overlay .bo-txt{font-size:13.5px;font-weight:700;letter-spacing:-.1px;line-height:1.45;max-width:300px;word-break:keep-all}
-  .baseline-overlay .bo-sub{font-size:11.5px;font-weight:600;color:rgba(226,232,240,.82);line-height:1.45}
+  .baseline-overlay .bo-num{
+    width:100px;height:100px;border-radius:50%;display:grid;place-items:center;
+    font-size:54px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-1px;
+    background:radial-gradient(circle at 35% 28%, rgba(99,102,241,.98), rgba(16,185,129,.92));
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.16);
+    text-shadow:0 3px 12px rgba(0,0,0,.35);
+  }
+  .baseline-overlay .bo-num.bo-cam{font-size:36px}
+  .baseline-overlay .bo-num.pop{animation:boPop .34s cubic-bezier(.22,1.3,.36,1)}
+  @keyframes boPop{0%{transform:scale(.7);opacity:.5}100%{transform:scale(1);opacity:1}}
+  .baseline-overlay .bo-txt{font-size:16px;font-weight:800;letter-spacing:-.2px;line-height:1.4;max-width:320px;word-break:keep-all;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+  .baseline-overlay .bo-sub{font-size:12px;font-weight:600;color:rgba(226,232,240,.9);line-height:1.45;max-width:300px;word-break:keep-all;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+  .baseline-overlay .bo-cancel{
+    margin-top:2px;padding:8px 18px;border-radius:999px;cursor:pointer;font-family:inherit;
+    border:1px solid rgba(255,255,255,.3);background:rgba(15,23,42,.55);color:#f1f5f9;font-size:12px;font-weight:700;
+  }
+  .baseline-overlay .bo-cancel:hover{background:rgba(15,23,42,.82)}
+
+  /* v8: 기준 저장 완료 배지 */
+  .baseline-done{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;
+    display:flex;flex-direction:column;align-items:center;gap:4px;max-width:88%;
+    padding:15px 22px;border-radius:18px;text-align:center;pointer-events:none;
+    background:rgba(6,42,32,.9);border:1px solid rgba(52,211,153,.62);
+    box-shadow:0 14px 40px rgba(0,0,0,.38), 0 0 0 6px rgba(52,211,153,.15);
+    color:#ecfdf5;animation:bdIn .32s cubic-bezier(.22,1.3,.36,1);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .baseline-done .bd-ic{font-size:30px;line-height:1}
+  .baseline-done .bd-tx{font-size:15.5px;font-weight:800;letter-spacing:-.2px}
+  .baseline-done .bd-sub{font-size:11.5px;font-weight:600;color:rgba(209,250,229,.88);line-height:1.45;word-break:keep-all}
+  @keyframes bdIn{0%{transform:translate(-50%,-46%) scale(.86);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
 
   /* posture row */
   .posture-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
@@ -449,7 +476,24 @@
   .phase-line{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--muted);font-weight:600;min-height:18px;line-height:1.5}
   .phase-line .tag{padding:3px 9px;border-radius:999px;background:var(--indigo-soft);color:var(--indigo-600);font-size:11px;font-weight:700;flex:0 0 auto;white-space:nowrap}
 
-  .baseline-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+  /* v8: 내 자세 기준 맞추기 — 카메라 카드 한 곳으로 통일한 직관 버튼 */
+  .baseline-cta{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .baseline-main{
+    display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    padding:11px 14px;border-radius:15px;min-height:58px;
+  }
+  .baseline-main .bm-ic{
+    font-size:22px;line-height:1;flex:0 0 auto;width:38px;height:38px;border-radius:12px;
+    display:grid;place-items:center;background:rgba(255,255,255,.6);
+  }
+  html[data-theme="dark"] .baseline-main .bm-ic{background:rgba(255,255,255,.08)}
+  .baseline-main .bm-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .baseline-main .bm-tx b{font-size:14px;font-weight:800;letter-spacing:-.2px;color:var(--indigo-600);line-height:1.25}
+  .baseline-main .bm-tx i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.4;word-break:keep-all}
+  .baseline-main.capturing .bm-tx b{color:var(--amber-600)}
+  .baseline-main.saved .bm-tx b{color:var(--emerald-600)}
+  .baseline-main:hover{filter:brightness(.98)}
+  .baseline-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .baseline-chip{
     display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;
     background:var(--emerald-soft);color:var(--emerald-600);font-size:11.5px;font-weight:700;letter-spacing:-.1px;
@@ -609,6 +653,8 @@
   .set-field .inp:focus{border-color:var(--indigo);box-shadow:0 0 0 3px var(--indigo-soft)}
   .set-field small{display:block;margin-top:6px;font-size:11px;font-weight:500;color:var(--muted);line-height:1.6}
   .set-field small b{color:var(--indigo-600);font-weight:700}
+  .cfg-share .btn{margin-top:2px}
+  .cfg-link-out{margin-top:8px;font-size:11px;font-weight:600;padding:9px 11px;color:var(--muted);background:var(--surface-2);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
   .set-toggle{width:100%;justify-content:flex-start;font-size:12.5px;color:var(--text-2);padding:11px 12px;margin-bottom:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2)}
   .set-toggle b{margin-left:4px;padding:2px 8px;border-radius:999px;font-size:11px;background:var(--indigo-soft);color:var(--indigo-600);font-weight:700}
   .set-toggle.off b{background:var(--surface-3);color:var(--muted-2)}
@@ -636,6 +682,22 @@
   .toast.away{background:#ef4444;color:#fff}
 
   /* mobile */
+  /* v8: PC(>920px)에서는 카메라 카드가 1280×800 첫 화면 안에 그대로 들어오도록 세로 여백을 살짝 조여요 */
+  @media (min-width:921px){
+    .stage-card{padding:10px 18px 10px}
+    .stage-head{margin-bottom:6px}
+    .posture-row{margin-top:6px}
+    .kv{padding:6px 11px}
+    .kv i{margin-top:2px}
+    .phase-line{margin-top:6px}
+    .baseline-cta{margin-top:6px}
+    .baseline-main{min-height:44px;padding:7px 11px;gap:8px}
+    .baseline-main .bm-ic{width:30px;height:30px;font-size:17px;border-radius:10px}
+    .baseline-main .bm-tx{flex-direction:row;align-items:baseline;gap:7px;flex-wrap:wrap}
+    .baseline-main .bm-tx b{font-size:13px;white-space:nowrap}
+    .baseline-main .bm-tx i{font-size:10.5px}
+    .stage-actions{margin-top:6px}
+  }
   @media (max-width:560px){
     .wrap{padding:12px 14px 40px}
     header.top{gap:8px;padding:2px 0 10px}
@@ -681,6 +743,20 @@
     .kv i{font-size:13px;margin-top:2px}
     .phase-line{font-size:11px;margin-top:10px}
     .baseline-chip{font-size:10.5px;padding:5px 9px}
+    .baseline-cta{gap:6px;margin-top:10px}
+    .baseline-main{gap:9px;padding:10px 12px;min-height:52px;border-radius:14px}
+    .baseline-main .bm-ic{width:34px;height:34px;font-size:19px;border-radius:11px}
+    .baseline-main .bm-tx b{font-size:13px}
+    .baseline-main .bm-tx i{font-size:10.5px}
+    .baseline-overlay{gap:8px;padding:14px}
+    .baseline-overlay .bo-ring{width:104px;height:104px}
+    .baseline-overlay .bo-num{width:88px;height:88px;font-size:46px}
+    .baseline-overlay .bo-num.bo-cam{font-size:32px}
+    .baseline-overlay .bo-txt{font-size:14.5px}
+    .baseline-overlay .bo-sub{font-size:11px}
+    .baseline-done{padding:13px 16px;border-radius:16px}
+    .baseline-done .bd-tx{font-size:14px}
+    .baseline-done .bd-sub{font-size:10.5px}
     .stage-actions{gap:5px;margin-top:10px}
     .stage-actions .btn.sm{padding:7px 8px;font-size:11px}
     .toggle{padding:6px 3px;font-size:11px;gap:5px}
@@ -778,7 +854,6 @@
         </div>
         <div class="hero-secondary">
           <button class="btn ghost btn-demo" id="btnStartDemo" type="button">데모 체험</button>
-          <button class="btn soft js-baseline" id="btnBaseline" type="button" title="지금 책 보는 편한 자세로 3초 앉아 있으면 이 각도를 정상 순공 기준으로 저장합니다">📐 3초 자세 기준 잡기</button>
         </div>
 
         <div class="segmented device-seg" role="radiogroup" aria-label="사용 모드">
@@ -832,11 +907,21 @@
             <span class="chip"><span id="sourceText">카메라 대기</span> · <span class="mono" id="fpsText">-- fps</span></span>
           </div>
 
-          <!-- 3초 자세 기준 잡기 오버레이 -->
+          <!-- v8: 3초 자세 기준 잡기 오버레이 — 큰 3·2·1 카운트다운 -->
           <div class="baseline-overlay" id="baselineOverlay" hidden>
-            <div class="bo-num" id="baselineCount">3</div>
-            <div class="bo-txt" id="baselineMsg">책 보는 편한 자세로 유지하세요</div>
-            <div class="bo-sub" id="baselineSub">3초 동안 이 자세를 기준으로 저장합니다</div>
+            <div class="bo-ring" id="baselineRing">
+              <div class="bo-num" id="baselineCount">3</div>
+            </div>
+            <div class="bo-txt" id="baselineMsg">평소 공부하는 자세로 3초만 유지해 주세요</div>
+            <div class="bo-sub" id="baselineSub">지금 자세를 내 기준으로 저장해요</div>
+            <button class="bo-cancel" id="btnBaselineCancel" type="button">취소</button>
+          </div>
+
+          <!-- v8: 기준 저장 완료 배지 -->
+          <div class="baseline-done" id="baselineDone" hidden role="status" aria-live="polite">
+            <div class="bd-ic" aria-hidden="true">✅</div>
+            <div class="bd-tx">내 자세 기준 저장 완료!</div>
+            <div class="bd-sub" id="baselineDoneSub"></div>
           </div>
 
           <!-- v6: 확대 화면에서 나가기 -->
@@ -852,9 +937,19 @@
 
         <div class="phase-line"><span class="tag" id="phaseTag">대기</span><span id="phaseText">측정을 시작하면 AI가 자세를 분석합니다. 책 보는 45° 고개 숙임도 정상으로 셉니다.</span></div>
 
-        <div class="baseline-row" id="baselineRow" hidden>
-          <span class="baseline-chip">📐 자세 기준 <b id="baselineDeg">45°</b> 저장됨 · 이 자세를 정상(순공)으로 판정</span>
-          <button class="btn ghost sm" id="btnBaselineReset" type="button">기준 초기화</button>
+        <!-- v8: 내 자세 기준 맞추기 — 카메라 카드 한 곳으로 통일 -->
+        <div class="baseline-cta" id="baselineCta">
+          <button class="btn soft baseline-main js-baseline" id="btnBaseline" type="button" aria-describedby="btnBaselineHint" title="평소 책 보는 자세로 3초만 유지하면 그 자세를 정상(순공) 기준으로 기억합니다">
+            <span class="bm-ic" id="btnBaselineIc" aria-hidden="true">📐</span>
+            <span class="bm-tx">
+              <b id="btnBaselineLabel">지금 자세 맞추기</b>
+              <i id="btnBaselineHint">평소 책 보는 자세를 3초간 정상 기준으로 기억해요</i>
+            </span>
+          </button>
+          <div class="baseline-row" id="baselineRow" hidden>
+            <span class="baseline-chip">✅ 내 자세 적용 중 · <b id="baselineDeg">45°</b> 기준으로 정상(순공) 판정</span>
+            <button class="btn ghost sm" id="btnBaselineReset" type="button">기준 초기화</button>
+          </div>
         </div>
 
         <div class="stage-actions">
@@ -863,7 +958,6 @@
             <input type="checkbox" id="chkSound"> 알림음
           </label>
           <span class="grow"></span>
-          <button class="btn ghost sm js-baseline" id="btnBaseline2" type="button" title="지금 책 보는 자세를 3초 동안 기준으로 저장">📐 3초 기준 잡기</button>
           <button class="btn ghost sm" id="btnFullscreen" type="button" aria-pressed="false" aria-label="카메라 화면 크게 보기">크게 보기</button>
         </div>
       </section>
@@ -905,7 +999,7 @@
   </main>
 
   <footer class="foot-note">
-    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v7.0 — AI 공부자세 &amp; 순공 코치<br>
+    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v8.0 — AI 공부자세 &amp; 순공 코치<br>
     자세 판정은 참고용입니다. 절대 평가가 아니라 ‘집중을 되찾는 신호’로만 사용하세요.
   </footer>
 </div>
@@ -991,6 +1085,20 @@
       <small>받는 사람의 Chat ID — 본인·자녀는 텔레그램에서 <b>@userinfobot</b> 에게 아무 말이나 보내면 숫자 ID를 알려 줍니다. 부모님·선생님께 받으려면 그분이 이 봇을 열고 <b>/start</b> 를 누른 뒤 그분의 ID를 넣으세요.</small>
     </div>
 
+    <div class="set-field">
+      <label for="tgName">학생 이름 (선택)</label>
+      <input class="inp" id="tgName" type="text" inputmode="text" autocomplete="off" placeholder="예: 정현">
+      <small>여러 학생을 관리할 때 텔레그램 리포트 제목에 <b>[정현]</b> 처럼 이름이 들어갑니다.</small>
+    </div>
+
+    <div class="set-field cfg-share">
+      <label for="btnTgLinkCopy">학생 폰에 한 번만 연결해 주기</label>
+      <button class="btn soft sm" id="btnTgLinkCopy" type="button">🔗 학생용 전용 링크 복사</button>
+      <input class="inp cfg-link-out" id="tgLinkOut" type="text" readonly hidden aria-label="학생용 전용 링크">
+      <span class="tg-status" id="tgLinkStatus" aria-live="polite"></span>
+      <small>이 링크를 학생 폰에서 열면 Bot Token·Chat ID·학생 이름이 자동으로 저장되고 <b>공부 종료 시 자동 전송</b>까지 켜져서, 학생은 ⚙️ 설정을 열 필요가 없어요. 링크 <b>#cfg=…</b> 에는 Bot Token이 들어 있으니 <b>학생에게만</b> 보내고 공개 게시판·SNS에는 올리지 마세요.</small>
+    </div>
+
     <label class="toggle set-toggle off" for="tgAuto" id="tgAutoLabel">
       <input type="checkbox" id="tgAuto"> <span>공부 종료 시 자동 전송 <b id="tgAutoText">OFF</b></span>
     </label>
@@ -1001,7 +1109,7 @@
       <span class="tg-status" id="tgTestStatus" aria-live="polite"></span>
     </div>
 
-    <div class="set-note">🔒 Bot Token·Chat ID는 이 브라우저(localStorage)에만 저장되고, 리포트는 텔레그램 API(api.telegram.org)로만 전송됩니다. 영상·사진은 여전히 기기 밖으로 나가지 않습니다.</div>
+    <div class="set-note">🔒 Bot Token·Chat ID·학생 이름은 이 브라우저(localStorage)에만 저장되고, 리포트는 텔레그램 API(api.telegram.org)로만 전송됩니다. 영상·사진은 여전히 기기 밖으로 나가지 않습니다.</div>
 
     <div class="foot" style="margin-top:14px">
       <button class="btn ghost" id="btnCloseSettings" type="button">닫기</button>
@@ -1070,6 +1178,7 @@
   const LS_KEYS = {
     token: "sungong.tg.token",
     chat: "sungong.tg.chatId",
+    name: "sungong.tg.name",
     auto: "sungong.tg.auto",
     device: "sungong.deviceMode",
     baseline: "sungong.baseline"
@@ -1080,6 +1189,7 @@
   const tg = {
     token: lsGet(LS_KEYS.token, ""),
     chatId: lsGet(LS_KEYS.chat, ""),
+    name: lsGet(LS_KEYS.name, ""),
     auto: lsGet(LS_KEYS.auto, "0") === "1",
     sending: false
   };
@@ -1612,7 +1722,7 @@
     demo.tgt = Object.assign({}, DEMO_POSE.focus);
     demo.phase = DEMO_SCENARIO[0];
     demo.metrics = { pitch: 6, yaw: 0, roll: 0, eye: 4 };
-    posture.capture = null; posture.intent = false; updateBaselineUI();
+    posture.capture = null; posture.intent = false; updateBaselineUI(); hideBaselineDone();
     demoCanvas.width = DEMO_W; demoCanvas.height = DEMO_H;
     demoCanvas.classList.remove("mirror");
     $("#video").classList.add("mirror");
@@ -2023,6 +2133,8 @@
     $("#blockerTitle").textContent = title;
     $("#blockerDesc").textContent = desc;
     $("#btnBlockerRetry").style.display = showRetry ? "" : "none";
+    // v8: 카메라를 못 켰으면 기준 잡기 대기도 함께 정리(안내가 오버레이에 가리지 않게)
+    if (posture.intent || posture.capture) { posture.intent = false; posture.capture = null; updateBaselineUI(); }
     $("#blocker").classList.add("show");
   }
   function hideBlocker() { $("#blocker").classList.remove("show"); }
@@ -2184,6 +2296,7 @@
     cam.base = null; cam.samples = [];
     cam.blinkSince = 0;
     if (posture.capture || posture.intent) { posture.intent = false; posture.capture = null; updateBaselineUI(); }
+    hideBaselineDone();
     if (cam.stream) {
       cam.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
       cam.stream = null;
@@ -2276,50 +2389,96 @@
     return { state: "focus", reason: "", pitchDeg: pitchDeg };
   }
 
-  /* ── v5: 3초 자세 기준 잡기 ── */
+  /* ── v5: 3초 자세 기준 잡기 (v8: 카메라 카드 한 곳 통일 · 큰 3·2·1 카운트다운 · 완료 배지) ── */
+  let baselineDoneTimer = 0;
+  function hideBaselineDone() {
+    clearTimeout(baselineDoneTimer);
+    baselineDoneTimer = 0;
+    const d = $("#baselineDone");
+    if (d) d.hidden = true;
+  }
+  function showBaselineDone(deg) {
+    const d = $("#baselineDone"), sub = $("#baselineDoneSub");
+    if (!d) return;
+    if (sub) sub.textContent = deg + "° 자세를 정상(순공) 기준으로 기억했어요";
+    d.hidden = false;
+    d.style.animation = "none";
+    void d.offsetWidth;          // 팝 애니메이션 재생
+    d.style.animation = "";
+    clearTimeout(baselineDoneTimer);
+    baselineDoneTimer = setTimeout(function () { d.hidden = true; baselineDoneTimer = 0; }, 2800);
+  }
+  function paintBaselineCountdown() {
+    const c = posture.capture;
+    if (!c) return;
+    const el = performance.now() - c.readyAt;
+    const remain = Math.max(0, BASELINE_MS - el);
+    const pct = Math.max(0, Math.min(100, Math.round(remain / BASELINE_MS * 100)));
+    const digit = String(Math.max(1, Math.ceil(remain / 1000)));
+    const num = $("#baselineCount"), ring = $("#baselineRing");
+    if (ring) ring.style.setProperty("--p", String(pct));
+    if (num && num.textContent !== digit) {
+      num.textContent = digit;
+      num.classList.remove("bo-cam");
+      num.classList.remove("pop"); void num.offsetWidth; num.classList.add("pop");
+    }
+  }
   function updateBaselineUI() {
     const b = posture.baseline;
     const row = $("#baselineRow"), deg = $("#baselineDeg");
     if (row) row.hidden = !b;
     if (deg && b) deg.textContent = b.pitchDeg + "°";
+
     const capturing = !!posture.capture || posture.intent;
+    const ic = $("#btnBaselineIc"), label = $("#btnBaselineLabel"), hint = $("#btnBaselineHint");
     $$(".js-baseline").forEach(function (btn) {
       btn.classList.toggle("capturing", capturing);
-      if (btn.id === "btnBaseline2") btn.textContent = capturing ? "✕ 기준 잡기 취소" : "📐 3초 기준 잡기";
-      else btn.textContent = capturing ? "✕ 기준 잡기 취소" : "📐 3초 자세 기준 잡기";
+      btn.classList.toggle("saved", !!b && !capturing);
+      btn.setAttribute("aria-pressed", capturing ? "true" : "false");
     });
+    if (ic) ic.textContent = capturing ? "✕" : (b ? "🔄" : "📐");
+    if (label) label.textContent = capturing ? "자세 맞추기 취소" : (b ? "내 자세 다시 맞추기" : "지금 자세 맞추기");
+    if (hint) hint.textContent = capturing
+      ? (posture.capture ? "3초 카운트다운 중… 멈추려면 누르세요" : "얼굴이 잡히면 3초 카운트가 시작돼요")
+      : (b ? "지금 " + b.pitchDeg + "° 자세를 정상(순공)으로 판정 중" : "평소 책 보는 자세를 3초간 정상 기준으로 기억해요");
+
     const ov = $("#baselineOverlay");
     if (ov) ov.hidden = !capturing;
-    if (capturing) {
-      const num = $("#baselineCount"), msg = $("#baselineMsg"), sub = $("#baselineSub");
-      if (posture.capture) {
-        const el = performance.now() - posture.capture.readyAt;
-        const remain = Math.max(0, BASELINE_MS - el);
-        if (num) num.textContent = String(Math.max(1, Math.ceil(remain / 1000)));
-        if (msg) msg.textContent = "책 보는 편한 자세로 그대로 유지하세요";
-        if (sub) sub.textContent = "3초 동안 이 각도를 정상 순공 기준으로 저장합니다";
-      } else {
-        if (num) num.textContent = "📷";
-        if (msg) msg.textContent = "얼굴이 화면에 보이게 앉아 주세요";
-        if (sub) sub.textContent = "얼굴이 잡히면 3초 카운트가 시작됩니다";
+    if (!capturing) return;
+    const num = $("#baselineCount"), ring = $("#baselineRing"), msg = $("#baselineMsg"), sub = $("#baselineSub");
+    if (posture.capture) {
+      if (msg) msg.textContent = "평소 공부하는 자세로 3초만 유지해 주세요";
+      if (sub) sub.textContent = "지금 자세를 내 기준으로 저장해요";
+      if (num) num.classList.remove("bo-cam");
+      paintBaselineCountdown();
+    } else {
+      if (ring) ring.style.setProperty("--p", "0");
+      if (num && num.textContent !== "📷") {
+        num.textContent = "📷";
+        num.classList.add("bo-cam");
+        num.classList.remove("pop"); void num.offsetWidth; num.classList.add("pop");
       }
+      if (msg) msg.textContent = cam.active ? "얼굴이 화면에 보이게 앉아 주세요" : "카메라를 켜고 있어요";
+      if (sub) sub.textContent = cam.active ? "얼굴이 잡히면 3초 카운트가 시작돼요" : "카메라가 켜지면 3초 카운트가 시작돼요";
     }
   }
 
   function requestBaselineCapture() {
     if (posture.capture || posture.intent) { cancelBaselineCapture(false); return; }
+    hideBaselineDone();
     posture.intent = true;
     posture.intentAt = performance.now();
     updateBaselineUI();
-    toast("📐 3초 자세 기준 잡기 — 책 보는 편한 자세로 3초만 유지해 주세요.", "");
-    if (!cam.active) startCamera();
+    focusStageIfNeeded();   // v8: 모바일에서 스크롤 위치가 위여도 카메라 화면이 바로 보이게
+    toast("📐 지금 자세 맞추기 — 평소 공부하는 자세로 3초만 유지해 주세요.", "");
+    if (!cam.active && !cam.starting) startCamera();   // 카메라가 꺼져 있으면 자동으로 켠 뒤 시작
   }
 
   function cancelBaselineCapture(silent) {
     posture.intent = false;
     posture.capture = null;
     updateBaselineUI();
-    if (!silent) toast("자세 기준 잡기를 취소했어요.", "");
+    if (!silent) toast("자세 기준 맞추기를 취소했어요.", "");
   }
 
   function beginBaselineCountdown(now) {
@@ -2337,10 +2496,8 @@
     const c = posture.capture;
     if (!c) return;
     c.samples.push({ pitchDeg: pitchDeg, yaw: m.yaw, roll: m.roll, faceScale: m.faceH, aspect: m.aspect });
+    paintBaselineCountdown();
     const el = now - c.readyAt;
-    const remain = Math.max(0, BASELINE_MS - el);
-    const num = $("#baselineCount");
-    if (num) num.textContent = String(Math.max(1, Math.ceil(remain / 1000)));
     if (el >= BASELINE_MS) finishBaselineCapture();
   }
 
@@ -2365,11 +2522,13 @@
     posture.baseline = b;
     try { localStorage.setItem(LS_KEYS.baseline, JSON.stringify(b)); } catch (e) {}
     updateBaselineUI();
-    toast("📐 자세 기준 저장 완료 (" + b.pitchDeg + "°) — 이 자세는 정상 순공으로 셉니다.", "");
+    showBaselineDone(b.pitchDeg);
+    toast("✅ 내 자세 기준 저장 완료! (" + b.pitchDeg + "°) — 이 자세를 정상 순공으로 판정해요.", "");
   }
 
   function resetBaseline() {
     posture.baseline = null;
+    hideBaselineDone();
     try { localStorage.removeItem(LS_KEYS.baseline); } catch (e) {}
     updateBaselineUI();
     toast("자세 기준을 초기화했어요. 이제 고개 45~55° 숙임까지 기본으로 정상 판정합니다.", "");
@@ -2707,11 +2866,12 @@
   function buildReportText() {
     const s = reportSnapshot;
     if (!s) return "";
+    const who = (tg.name || "").trim();
     const pAway = s.pAway != null ? s.pAway : Math.max(0, 100 - s.pFocus - s.pWarn);
     const phoneN = s.phoneAwayCount || 0;
     const phoneMs = s.phoneAwayMs || 0;
     const lines = [
-      "⏱️ 순공코치 · 입시 마인드코치 순공 리포트",
+      "⏱️ " + (who ? "[" + who + "] " : "") + "순공코치 · 입시 마인드코치 순공 리포트",
       fmtDate(s.start) + " " + fmtTime(s.start) + " ~ " + fmtTime(s.end) + " · " + (s.mode === "demo" ? "데모 시연" : "AI 카메라"),
       "",
       "· 순공 시간: " + fmtKo(s.study) + " (" + fmtClock(s.study) + ")",
@@ -2897,8 +3057,12 @@
   function openSettings() {
     $("#tgToken").value = tg.token;
     $("#tgChat").value = tg.chatId;
+    $("#tgName").value = tg.name || "";
     $("#tgAuto").checked = !!tg.auto;
     updateAutoText();
+    const lo = $("#tgLinkOut"), ls = $("#tgLinkStatus");
+    if (lo) { lo.value = ""; lo.hidden = true; }
+    if (ls) { ls.textContent = ""; ls.className = "tg-status"; }
     const st = $("#tgTestStatus");
     st.textContent = tgReady() ? (tg.auto ? "현재: 공부 종료 시 자동 전송 ON" : "현재: 자동 전송 OFF ([테스트 전송]으로 연결을 확인해 보세요)") : "";
     st.className = "tg-status";
@@ -2912,13 +3076,100 @@
   function saveTgSettings(silent) {
     tg.token = $("#tgToken").value.trim();
     tg.chatId = $("#tgChat").value.trim();
+    tg.name = ($("#tgName").value || "").trim().slice(0, 30);
     tg.auto = !!$("#tgAuto").checked;
     lsSet(LS_KEYS.token, tg.token);
     lsSet(LS_KEYS.chat, tg.chatId);
+    lsSet(LS_KEYS.name, tg.name);
     lsSet(LS_KEYS.auto, tg.auto ? "1" : "0");
     updateAutoText();
     refreshSendBoxIdle();
     if (!silent) toast("저장됐어요 — 이 기기 브라우저에만 보관합니다.", "");
+  }
+
+  /* ── v8: 학생용 무설정 자동 전송 전용 링크 (#cfg=…) ──
+     Bot Token·Chat ID·학생 이름을 URL-safe Base64(UTF-8)로 담아 해시(#)에만 넣습니다.
+     해시는 서버로 전송되지 않고, 공개 저장소 코드에는 어떤 토큰도 하드코딩하지 않습니다. */
+  const CFG_BASE_URL = "https://hakmin0509.github.io/sungong-coach/";
+  function b64urlEncodeUtf8(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64urlDecodeUtf8(b64) {
+    let s = String(b64 || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    const bin = atob(s);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function buildCfgLink() {
+    const t = (tg.token || "").trim(), c = (tg.chatId || "").trim(), n = (tg.name || "").trim();
+    if (!t || !c) return "";
+    return CFG_BASE_URL + "#cfg=" + b64urlEncodeUtf8(JSON.stringify({ v: 1, t: t, c: c, n: n }));
+  }
+  function copyCfgLink() {
+    saveTgSettings(true);
+    const st = $("#tgLinkStatus"), out = $("#tgLinkOut");
+    if (!tg.token.trim() || !tg.chatId.trim()) {
+      if (st) { st.textContent = "⚠️ Bot Token과 Chat ID를 먼저 입력해 주세요."; st.className = "tg-status fail"; }
+      toast("⚠️ 학생용 링크를 만들려면 Bot Token과 Chat ID가 필요해요.", "warn");
+      return;
+    }
+    const link = buildCfgLink();
+    if (out) { out.value = link; out.hidden = false; }
+    const done = function () {
+      if (st) { st.textContent = "✅ 학생용 전용 링크를 복사했어요" + (tg.name ? " (" + tg.name + ")" : "") + " — 학생 폰에서 열면 자동으로 연결됩니다."; st.className = "tg-status ok"; }
+      toast("🔗 학생용 전용 링크를 복사했어요 — 학생 폰에서 열면 끝!", "");
+    };
+    const fallback = function () {
+      try {
+        if (out) { out.focus(); out.select(); }
+        const ok = document.execCommand("copy");
+        if (ok) done(); else if (st) { st.textContent = "복사가 막혔어요 — 위에 표시된 링크를 길게 눌러 직접 복사해 주세요."; st.className = "tg-status fail"; }
+      } catch (e) { if (st) { st.textContent = "복사가 막혔어요 — 위에 표시된 링크를 길게 눌러 직접 복사해 주세요."; st.className = "tg-status fail"; } }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done).catch(fallback);
+    } else fallback();
+  }
+  function applyCfgFromHash() {
+    const h = location.hash || "";
+    if (h.indexOf("cfg=") === -1) return false;
+    let raw = "";
+    if (h.indexOf("#cfg=") === 0) raw = h.slice(5);
+    else { const m = h.match(/[#&]cfg=([^&]+)/); if (m) raw = m[1]; }
+    if (!raw) return false;
+    // 주소창에서 #cfg=… 해시를 바로 지워 토큰이 남지 않게 함
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { try { location.hash = ""; } catch (e2) {} }
+    let data = null;
+    try { data = JSON.parse(b64urlDecodeUtf8(decodeURIComponent(raw))); } catch (e) { data = null; }
+    const token = data && typeof data.t === "string" ? data.t.trim() : "";
+    const chat = data && typeof data.c === "string" ? data.c.trim() : "";
+    if (!token || !chat) {
+      toast("⚠️ 연결 링크를 읽지 못했어요. 선생님(학부모)께 링크를 다시 받아 주세요.", "warn");
+      return false;
+    }
+    tg.token = token;
+    tg.chatId = chat;
+    tg.name = data && typeof data.n === "string" ? data.n.trim().slice(0, 30) : "";
+    tg.auto = true;
+    lsSet(LS_KEYS.token, tg.token);
+    lsSet(LS_KEYS.chat, tg.chatId);
+    lsSet(LS_KEYS.name, tg.name);
+    lsSet(LS_KEYS.auto, "1");
+    if ($("#tgToken")) {
+      $("#tgToken").value = tg.token;
+      $("#tgChat").value = tg.chatId;
+      $("#tgName").value = tg.name;
+      $("#tgAuto").checked = true;
+      updateAutoText();
+    }
+    refreshSendBoxIdle();
+    toast("✅ 선생님(학부모) 자동 리포트가 연결되었어요 — 공부 시작과 종료만 누르면 됩니다", "");
+    return true;
   }
 
   function testTelegram() {
@@ -3024,9 +3275,10 @@
   $("#devPhone").addEventListener("click", function () { setDeviceMode("phone"); });
   $("#devDesk").addEventListener("click", function () { setDeviceMode("desk"); });
   $("#btnResume").addEventListener("click", function () { resumeFromPhone(false); });
-  // v5: 3초 자세 기준 잡기 · 초기화
+  // v5: 3초 자세 기준 잡기 · 초기화 (v8: 카메라 카드 한 곳)
   $$(".js-baseline").forEach(function (b) { b.addEventListener("click", requestBaselineCapture); });
   $("#btnBaselineReset").addEventListener("click", resetBaseline);
+  $("#btnBaselineCancel").addEventListener("click", function () { cancelBaselineCapture(false); });
   $("#btnSettings").addEventListener("click", openSettings);
   $("#btnCloseSettings").addEventListener("click", closeSettings);
   $("#settingsModal").addEventListener("click", function (e) {
@@ -3034,9 +3286,11 @@
   });
   $("#tgToken").addEventListener("input", function () { saveTgSettings(true); });
   $("#tgChat").addEventListener("input", function () { saveTgSettings(true); });
+  $("#tgName").addEventListener("input", function () { saveTgSettings(true); });
   $("#tgAuto").addEventListener("change", function () { saveTgSettings(true); });
   $("#btnTgSave").addEventListener("click", function () { saveTgSettings(false); });
   $("#btnTgTest").addEventListener("click", testTelegram);
+  $("#btnTgLinkCopy").addEventListener("click", copyCfgLink);
   $("#btnAgain").addEventListener("click", function () {
     $("#modal").classList.remove("show");
     const mode = reportSnapshot && reportSnapshot.mode;
@@ -3077,19 +3331,21 @@
   applyDeviceModeUI();
   updateShareBtn();
   refreshSendBoxIdle();
+  applyCfgFromHash();   // v8: 학생용 전용 링크(#cfg=…)로 열었으면 자동 설정 후 해시 제거
   updateBaselineUI();
   applyStateUI(null);
   updateHUD();
   $("#canvas").width = DEMO_W;
   $("#canvas").height = DEMO_H;
   window.__sgRedrawSpark = drawSpark;
-  window.__sgVersion = "7.0";
+  window.__sgVersion = "8.0";
   // 검수·디버그용 훅 (v5 자세 판정 · 기준 잡기 / v6 확대 뷰)
   window.__sgTest = {
-    version: "7.0",
+    version: "8.0",
     posture: posture,
     cam: cam,
     session: session,
+    tg: tg,
     pitchFromAspect: pitchFromAspect,
     classify: classify,
     isZoomed: isStageZoomed,
