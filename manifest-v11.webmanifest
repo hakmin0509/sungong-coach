@@ -1,0 +1,38 @@
+{
+  "name": "순공코치",
+  "short_name": "순공코치",
+  "description": "입시 마인드코치 · AI 공부자세 & 순공 코치 — 카메라 자세 분석과 앱 이탈 감지로 진짜 공부한 시간만 세고, 공부 종료 시 리포트를 텔레그램으로 자동 전송합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#f7f8fc",
+  "background_color": "#f7f8fc",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icon-v11-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-v11-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-v11-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
