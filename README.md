@@ -28,6 +28,7 @@ GitHub Pages로 공개하면 아래 주소에서 바로 사용할 수 있습니�
 
 - `index.html` — 앱 본체 (단일 파일)
 - `manifest.webmanifest` — PWA 매니페스트
-- `sw.js` — 서비스워커 (앱 껍데기 오프라인 캐시, 캐시 `sungong-coach-v10b`)
-- `icon-v10-192.png`, `icon-v10-512.png` — 앱 아이콘 (Aurora 글래스 아이콘, 매니페스트·화면 연결)
+- `sw.js` — 서비스워커 (앱 껍데기 오프라인 캐시, 캐시 `sungong-coach-v11`)
+- `icon-v11-192.png`, `icon-v11-512.png` — 앱 아이콘 (미니멀 네이비·에메랄드 스마트 타이머 + AI 카메라 렌즈 아이콘, 매니페스트·화면 연결)
 - `icon-192.png`, `icon-512.png` — 같은 아이콘의 이전 파일명 사본 (호환용)
+- `icon-v10-192.png`, `icon-v10-512.png` — 이전 v10 아이콘 (구캐시 호환용 보관)
