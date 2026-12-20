@@ -42,6 +42,10 @@
     --indigo-600:#4338ca;
     --indigo-soft:#eef2ff;
     --indigo-line:#c7d2fe;
+    --teal:#0d9488;
+    --teal-600:#0f766e;
+    --teal-soft:#f0fdfa;
+    --teal-line:#99f6e4;
     --emerald:#10b981;
     --emerald-600:#059669;
     --emerald-soft:#ecfdf5;
@@ -100,6 +104,10 @@
     --indigo-600:#a5b4fc;
     --indigo-soft:rgba(129,140,248,.14);
     --indigo-line:rgba(129,140,248,.30);
+    --teal:#2dd4bf;
+    --teal-600:#5eead4;
+    --teal-soft:rgba(45,212,191,.12);
+    --teal-line:rgba(45,212,191,.28);
     --emerald:#34d399;
     --emerald-600:#6ee7b7;
     --emerald-soft:rgba(52,211,153,.12);
@@ -646,6 +654,15 @@
   }
   .coach .k{font-size:11.5px;font-weight:700;color:var(--indigo-600);letter-spacing:.2px;margin-bottom:6px}
   .coach p{margin:0;font-size:13.5px;line-height:1.65;font-weight:600;color:var(--text);word-break:keep-all}
+  /* v12: 입시 마인드코치 맞춤 학습 처방 */
+  .consult{
+    border-radius:16px;padding:14px 16px;margin-bottom:12px;
+    background:linear-gradient(140deg,var(--teal-soft),transparent 92%);
+    border:1px solid var(--teal-line);
+    border-left:4px solid var(--teal);
+  }
+  .consult .k{font-size:11.5px;font-weight:700;color:var(--teal-600);letter-spacing:.2px;margin-bottom:6px}
+  .consult p{margin:0;font-size:13.5px;line-height:1.72;font-weight:600;color:var(--text);word-break:keep-all}
   .sheet .foot{display:flex;gap:8px;flex-wrap:wrap}
   .sheet .foot .btn{flex:1 1 140px}
   .copied-tip{font-size:11.5px;font-weight:700;color:var(--emerald-600);align-self:center;display:none}
@@ -1047,7 +1064,7 @@
   </main>
 
   <footer class="foot-note">
-    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v9.0 — AI 공부자세 &amp; 순공 코치<br>
+    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v12.0 — AI 공부자세 &amp; 순공 코치<br>
     자세 판정은 참고용입니다. 절대 평가가 아니라 ‘집중을 되찾는 신호’로만 사용하세요.
   </footer>
 </div>
@@ -1092,6 +1109,12 @@
     <div class="coach">
       <div class="k">🤖 AI 코치 한 줄 피드백</div>
       <p id="rCoach">—</p>
+    </div>
+
+    <!-- v12: 입시 마인드코치 자동 맞춤 학습 처방 -->
+    <div class="consult">
+      <div class="k">🧭 입시 마인드코치 · 맞춤 학습 처방</div>
+      <p id="rConsult">—</p>
     </div>
 
     <div class="sendbox" id="sendBox" data-state="idle">
@@ -2983,6 +3006,50 @@
     return head + " (" + fact + (tail.length ? " " + tail[0] + "." : "") + ")";
   }
 
+  /* v12: 입시 마인드코치 · 맞춤 학습 처방 — 실제 세션 지표를 근거로 1~2문장 실천 조언 */
+  function buildConsulting(s) {
+    const elapsed = s.elapsed || 0;
+    const study = s.study || 0;
+    const score = s.score || 0;
+    const maxFocus = s.maxFocus || 0;
+    const goalMin = s.goalMin || 0;
+    const phoneN = s.phoneAwayCount || 0;
+    const phoneP = s.pPhone || 0;
+    const warnN = s.warnCount || 0;
+    const warnP = s.pWarn || 0;
+    const awayN = s.awayCount || 0;
+    const awayP = s.pAway || 0;
+    const minFocus = Math.floor(maxFocus / 60000);
+
+    // 1) 짧은 측정·데모·워밍업: 데이터가 안정될 최소 세션부터
+    if (elapsed < 20000) {
+      return "아직 측정이 20초도 안 돼 집중 데이터가 충분하지 않아요. 다음엔 한 개념만 잡는 25분 단일 블록으로 시작해 끝나면 5분 동안 그 개념을 기억으로 떠올려 적는 회상 점검을 붙여 보세요 — 그러면 집중도 수치가 안정되기 시작합니다.";
+    }
+    // 2) 폰 이탈이 잦은 경우: 물리적 차단 + 능동 문제 풀이
+    if (phoneN >= 2 || phoneP >= 15) {
+      return "폰 이탈이 " + phoneN + "회(" + phoneP + "%)나 돼서 흐름이 계속 끊겼어요. 다음 블록부터 폰은 팔이 닿지 않는 곳에 두고 비행기 모드나 집중 모드로 잠근 뒤, 교재를 소리 없이 읽는 것보다 지금 풀어야 하는 문제 세트부터 10분간 풀며 깨어 있는 상태로 시작하세요.";
+    }
+    // 3) 자세·졸음 주의: 수동적 공부 → 손으로 푸는 공부, 짧은 스트레칭
+    if (warnN >= 3 || warnP >= 25) {
+      return "자세·졸음 주의가 " + warnN + "회(" + warnP + "%)로 몸이 지쳤다는 신호예요. 읽기·암기 위주는 잠시 멈추고 손으로 직접 풀어 쓰는 문제 풀이로 바꾸거나, 블록 사이에 일어서서 5분 스트레칭으로 목과 허리를 풀어 주세요.";
+    }
+    // 4) 자리 비움·딴짓: 30분 뽀모도로 + 눈에 보이는 한 페이지 목표
+    if (awayN >= 2 || awayP >= 20) {
+      return "자리 비움·딴짓이 " + awayN + "회(" + awayP + "%)로 집중이 자주 풀렸어요. 공부를 30분 뽀모도로 블록으로 쪼개고, 각 블록을 시작하기 전에 '한 페이지'처럼 눈에 보이는 목표를 하나 정해 놓고 앉아 보세요.";
+    }
+    // 5) 목표 달성 또는 고집중: 흐름 고정 — 5분 셀프 테스트·오답 정리 + 같은 시간대 반복
+    if ((goalMin > 0 && study >= goalMin * 60000) || (score >= 85 && maxFocus >= 20 * 60000)) {
+      const goalHit = goalMin > 0 && study >= goalMin * 60000;
+      return (goalHit ? "오늘 목표를 달성했고 " : "") + "집중도 " + score + "점, 최장 집중 " + minFocus + "분으로 몰입이 좋았어요. 마무리 5분 동안 오늘 배운 내용 셀프 테스트와 오답 정리를 하고, 내일도 이 시간대에 똑같이 앉아 흐름을 이어 가세요.";
+    }
+    // 6) 안정적인 중간 구간: 지금 블록 유지 + 끝에 10분 기출·취약 유형
+    if (score >= 65) {
+      return "집중도 " + score + "점으로 안정적인 페이스예요. 지금 블록 길이는 그대로 두고, 세션 끝에 10분을 남겨 기출 문제나 취약 유형만 집중 훈련하는 시간을 붙여 보세요.";
+    }
+    // 7) 낮은 집중도: 시간을 늘리기 전에 작고 구체적인 목표로 재정비
+    return "집중도 " + score + "점이면 시간을 늘리기보다 목표를 작게 쪼개는 게 먼저예요. '20분 동안 문제 10개'나 '교재 한 단원'처럼 끝이 보이는 목표 하나를 정해 다시 앉아 보고, 해낸 뒤에 공부 시간을 늘려 가세요.";
+  }
+
   function snapshot() {
     const total = Math.max(1, session.elapsed + session.phoneAwayMs);
     const pF = Math.round(session.focus / total * 100);
@@ -3020,6 +3087,7 @@
     }
     const s = snapshot();
     s.coach = buildCoach(s);
+    s.consult = buildConsulting(s);   // v12: 맞춤 학습 처방
     reportSnapshot = s;
 
     $("#modalSub").textContent = fmtDate(s.start) + " " + fmtTime(s.start) + " ~ " + fmtTime(s.end) +
@@ -3036,6 +3104,7 @@
     $("#rBest").textContent = fmtBest(s.maxFocus);
     $("#rRatio").textContent = "집중 " + s.pFocus + "% · 주의 " + s.pWarn + "% · 자리 이탈 " + s.pAway + "% · 폰 이탈 " + s.pPhone + "%";
     $("#rCoach").textContent = s.coach;
+    $("#rConsult").textContent = s.consult;
     // v9: 목표 시간이 있던 세션만 목표 달성 줄 표시 (자유 모드는 기존 v8 그대로)
     const rGoal = $("#rGoal"), rGoalText = $("#rGoalText");
     if (rGoal && rGoalText) {
@@ -3091,6 +3160,7 @@
       "· 구간 비율: 집중 " + s.pFocus + "% / 주의 " + s.pWarn + "% / 자리 이탈 " + pAway + "% / 폰 이탈 " + (s.pPhone || 0) + "%",
       "",
       "🤖 AI 코치: " + s.coach,
+      "🧭 입시 마인드코치 처방: " + s.consult,
       "",
       "— 입시 마인드코치 · 김학민"
     );
@@ -3550,10 +3620,11 @@
   $("#canvas").width = DEMO_W;
   $("#canvas").height = DEMO_H;
   window.__sgRedrawSpark = drawSpark;
-  window.__sgVersion = "9.0";
-  // 검수·디버그용 훅 (v5 자세 판정 · 기준 잡기 / v6 확대 뷰 / v9 목표 시간)
+  window.__sgVersion = "12.0";
+  // 검수·디버그용 훅 (v5 자세 판정 · 기준 잡기 / v6 확대 뷰 / v9 목표 시간 / v12 맞춤 처방)
   window.__sgTest = {
-    version: "9.0",
+    version: "12.0",
+    buildConsulting: buildConsulting,
     posture: posture,
     cam: cam,
     session: session,
