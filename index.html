@@ -284,6 +284,22 @@
   .hero-sub{font-size:12px;font-weight:600;color:var(--muted-2);line-height:1.5;word-break:keep-all}
   .hero-sub b{color:var(--text-2);font-weight:700;font-variant-numeric:tabular-nums}
 
+  /* ── v9: 오늘 목표 시간 선택 (자유 · 50분 · 1시간 · 2시간 · 3시간 · 4시간) ── */
+  .goal-box{width:100%;margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .goal-pills{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:100%}
+  .goal-pill{
+    border:1px solid var(--line-2);background:var(--surface-2);color:var(--muted);
+    border-radius:999px;padding:7px 2px;font-size:12px;font-weight:700;font-family:inherit;
+    cursor:pointer;transition:.16s ease;white-space:nowrap;line-height:1.15;letter-spacing:-.2px;
+  }
+  .goal-pill:hover:not(:disabled){border-color:var(--indigo);color:var(--indigo-600)}
+  .goal-pill.on{background:linear-gradient(180deg,#6159f2 0%,#4f46e5 100%);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(79,70,229,.28)}
+  .goal-pill:disabled{opacity:.55;cursor:not-allowed}
+  .goal-pill.on:disabled{opacity:.8}
+  .goal-status{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.4;min-height:16px;word-break:keep-all;letter-spacing:-.1px}
+  .goal-status.on{color:var(--indigo-600)}
+  .goal-status.done{color:var(--emerald-600)}
+
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:6px;
     border-radius:14px;padding:12px 16px;border:1px solid var(--line-2);
@@ -599,6 +615,14 @@
   .rbox .v.mint{color:var(--emerald)}
   .rbox .v.amber{color:var(--amber)} .rbox .v.red{color:var(--red)} .rbox .v.phone{color:var(--phone)}
   .rbox .v.plain{color:var(--text-2)}
+  .rgoal{
+    display:flex;align-items:center;gap:8px;padding:11px 14px;border-radius:14px;margin:-2px 0 10px;
+    background:var(--indigo-soft);border:1px solid var(--indigo-line);
+    color:var(--indigo-600);font-size:12.5px;font-weight:800;letter-spacing:-.1px;line-height:1.45;word-break:keep-all;
+  }
+  .rgoal[hidden]{display:none}
+  .rgoal .rg-ic{font-size:15px;line-height:1;flex:0 0 auto}
+  .rgoal.done{background:var(--emerald-soft);border-color:var(--emerald-line);color:var(--emerald-600)}
   .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
   .rgrid .rbox{padding:11px 12px}
   .rgrid .rbox .v{font-size:17px}
@@ -678,12 +702,20 @@
     max-width:min(420px,92vw);text-align:center;line-height:1.45;
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.goal{background:linear-gradient(135deg,#4f46e5,#059669);color:#fff;box-shadow:0 16px 40px rgba(79,70,229,.42)}
   .toast.warn{background:#f59e0b;color:#fff}
   .toast.away{background:#ef4444;color:#fff}
 
   /* mobile */
   /* v8: PC(>920px)에서는 카메라 카드가 1280×800 첫 화면 안에 그대로 들어오도록 세로 여백을 살짝 조여요 */
   @media (min-width:921px){
+    /* v9: 목표 시간 선택이 추가되어도 1280×800 첫 화면 2단(타이머 | 카메라) 높이 균형 유지 */
+    .hero-card{padding:16px 22px 14px}
+    .hero-under{margin-top:8px}
+    .goal-box{margin-top:8px;gap:5px}
+    .hero-actions{margin-top:10px}
+    .hero-secondary{margin-top:6px}
+    .device-seg{margin-top:10px}
     .stage-card{padding:10px 18px 10px}
     .stage-head{margin-bottom:6px}
     .posture-row{margin-top:6px}
@@ -721,6 +753,9 @@
     .hero-under{margin-top:11px}
     .score-hint{font-size:11.5px}
     .hero-sub{font-size:11px}
+    .goal-box{margin-top:10px;gap:5px}
+    .goal-pill{font-size:11px;padding:7px 1px;letter-spacing:-.3px}
+    .goal-status{font-size:10.5px}
     .hero-actions{gap:8px;margin-top:12px}
     .btn-start{min-height:52px;font-size:16px;border-radius:16px}
     .hero-secondary{gap:6px;margin-top:8px}
@@ -835,7 +870,7 @@
               </linearGradient>
             </defs>
             <circle class="gauge-track" cx="150" cy="150" r="132"/>
-            <circle class="gauge-arc" id="ringArc" cx="150" cy="150" r="132" stroke="var(--ring-track)" stroke-dasharray="829.4" stroke-dashoffset="829.4" transform="rotate(-90 150 150)"/>
+            <circle class="gauge-arc" id="ringProg" cx="150" cy="150" r="132" stroke="var(--ring-track)" stroke-dasharray="829.4" stroke-dashoffset="829.4" transform="rotate(-90 150 150)"/>
           </svg>
           <div class="gauge-center">
             <span class="status-capsule" id="heroPill"><span class="hero-dot" id="heroDot"></span><span id="heroState">대기</span></span>
@@ -847,6 +882,19 @@
         <div class="hero-under">
           <div class="score-hint" id="scoreHint">측정을 시작하면 0~100점으로 계산됩니다.</div>
           <div class="hero-sub">총 공부 <b id="vElapsed">00:00:00</b> · 자리 비움·딴짓·앱 이탈이면 멈춰요</div>
+        </div>
+
+        <!-- v9: 오늘 목표 시간 선택 -->
+        <div class="goal-box" id="goalBox">
+          <div class="goal-pills" id="goalPills" role="group" aria-label="오늘 목표 시간">
+            <button class="goal-pill on" type="button" data-goal="0" aria-pressed="true">자유</button>
+            <button class="goal-pill" type="button" data-goal="50" aria-pressed="false">50분</button>
+            <button class="goal-pill" type="button" data-goal="60" aria-pressed="false">1시간</button>
+            <button class="goal-pill" type="button" data-goal="120" aria-pressed="false">2시간</button>
+            <button class="goal-pill" type="button" data-goal="180" aria-pressed="false">3시간</button>
+            <button class="goal-pill" type="button" data-goal="240" aria-pressed="false">4시간</button>
+          </div>
+          <div class="goal-status" id="goalStatus" aria-live="polite">자유 모드 · 목표 시간 제한 없이 집중해요</div>
         </div>
 
         <div class="hero-actions">
@@ -999,7 +1047,7 @@
   </main>
 
   <footer class="foot-note">
-    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v8.0 — AI 공부자세 &amp; 순공 코치<br>
+    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v9.0 — AI 공부자세 &amp; 순공 코치<br>
     자세 판정은 참고용입니다. 절대 평가가 아니라 ‘집중을 되찾는 신호’로만 사용하세요.
   </footer>
 </div>
@@ -1019,6 +1067,9 @@
       <div class="rbox"><div class="k">순공 시간 <span>집중+주의</span></div><div class="v mint" id="rFocus">00:00:00</div></div>
       <div class="rbox"><div class="k">집중도 점수</div><div class="v" id="rScore">0점</div></div>
     </div>
+
+    <!-- v9: 목표 시간이 있던 세션만 표시 -->
+    <div class="rgoal" id="rGoal" hidden><span class="rg-ic" aria-hidden="true">🎯</span><span id="rGoalText"></span></div>
 
     <div class="rgrid">
       <div class="rbox"><div class="k">총 학습 시간</div><div class="v plain" id="rElapsed">00:00:00</div></div>
@@ -1181,7 +1232,8 @@
     name: "sungong.tg.name",
     auto: "sungong.tg.auto",
     device: "sungong.deviceMode",
-    baseline: "sungong.baseline"
+    baseline: "sungong.baseline",
+    goalMin: "sungong.goalMin"
   };
   function lsGet(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 저장 불가 환경 무시 */ } }
@@ -1194,6 +1246,119 @@
     sending: false
   };
   let deviceMode = lsGet(LS_KEYS.device, "phone") === "desk" ? "desk" : "phone";
+
+  /* ═══════════════════════════════════════════════
+     0-3. v9: 오늘 목표 시간 (자유 · 50분 · 1시간 · 2시간 · 3시간 · 4시간)
+     - 선택값은 localStorage['sungong.goalMin']에 저장·재방문 시 복원
+     - 측정 중(session.running)에는 변경 불가, 세션 시작 시 session.goalMin에 고정
+     ═══════════════════════════════════════════════ */
+  const GOAL_OPTIONS = [0, 50, 60, 120, 180, 240];
+  function normalizeGoal(v) {
+    const n = parseInt(v, 10);
+    return GOAL_OPTIONS.indexOf(n) >= 0 ? n : 0;
+  }
+  function goalLabel(min) {
+    if (!min) return "자유";
+    return min < 60 ? min + "분" : (min / 60) + "시간";
+  }
+  function fmtRemain(ms) {
+    const t = Math.max(0, Math.ceil(ms / 1000));
+    const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+    if (h > 0) return h + "시간 " + pad2(m) + "분";
+    if (m > 0) return m + "분 " + pad2(s) + "초";
+    return s + "초";
+  }
+  let goalMin = normalizeGoal(lsGet(LS_KEYS.goalMin, "0"));
+  let goalChimeCount = 0;
+
+  // 현재 화면에 적용할 목표: 측정 중이거나 방금 끝난 세션은 세션에 고정된 값, 대기는 선택값
+  function currentGoal() {
+    if (session.running || session.elapsed > 0) return session.goalMin || 0;
+    return goalMin;
+  }
+
+  // 목표 달성 순간의 맑은 4음 차임 (알림음 ON일 때만)
+  function playGoalChime() {
+    if (!$("#chkSound").checked) return;
+    goalChimeCount++;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const t0 = audioCtx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5];   // C5 → E5 → G5 → C6
+      notes.forEach(function (f, i) {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "sine"; o.frequency.value = f;
+        const st = t0 + i * 0.12;
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(0.11, st + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + 0.42);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(st); o.stop(st + 0.46);
+      });
+    } catch (e) { /* 차임은 실패해도 무시 */ }
+  }
+
+  // 순공 시간이 목표에 도달한 순간 세션당 최초 1회 축하 피드백 (자동 종료 없음)
+  function checkGoalReached() {
+    const g = session.goalMin || 0;
+    if (!session.running || g <= 0 || session.goalCelebrated) return;
+    if (studyMs() < g * 60000) return;
+    session.goalCelebrated = true;
+    const lbl = goalLabel(g);
+    toast("🎉 목표 " + lbl + " 달성! 계속 더 집중해도 됩니다", "goal");
+    playGoalChime();
+    paintGoalUI();   // 달성 순간 상태 줄도 바로 갱신
+  }
+
+  function paintGoalUI() {
+    const pills = $$(".goal-pill");
+    pills.forEach(function (b) {
+      const v = normalizeGoal(b.getAttribute("data-goal"));
+      const on = v === goalMin;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.disabled = !!session.running;
+      b.title = session.running ? "측정 중에는 목표 시간을 바꿀 수 없어요" : "";
+    });
+    const el = $("#goalStatus");
+    if (!el) return;
+    const g = currentGoal();
+    let txt, cls = "goal-status";
+    if (g <= 0) {
+      txt = "자유 모드 · 목표 시간 제한 없이 집중해요";
+    } else {
+      const goalMs = g * 60000, study = studyMs(), lbl = goalLabel(g);
+      if (study >= goalMs) {
+        const extraMin = Math.floor((study - goalMs) / 60000);
+        txt = "🎉 목표 " + lbl + " 달성! (+" + pad2(extraMin) + "분 추가 집중)";
+        cls += " done";
+      } else if (study <= 0) {
+        txt = "목표 " + lbl + " · 00:00:00부터 시작";
+      } else {
+        const pct = Math.min(99, Math.floor(study / goalMs * 100));
+        txt = "목표 " + lbl + " · " + pct + "% (" + fmtRemain(goalMs - study) + " 남음)";
+        cls += " on";
+      }
+    }
+    el.textContent = txt;
+    el.className = cls;
+  }
+
+  function setGoal(min, opts) {
+    opts = opts || {};
+    const v = normalizeGoal(min);
+    if (session.running) {
+      if (!opts.silent) toast("측정 중에는 목표 시간을 바꿀 수 없어요. 측정을 멈춘 뒤 선택해 주세요.", "warn");
+      return goalMin;
+    }
+    goalMin = v;
+    lsSet(LS_KEYS.goalMin, String(v));
+    if (session.elapsed > 0) resetSession();   // 지난 세션 표시는 지우고 새 목표로 시작
+    if (!opts.silent) toast(v > 0 ? "🎯 오늘 목표 " + goalLabel(v) + " 설정 — 링이 목표만큼 차오릅니다." : "자유 모드 — 목표 시간 없이 순공 시간을 셉니다.", "");
+    updateHUD();
+    return goalMin;
+  }
 
   /* ═══════════════════════════════════════════════
      0-2. v5: 책상 공부 45° 허용 · 3초 자세 기준
@@ -1253,7 +1418,10 @@
     phoneAwayCount: 0,      // 앱 이탈 횟수
     phoneAwayMs: 0,         // 앱 이탈 누적 시간
     phonePaused: false,     // 앱 이탈로 순공 일시정지 중
-    phoneAwaySinceWall: 0   // 이번 이탈 시작 시각(Date.now)
+    phoneAwaySinceWall: 0,  // 이번 이탈 시작 시각(Date.now)
+    // v9: 세션 중 고정된 목표 시간(분) · 목표 달성 축하 1회 플래그
+    goalMin: 0,
+    goalCelebrated: false
   };
 
   const stateLabel = { focus: "집중 (순공 진행)", warn: "자세·졸음 주의", away: "자리 비움·딴짓" };
@@ -1272,6 +1440,7 @@
     session.paused = false;
     session.phoneAwayCount = 0; session.phoneAwayMs = 0;
     session.phonePaused = false; session.phoneAwaySinceWall = 0;
+    session.goalMin = 0; session.goalCelebrated = false;
     const ab = $("#awayBanner"); if (ab) ab.hidden = true;
   }
 
@@ -1308,6 +1477,8 @@
       session.away += dt;
     }
     if (session.segs.length) session.segs[session.segs.length - 1].dur += dt;
+
+    checkGoalReached();   // v9: 목표 도달 순간 축하 피드백(세션당 1회)
 
     if (session.elapsed - session.lastScoreAt > 700) {
       session.lastScoreAt = session.elapsed;
@@ -1403,6 +1574,7 @@
   }
 
   function updateHUD() {
+    checkGoalReached();   // v9: 목표 도달 확인(세션당 1회)
     const sc = score();
     $("#vFocus").textContent = fmtClock(studyMs());
     $("#vElapsed").textContent = fmtClock(session.elapsed);
@@ -1414,10 +1586,13 @@
     $("#vPhoneTime").textContent = fmtClock(session.phoneAwayMs);
 
     $("#vScore").textContent = sc;
-    const arc = $("#ringArc");
+    const arc = $("#ringProg");
     const C = 2 * Math.PI * 132;
+    // v9: 목표 시간이 있으면 링은 '목표 달성 진행률', 자유 모드면 기존 v8처럼 집중도 점수
+    const gNow = currentGoal();
+    const ringP = gNow > 0 ? Math.min(1, studyMs() / (gNow * 60000)) : (sc / 100);
     arc.setAttribute("stroke-dasharray", C.toFixed(1));
-    arc.setAttribute("stroke-dashoffset", (C * (1 - sc / 100)).toFixed(1));
+    arc.setAttribute("stroke-dashoffset", (C * (1 - ringP)).toFixed(1));
     const stNow = session.phonePaused ? "away" : (session.state || "idle");
     arc.setAttribute("stroke", session.elapsed < 500
       ? "var(--ring-track)"
@@ -1468,6 +1643,7 @@
     }
 
     $("#btnReport").disabled = session.elapsed < 1000;
+    paintGoalUI();   // v9: 목표 알약 · 한 줄 상태 표시
     drawSpark();
   }
 
@@ -1715,6 +1891,7 @@
     session.running = true;
     session.mode = "demo";
     session.startWall = new Date();
+    session.goalMin = goalMin;   // v9: 세션 시작 시점의 목표 시간 고정
     demo.active = true;
     demo.t = 0;
     demo.lastPhaseIdx = -1;
@@ -2269,6 +2446,7 @@
     session.running = true;
     session.mode = "camera";
     session.startWall = new Date();
+    session.goalMin = goalMin;   // v9: 세션 시작 시점의 목표 시간 고정
     cam.active = true;
     cam.starting = false;
     cam.base = null; cam.samples = []; cam.noFaceSince = 0; cam.blinkSince = 0;
@@ -2763,6 +2941,7 @@
     session.running = false;
     demo.active = false;
     stopCamera(true);
+    paintGoalUI();   // v9: 측정이 끝나면 목표 버튼을 다시 누를 수 있게
     $("#btnStop").disabled = true;
     $("#poster").classList.add("hide");
     $("#sourceText").textContent = "측정 종료";
@@ -2826,6 +3005,7 @@
       phoneAwayCount: session.phoneAwayCount,
       phoneAwayMs: session.phoneAwayMs,
       deviceMode: deviceMode,
+      goalMin: session.goalMin || 0,   // v9: 목표 시간이 설정되어 있던 세션인지 기록
       pFocus: pF,
       pWarn: pW,
       pAway: pA,
@@ -2856,6 +3036,24 @@
     $("#rBest").textContent = fmtBest(s.maxFocus);
     $("#rRatio").textContent = "집중 " + s.pFocus + "% · 주의 " + s.pWarn + "% · 자리 이탈 " + s.pAway + "% · 폰 이탈 " + s.pPhone + "%";
     $("#rCoach").textContent = s.coach;
+    // v9: 목표 시간이 있던 세션만 목표 달성 줄 표시 (자유 모드는 기존 v8 그대로)
+    const rGoal = $("#rGoal"), rGoalText = $("#rGoalText");
+    if (rGoal && rGoalText) {
+      if (s.goalMin > 0) {
+        const goalMs = s.goalMin * 60000;
+        const reached = s.study >= goalMs;
+        const pct = Math.round(s.study / goalMs * 100);
+        rGoal.hidden = false;
+        rGoal.className = "rgoal" + (reached ? " done" : "");
+        rGoalText.textContent = "목표: " + goalLabel(s.goalMin) + (reached
+          ? " · 달성 🎉 (" + pct + "%)"
+          : " · 진행률 " + pct + "%");
+      } else {
+        rGoal.hidden = true;
+        rGoal.className = "rgoal";
+        rGoalText.textContent = "";
+      }
+    }
     renderTimeline($("#rTimeline"), s.segs);
     $("#copiedTip").classList.remove("show");
     $("#btnCopy").textContent = "📋 카톡용 리포트 복사";
@@ -2875,7 +3073,15 @@
       fmtDate(s.start) + " " + fmtTime(s.start) + " ~ " + fmtTime(s.end) + " · " + (s.mode === "demo" ? "데모 시연" : "AI 카메라"),
       "",
       "· 순공 시간: " + fmtKo(s.study) + " (" + fmtClock(s.study) + ")",
-      "  - 집중 " + fmtKo(s.focus) + " + 자세·졸음 주의 " + fmtKo(s.warn),
+      "  - 집중 " + fmtKo(s.focus) + " + 자세·졸음 주의 " + fmtKo(s.warn)
+    ];
+    if (s.goalMin > 0) {
+      const goalMs = s.goalMin * 60000;
+      const reached = s.study >= goalMs;
+      const pct = Math.round(s.study / goalMs * 100);
+      lines.push("· 목표: " + goalLabel(s.goalMin) + (reached ? " (달성 🎉 · " + pct + "%)" : " (진행률 " + pct + "%)"));
+    }
+    lines.push(
       "· 총 학습 시간: " + fmtKo(s.elapsed) + " (앱 이탈 시간 제외)",
       "· 집중도 점수: " + s.score + "점 / 100점",
       "· 자세·졸음 주의: " + s.warnCount + "회",
@@ -2887,7 +3093,7 @@
       "🤖 AI 코치: " + s.coach,
       "",
       "— 입시 마인드코치 · 김학민"
-    ];
+    );
     return lines.join("\n");
   }
 
@@ -3309,6 +3515,12 @@
   $("#chkSound").addEventListener("change", function () {
     if (this.checked) { toast("알림음 켜짐 — 주의·이탈로 바뀔 때 부드럽게 알려드려요.", ""); beep("warn"); }
   });
+  // v9: 목표 시간 알약 버튼 (자유 · 50분 · 1시간 · 2시간 · 3시간 · 4시간)
+  $$(".goal-pill").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setGoal(b.getAttribute("data-goal"));
+    });
+  });
   // v6: 크게 보기 — 전체화면/확대 뷰 토글 + 상태 동기화
   $("#btnFullscreen").addEventListener("click", toggleZoom);
   $("#btnZoomExit").addEventListener("click", exitZoom);
@@ -3338,10 +3550,10 @@
   $("#canvas").width = DEMO_W;
   $("#canvas").height = DEMO_H;
   window.__sgRedrawSpark = drawSpark;
-  window.__sgVersion = "8.0";
-  // 검수·디버그용 훅 (v5 자세 판정 · 기준 잡기 / v6 확대 뷰)
+  window.__sgVersion = "9.0";
+  // 검수·디버그용 훅 (v5 자세 판정 · 기준 잡기 / v6 확대 뷰 / v9 목표 시간)
   window.__sgTest = {
-    version: "8.0",
+    version: "9.0",
     posture: posture,
     cam: cam,
     session: session,
@@ -3354,7 +3566,15 @@
       const m = Object.assign({ yaw: 0, roll: 0, faceH: 0.42, faceW: 0.3, centerY: 0.5, blink: 0.05 }, sample || {});
       if (m.aspect == null) m.aspect = m.faceH / m.faceW;
       processMetric(m, performance.now());
-    }
+    },
+    // v9: 목표 시간 검증 헬퍼 — 실제 계산·토스트·차임 경로는 그대로 사용한다
+    getGoal: function () { return goalMin; },
+    activeGoal: function () { return currentGoal(); },
+    setGoal: function (m) { return setGoal(m); },
+    setStudyMs: function (ms) { session.focus = Math.max(0, ms); updateHUD(); return studyMs(); },
+    goalStatus: function () { return $("#goalStatus").textContent; },
+    goalChimeCount: function () { return goalChimeCount; },
+    ringOffset: function () { return parseFloat($("#ringProg").getAttribute("stroke-dashoffset")); }
   };
   requestAnimationFrame(frame);
 })();
