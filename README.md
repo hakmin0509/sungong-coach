@@ -28,5 +28,5 @@ GitHub Pages로 공개하면 아래 주소에서 바로 사용할 수 있습니�
 
 - `index.html` — 앱 본체 (단일 파일)
 - `manifest.webmanifest` — PWA 매니페스트
-- `sw.js` — 서비스워커 (앱 껍데기 오프라인 캐시, 캐시 `sungong-coach-v9`)
+- `sw.js` — 서비스워커 (앱 껍데기 오프라인 캐시, 캐시 `sungong-coach-v10`)
 - `icon-192.png`, `icon-512.png` — 앱 아이콘

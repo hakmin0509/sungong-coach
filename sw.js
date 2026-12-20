@@ -1,6 +1,6 @@
-/* 순공코치 v9 PWA 서비스워커 — 앱 껍데기(HTML·매니페스트·아이콘)만 오프라인 캐시.
+/* 순공코치 v10 PWA 서비스워커 — 앱 껍데기(HTML·매니페스트·아이콘)만 오프라인 캐시.
    카메라 AI 모델(CDN)·텔레그램 전송(api.telegram.org)은 캐시하지 않고 그대로 네트워크로 보냅니다. */
-const CACHE_NAME = "sungong-coach-v9";
+const CACHE_NAME = "sungong-coach-v10";
 const PRECACHE = [
   "./",
   "./index.html",
