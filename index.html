@@ -1064,7 +1064,7 @@
   </main>
 
   <footer class="foot-note">
-    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v12.0 — AI 공부자세 &amp; 순공 코치<br>
+    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v13.0 — AI 공부자세 &amp; 순공 코치<br>
     자세 판정은 참고용입니다. 절대 평가가 아니라 ‘집중을 되찾는 신호’로만 사용하세요.
   </footer>
 </div>
@@ -2300,10 +2300,14 @@
     { js: "https://unpkg.com/@mediapipe/tasks-vision@0.10.14", wasm: "https://unpkg.com/@mediapipe/tasks-vision@0.10.14/wasm" },
     { js: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21", wasm: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm" }
   ];
+  // v13: 한 CDN·모델 초기화가 응답 없이 무한 대기하지 않도록 단계별 타임아웃
+  const VISION_IMPORT_TIMEOUT_MS = 6000;    // CDN 후보별 import 타임아웃 — 넘기면 다음 후보로
+  const VISION_INIT_TIMEOUT_MS = 12000;     // FilesetResolver / FaceLandmarker.createFromOptions 타임아웃
 
   const cam = {
     active: false,
     starting: false,
+    startToken: 0,          // v13: startCamera 흐름 식별자 — 도중에 정지·데모 전환되면 이전 흐름 무효화
     stream: null,
     landmarker: null,
     video: $("#video"),
@@ -2339,16 +2343,76 @@
   }
   function hideBlocker() { $("#blocker").classList.remove("show"); }
 
+  /* v13: promise에 타임아웃을 걸어 한 단계가 영원히 멈추지 않게 함 */
+  function withTimeout(promise, ms, code) {
+    return new Promise(function (resolve, reject) {
+      let settled = false;
+      const timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        reject(new Error(code || "timeout"));
+      }, ms);
+      Promise.resolve(promise).then(function (v) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(v);
+      }, function (e) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        reject(e);
+      });
+    });
+  }
+
+  function releaseCameraStream(stream) {
+    if (!stream) return;
+    try { stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {}
+  }
+
   async function loadVision() {
     let lastErr = null;
     for (let i = 0; i < CDN_CANDIDATES.length; i++) {
       const c = CDN_CANDIDATES[i];
       try {
-        const mod = await import(/* webpackIgnore: true */ c.js);
+        // v13: 후보 CDN 하나가 무한 대기하지 않도록 6초 타임아웃 후 다음 후보로 넘어감
+        const mod = await withTimeout(import(/* webpackIgnore: true */ c.js), VISION_IMPORT_TIMEOUT_MS, "vision_import_timeout");
         if (mod && mod.FaceLandmarker && mod.FilesetResolver) return { mod: mod, wasm: c.wasm };
+        lastErr = new Error("vision_module_invalid");
       } catch (e) { lastErr = e; }
     }
     throw lastErr || new Error("vision_load_failed");
+  }
+
+  /* v13: WASM 리졸버와 모델 생성에도 각각 12초 타임아웃 */
+  async function initFaceLandmarker(loaded) {
+    const fileset = await withTimeout(
+      loaded.mod.FilesetResolver.forVisionTasks(loaded.wasm),
+      VISION_INIT_TIMEOUT_MS, "vision_fileset_timeout"
+    );
+    const opts = {
+      baseOptions: { modelAssetPath: MODEL_URL, delegate: "GPU" },
+      runningMode: "VIDEO",
+      numFaces: 1,
+      outputFaceBlendshapes: true,
+      outputFacialTransformationMatrixes: false,
+      minFaceDetectionConfidence: 0.35,
+      minFacePresenceConfidence: 0.35,
+      minTrackingConfidence: 0.35
+    };
+    try {
+      return await withTimeout(
+        loaded.mod.FaceLandmarker.createFromOptions(fileset, opts),
+        VISION_INIT_TIMEOUT_MS, "vision_model_timeout"
+      );
+    } catch (e) {
+      opts.baseOptions.delegate = "CPU";
+      return await withTimeout(
+        loaded.mod.FaceLandmarker.createFromOptions(fileset, opts),
+        VISION_INIT_TIMEOUT_MS, "vision_model_timeout"
+      );
+    }
   }
 
   /* v6: 모바일에서 '공부 시작'을 누르면 카메라 영역(.stage-card)이 화면에 잘 보이도록 부드럽게 스크롤 */
@@ -2368,6 +2432,7 @@
   async function startCamera() {
     if (cam.active || cam.starting) return;
     cam.starting = true;
+    const token = ++cam.startToken;   // v13: 도중에 정지·데모 전환되면 이전 시작 흐름을 무효화
     stopDemo();
     resetSession();
     // v5: 세션마다 자동 보정 다시 시작 (저장된 '3초 자세 기준'은 유지)
@@ -2380,58 +2445,21 @@
     $("#stage").setAttribute("data-mode", "camera");
     $("#tabCamera").classList.add("on");
     $("#tabDemo").classList.remove("on");
-    $("#sourceText").textContent = "모델 로딩 중…";
+    $("#sourceText").textContent = "카메라 켜는 중…";
     $("#phaseTag").textContent = "준비";
-    $("#phaseText").textContent = "AI 얼굴 분석 모델을 불러오고 있습니다…";
+    $("#phaseText").textContent = "카메라를 켜고 있습니다…";
     focusStageIfNeeded();
 
-    // 1) 모델
-    if (!cam.landmarker) {
-      let loaded;
-      try {
-        loaded = await loadVision();
-      } catch (e) {
-        cam.starting = false;
-        $("#sourceText").textContent = "모델 로드 실패";
-        setBlocker("📡", "AI 모델을 불러오지 못했어요",
-          "인터넷 연결(CDN)이 막혀 있거나 잠시 느린 상태예요. 데모 모드에서는 모든 기능을 그대로 체험할 수 있습니다.", true);
-        $("#phaseText").textContent = "네트워크 문제로 AI 모델을 받지 못했습니다. 데모 모드로 체험해 보세요.";
-        return;
-      }
-      try {
-        const fileset = await loaded.mod.FilesetResolver.forVisionTasks(loaded.wasm);
-        const opts = {
-          baseOptions: { modelAssetPath: MODEL_URL, delegate: "GPU" },
-          runningMode: "VIDEO",
-          numFaces: 1,
-          outputFaceBlendshapes: true,
-          outputFacialTransformationMatrixes: false,
-          minFaceDetectionConfidence: 0.35,
-          minFacePresenceConfidence: 0.35,
-          minTrackingConfidence: 0.35
-        };
-        try {
-          cam.landmarker = await loaded.mod.FaceLandmarker.createFromOptions(fileset, opts);
-        } catch (e) {
-          opts.baseOptions.delegate = "CPU";
-          cam.landmarker = await loaded.mod.FaceLandmarker.createFromOptions(fileset, opts);
-        }
-      } catch (e) {
-        cam.starting = false;
-        setBlocker("🧩", "AI 모델 초기화 실패",
-          "이 브라우저에서 모델을 초기화하지 못했어요. 크롬/사파리 최신 버전에서 다시 시도하거나 데모 모드로 체험해 주세요.", true);
-        return;
-      }
-    }
-
-    // 2) 카메라
+    // 1) 카메라 먼저 (v13) — 버튼 탭 직후 곧바로 권한 요청·영상 연결, 모델은 영상이 켜진 뒤에 붙입니다.
+    let stream = null;
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("unsupported");
-      cam.stream = await navigator.mediaDevices.getUserMedia({
+      stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } },
         audio: false
       });
     } catch (e) {
+      if (token !== cam.startToken) return;
       cam.starting = false;
       const n = e && e.name ? e.name : "";
       if (n === "NotAllowedError" || n === "SecurityError") {
@@ -2450,27 +2478,77 @@
       $("#sourceText").textContent = "카메라 대기";
       return;
     }
+    if (token !== cam.startToken) { releaseCameraStream(stream); return; }
+    cam.stream = stream;
 
     try {
       cam.video.srcObject = cam.stream;
       await cam.video.play();
     } catch (e) {
+      if (token !== cam.startToken) return;
+      releaseCameraStream(cam.stream);
+      cam.stream = null;
+      try { cam.video.srcObject = null; } catch (e2) {}
       cam.starting = false;
+      $("#sourceText").textContent = "카메라 대기";
       setBlocker("📷", "영상을 시작하지 못했어요", "잠시 후 다시 시도하거나 데모 모드로 체험해 주세요.", true);
       return;
     }
+    if (token !== cam.startToken) return;   // 그 사이 정지·데모 전환됨 (stopCamera가 스트림 정리)
 
     cam.canvas.classList.add("mirror");
     cam.canvas.width = cam.video.videoWidth || 1280;
     cam.canvas.height = cam.video.videoHeight || 720;
 
-    // 세션 시작
+    // v13: 모델을 기다리지 않고 카메라 영상부터 즉시 표시 — camStep이 스캔 오버레이·fps를 먼저 돌립니다.
+    cam.active = true;
+    cam.lastVideoTime = -1;
+    cam.landmarks = null;
+    cam.blendshapes = null;
+    cam.fpsCount = 0;
+    cam.fpsAt = performance.now();
+    $("#stateText").textContent = "준비 중";
+
+    // 2) 모델 — 카메라 영상이 켜진 상태에서 아직 없을 때만 로드합니다.
+    if (!cam.landmarker) {
+      $("#sourceText").textContent = "모델 로딩 중…";
+      $("#phaseTag").textContent = "준비";
+      $("#phaseText").textContent = "AI 얼굴 분석 모델을 불러오고 있습니다…";
+      let loaded;
+      try {
+        loaded = await loadVision();
+      } catch (e) {
+        if (token !== cam.startToken) return;
+        stopCamera(true);
+        cam.starting = false;
+        $("#sourceText").textContent = "모델 로드 실패";
+        setBlocker("📡", "AI 모델을 불러오지 못했어요",
+          "인터넷 연결(CDN)이 막혀 있거나 잠시 느린 상태예요. 다시 시도하거나 데모 모드에서 모든 기능을 그대로 체험할 수 있습니다.", true);
+        $("#phaseText").textContent = "네트워크 문제로 AI 모델을 받지 못했습니다. 다시 시도하거나 데모 모드로 체험해 보세요.";
+        return;
+      }
+      if (token !== cam.startToken) return;
+      try {
+        cam.landmarker = await initFaceLandmarker(loaded);
+      } catch (e) {
+        if (token !== cam.startToken) return;
+        stopCamera(true);
+        cam.starting = false;
+        $("#sourceText").textContent = "모델 초기화 실패";
+        setBlocker("🧩", "AI 모델 초기화 실패",
+          "이 브라우저에서 모델을 초기화하지 못했어요. 크롬/사파리 최신 버전에서 다시 시도하거나 데모 모드로 체험해 주세요.", true);
+        $("#phaseText").textContent = "AI 모델 초기화에 실패했습니다. 다시 시도하거나 데모 모드로 체험해 보세요.";
+        return;
+      }
+      if (token !== cam.startToken) return;
+    }
+
+    // 3) 세션 시작 — 카메라 영상과 AI 모델이 모두 준비됨
     resetSession();
     session.running = true;
     session.mode = "camera";
     session.startWall = new Date();
     session.goalMin = goalMin;   // v9: 세션 시작 시점의 목표 시간 고정
-    cam.active = true;
     cam.starting = false;
     cam.base = null; cam.samples = []; cam.noFaceSince = 0; cam.blinkSince = 0;
     cam.pending = null; cam.pendingSince = 0;
@@ -2488,6 +2566,7 @@
   }
 
   function stopCamera(silent) {
+    cam.startToken++;          // v13: 진행 중이던 startCamera 흐름 무효화
     cam.active = false;
     cam.starting = false;
     cam.testPaused = false;
@@ -2750,6 +2829,13 @@
         cam.fps = Math.round(cam.fpsCount * 1000 / (now - cam.fpsAt));
         cam.fpsCount = 0; cam.fpsAt = now;
         $("#fpsText").textContent = cam.fps + " fps";
+      }
+      if (!cam.landmarker) {
+        // v13: 모델을 아직 불러오는 중 — 영상·스캔 오버레이만 보여 주고 자세 판정은 보류
+        cam.landmarks = null;
+        cam.blendshapes = null;
+        drawCameraOverlay(now);
+        return;
       }
       let res = null;
       try {
@@ -3620,14 +3706,15 @@
   $("#canvas").width = DEMO_W;
   $("#canvas").height = DEMO_H;
   window.__sgRedrawSpark = drawSpark;
-  window.__sgVersion = "12.0";
-  // 검수·디버그용 훅 (v5 자세 판정 · 기준 잡기 / v6 확대 뷰 / v9 목표 시간 / v12 맞춤 처방)
+  window.__sgVersion = "13.0";
+  // 검수·디버그용 훅 (v5 자세 판정 · 기준 잡기 / v6 확대 뷰 / v9 목표 시간 / v12 맞춤 처방 / v13 카메라 우선 시작)
   window.__sgTest = {
-    version: "12.0",
+    version: "13.0",
     buildConsulting: buildConsulting,
     posture: posture,
     cam: cam,
     session: session,
+    demo: demo,
     tg: tg,
     pitchFromAspect: pitchFromAspect,
     classify: classify,
