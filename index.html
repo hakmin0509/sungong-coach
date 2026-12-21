@@ -654,7 +654,7 @@
   }
   .coach .k{font-size:11.5px;font-weight:700;color:var(--indigo-600);letter-spacing:.2px;margin-bottom:6px}
   .coach p{margin:0;font-size:13.5px;line-height:1.65;font-weight:600;color:var(--text);word-break:keep-all}
-  /* v12: 입시 마인드코치 맞춤 학습 처방 */
+  /* v12: 입시 마인드코치 맞춤 학습 처방 · v14: 전문 처방([핵심 진단]·[코칭 처방]·[다음 세션 기준]) */
   .consult{
     border-radius:16px;padding:14px 16px;margin-bottom:12px;
     background:linear-gradient(140deg,var(--teal-soft),transparent 92%);
@@ -663,6 +663,16 @@
   }
   .consult .k{font-size:11.5px;font-weight:700;color:var(--teal-600);letter-spacing:.2px;margin-bottom:6px}
   .consult p{margin:0;font-size:13.5px;line-height:1.72;font-weight:600;color:var(--text);word-break:keep-all}
+  .consult .cx-head{margin:2px 0 9px}
+  .consult .cx-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.1px;color:var(--teal-600);background:var(--surface);border:1px solid var(--teal-line)}
+  .consult .cx-sec{margin-top:9px}
+  .consult .cx-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.2px;color:var(--teal-600);background:var(--teal-soft);border:1px solid var(--teal-line);border-radius:6px;padding:1px 7px;margin-bottom:4px}
+  .consult .cx-diag p{margin:0;font-size:13px;line-height:1.72;font-weight:600;color:var(--text);word-break:keep-all}
+  .consult .cx-rx ol{margin:0;padding:0;list-style:none;counter-reset:cx}
+  .consult .cx-rx li{counter-increment:cx;position:relative;padding-left:22px;margin-top:5px;font-size:13px;line-height:1.68;font-weight:600;color:var(--text);word-break:keep-all}
+  .consult .cx-rx li::before{content:counter(cx);position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:var(--teal);color:#fff;font-size:10.5px;font-weight:800;line-height:16px;text-align:center}
+  .consult .cx-next{margin:10px 0 0;padding-top:9px;border-top:1px dashed var(--teal-line);font-size:12.5px;line-height:1.6;font-weight:600;color:var(--text-2);word-break:keep-all}
+  .consult .cx-next b{color:var(--teal-600);font-weight:800}
   .sheet .foot{display:flex;gap:8px;flex-wrap:wrap}
   .sheet .foot .btn{flex:1 1 140px}
   .copied-tip{font-size:11.5px;font-weight:700;color:var(--emerald-600);align-self:center;display:none}
@@ -1064,7 +1074,7 @@
   </main>
 
   <footer class="foot-note">
-    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v13.0 — AI 공부자세 &amp; 순공 코치<br>
+    입시 마인드코치 · 김학민 &nbsp;|&nbsp; 순공코치 v14.0 — AI 공부자세 &amp; 순공 코치<br>
     자세 판정은 참고용입니다. 절대 평가가 아니라 ‘집중을 되찾는 신호’로만 사용하세요.
   </footer>
 </div>
@@ -1111,10 +1121,10 @@
       <p id="rCoach">—</p>
     </div>
 
-    <!-- v12: 입시 마인드코치 자동 맞춤 학습 처방 -->
+    <!-- v12: 입시 마인드코치 자동 맞춤 학습 처방 · v14: 핵심 진단 + 코칭 처방 + 다음 세션 기준 -->
     <div class="consult">
-      <div class="k">🧭 입시 마인드코치 · 맞춤 학습 처방</div>
-      <p id="rConsult">—</p>
+      <div class="k">🧭 입시 마인드코치 · 전문 학습 처방</div>
+      <div id="rConsult" class="cx-body">—</div>
     </div>
 
     <div class="sendbox" id="sendBox" data-state="idle">
@@ -3092,48 +3102,337 @@
     return head + " (" + fact + (tail.length ? " " + tail[0] + "." : "") + ")";
   }
 
-  /* v12: 입시 마인드코치 · 맞춤 학습 처방 — 실제 세션 지표를 근거로 1~2문장 실천 조언 */
-  function buildConsulting(s) {
-    const elapsed = s.elapsed || 0;
-    const study = s.study || 0;
-    const score = s.score || 0;
-    const maxFocus = s.maxFocus || 0;
-    const goalMin = s.goalMin || 0;
-    const phoneN = s.phoneAwayCount || 0;
-    const phoneP = s.pPhone || 0;
-    const warnN = s.warnCount || 0;
-    const warnP = s.pWarn || 0;
-    const awayN = s.awayCount || 0;
-    const awayP = s.pAway || 0;
-    const minFocus = Math.floor(maxFocus / 60000);
+  /* ═══════════════════════════════════════════════════════════════
+     v14: 입시 마인드코치 · 전문 학습 처방
+     - 세션 지표(집중도·구간 비율·이탈 횟수·최장 연속 집중·목표 달성·시간대·타임라인)를
+       다각도로 조합해 [핵심 진단] → [코칭 처방] → [다음 세션 기준] 형식으로 생성합니다.
+     - 과장된 의학·심리 진단 없이, 학습 코칭 현장에서 쓰는 구체적인 실행 전략만 담습니다.
+     ═══════════════════════════════════════════════════════════════ */
+  function consultTime(s) {
+    const d = s && s.start ? new Date(s.start) : new Date();
+    const h = isNaN(d.getTime()) ? new Date().getHours() : d.getHours();
+    const hh = (h < 10 ? "0" + h : "" + h) + "시대";
+    if (h >= 5 && h < 12) return { key: "morning", label: "오전 " + hh, note: "오전은 뇌 각성이 잘 된 시간대라 고난도 과목·킬러 문항을 배치하기 좋습니다." };
+    if (h >= 12 && h < 18) return { key: "afternoon", label: "오후 " + hh, note: "오후는 식후 졸음이 오기 쉬운 구간이라 40분 블록 뒤 5분 환기·기립 스트레칭을 일정처럼 넣는 것이 좋습니다." };
+    if (h >= 18 && h < 23) return { key: "evening", label: "저녁 " + hh, note: "학교·학원을 마친 뒤의 저녁 블록은 피로가 누적된 상태라 시작 5분 워밍업과 자세·조명 점검이 낮보다 더 중요합니다." };
+    return { key: "night", label: "심야 " + hh, note: "심야 블록은 다음 날 오전 집중력을 떨어뜨리기 쉬우니 가급적 0시 전에 마무리하고, 불가피하면 25분 블록 뒤 5분 휴식을 반드시 지키세요." };
+  }
 
-    // 1) 짧은 측정·데모·워밍업: 데이터가 안정될 최소 세션부터
-    if (elapsed < 20000) {
-      return "아직 측정이 20초도 안 돼 집중 데이터가 충분하지 않아요. 다음엔 한 개념만 잡는 25분 단일 블록으로 시작해 끝나면 5분 동안 그 개념을 기억으로 떠올려 적는 회상 점검을 붙여 보세요 — 그러면 집중도 수치가 안정되기 시작합니다.";
+  function consultMetrics(s) {
+    s = s || {};
+    const elapsed = Math.max(0, s.elapsed || 0);
+    const focus = Math.max(0, s.focus || 0);
+    const warn = Math.max(0, s.warn || 0);
+    const away = Math.max(0, s.away || 0);
+    const study = Math.max(0, s.study != null ? s.study : focus + warn);
+    const phoneMs = Math.max(0, s.phoneAwayMs || 0);
+    const maxFocus = Math.max(0, s.maxFocus || 0);
+    const score = clamp(Math.round(s.score || 0), 0, 100);
+    const total = Math.max(1, elapsed + phoneMs);
+    const pF = s.pFocus != null ? s.pFocus : Math.round(focus / total * 100);
+    const pW = s.pWarn != null ? s.pWarn : Math.round(warn / total * 100);
+    const pA = s.pAway != null ? s.pAway : Math.round(away / total * 100);
+    const pP = s.pPhone != null ? s.pPhone : Math.max(0, 100 - pF - pW - pA);
+    const warnN = Math.max(0, s.warnCount || 0);
+    const awayN = Math.max(0, s.awayCount || 0);
+    const phoneN = Math.max(0, s.phoneAwayCount || 0);
+    const goalMin = Math.max(0, s.goalMin || 0);
+    const goalMs = goalMin * 60000;
+    const goalHit = goalMin > 0 && study >= goalMs;
+    const goalPct = goalMin > 0 ? Math.round(study / goalMs * 100) : 0;
+    // 타임라인(segs) 분석: 시작 10분 이내 이탈(초반 워밍업 실패), 세션 후반의 주의 집중(누적 피로)
+    let cum = 0, earlyAwayN = 0, earlyPhoneN = 0, lateWarnMs = 0, lateWarnAll = 0, focusSegs = 0, focusSegMs = 0, awayEarlyMs = 0;
+    const segs = Array.isArray(s.segs) ? s.segs : [];
+    segs.forEach(function (seg) {
+      const st = seg && seg.state, dur = Math.max(0, (seg && seg.dur) || 0);
+      if (st === "focus") { focusSegs++; focusSegMs += dur; }
+      if (st === "warn") { lateWarnAll += dur; if (elapsed > 0 && cum >= elapsed * 0.55) lateWarnMs += dur; }
+      if (st === "away") { if (cum < 10 * 60000) { earlyAwayN++; awayEarlyMs += dur; } }
+      if (st === "phone" && cum < 10 * 60000) earlyPhoneN++;
+      cum += dur;
+    });
+    return {
+      elapsed: elapsed, study: study, focus: focus, warn: warn, away: away, phoneMs: phoneMs, maxFocus: maxFocus,
+      score: score, pF: pF, pW: pW, pA: pA, pP: pP, warnN: warnN, awayN: awayN, phoneN: phoneN,
+      goalMin: goalMin, goalMs: goalMs, goalHit: goalHit, goalPct: goalPct,
+      maxFocusMin: maxFocus / 60000, elapsedMin: elapsed / 60000, studyMin: study / 60000,
+      earlyAwayN: earlyAwayN, earlyPhoneN: earlyPhoneN,
+      lateWarnShare: lateWarnAll > 0 ? lateWarnMs / lateWarnAll : 0,
+      earlyAwayShare: away > 0 ? awayEarlyMs / away : 0,
+      avgFocusSegMin: focusSegs > 0 ? (focusSegMs / focusSegs) / 60000 : 0,
+      time: consultTime(s)
+    };
+  }
+
+  function consultSignals(m) {
+    const bits = [];
+    if (m.phoneN > 0) bits.push("폰 이탈 " + m.phoneN + "회" + (m.phoneMs >= 1000 ? "(누적 " + fmtKo(m.phoneMs) + ")" : ""));
+    if (m.awayN > 0) bits.push("자리 비움 " + m.awayN + "회");
+    if (m.warnN > 0) bits.push("자세·졸음 주의 " + m.warnN + "회");
+    return bits.join(", ");
+  }
+
+  function consultBase(m) {
+    return "총 학습 " + fmtKo(m.elapsed) + "·순공 " + fmtKo(m.study) + "·집중도 " + m.score + "점. 구간 비율은 집중 " + m.pF + "% / 주의 " + m.pW + "% / 자리 이탈 " + m.pA + "% / 폰 이탈 " + m.pP + "%, 횟수는 자세·졸음 주의 " + m.warnN + "회·자리 비움 " + m.awayN + "회·폰 이탈 " + m.phoneN + "회, 최장 연속 집중 " + fmtBest(m.maxFocus) + "입니다.";
+  }
+
+  function consultGoalDiag(m) {
+    if (!m.goalMin) return "";
+    return " 오늘 목표 " + goalLabel(m.goalMin) + " 대비 " + m.goalPct + "%" + (m.goalHit ? "로 달성했습니다." : " 진행입니다.");
+  }
+
+  function consultGoalAdvice(m, rx) {
+    if (!m.goalMin || m.goalHit) return;
+    const g = goalLabel(m.goalMin);
+    if (m.goalPct >= 70) rx.push("오늘 목표 " + g + " 대비 " + m.goalPct + "%까지 왔습니다. 다음 세션에는 목표를 유지하되 25분 블록 2개로 나눠 완주를 노리세요.");
+    else if (m.goalPct >= 40) rx.push("목표 " + g + "이 아직 버겁다면 다음 세션에는 목표를 한 단계 낮춰 완주 경험을 먼저 쌓아도 좋습니다.");
+    else rx.push("목표 " + g + "은 지금 페이스보다 큰 목표입니다. 다음 세션은 목표를 한 단계 낮춰 완주 경험을 먼저 쌓으세요.");
+  }
+
+  function consultPack(code, label, diag, rx, next, m) {
+    const c = {
+      version: "14.0",
+      code: code,
+      label: label,
+      diag: diag + " 세션 시간대는 " + m.time.label + "로, " + m.time.note,
+      rx: rx.slice(),
+      next: next,
+      timeKey: m.time.key,
+      timeLabel: m.time.label
+    };
+    c.text = "[핵심 진단] " + c.diag + "\n[코칭 처방]\n" +
+      c.rx.map(function (t, i) { return (i + 1) + ") " + t; }).join("\n") +
+      "\n[다음 세션 기준] " + c.next;
+    c.toString = function () { return c.label + " — " + c.text; };
+    return c;
+  }
+
+  function buildConsulting(s) {
+    const m = consultMetrics(s);
+    const base = consultBase(m);
+    const goalDiag = consultGoalDiag(m);
+    const sig = consultSignals(m);
+
+    // 1) 짧은 테스트·워밍업 세션 (5분 미만) — 측정된 이탈/집중 신호로 세분화
+    if (m.elapsed < 5 * 60000) {
+      const shortNote = m.elapsed < 20000
+        ? "측정 시간이 20초 미만이라 점수(" + m.score + "점)는 참고값에 가깝습니다."
+        : "5분 미만 표본이라 점수(" + m.score + "점)는 경향 참고용이고, 비율보다 이탈 신호의 유무가 더 믿을 만합니다.";
+      if (m.phoneN > 0 || m.awayN > 0 || m.warnN > 0) {
+        const main = (m.phoneN > 0 && m.phoneN >= m.awayN) ? "phone" : (m.awayN > 0 ? "away" : "warn");
+        const interp = main === "phone"
+          ? "스마트폰이 시야에 있으면 짧은 구간에서도 손이 먼저 가는 상태입니다."
+          : main === "away"
+            ? "몸을 일으키거나 시선을 떼는 빈도가 잦아 착석이 길게 이어지지 않는 상태입니다."
+            : "자세가 무너지거나 눈이 감기는 신호가 초반부터 나타나는 상태입니다.";
+        const rx = [
+          "본 세션은 25분 단일 블록으로 시작하고, 타이머를 누르기 전 5분은 단어 10개·이미 아는 개념 복습처럼 진입 장벽이 낮은 과제로 워밍업하세요.",
+          main === "phone"
+            ? "폰은 다른 방·가방 안처럼 팔이 닿지 않는 곳에 두고 방해금지·집중 모드를 켜세요. 검색·인강 확인은 블록이 끝난 뒤 한꺼번에 처리합니다."
+            : main === "away"
+              ? "물·간식·화장실·교재 준비는 타이머를 누르기 전에 끝내고, 책상에는 지금 풀 교재 한 권만 남기세요."
+              : "의자 깊숙이 앉아 교재를 15~20° 세우고 화면을 눈높이보다 살짝 아래에 두세요. 20분마다 고개를 한 번 들어 어깨를 펴 줍니다.",
+          main === "phone"
+            ? "교재는 종이로 펴고 인강은 미리 다운로드해 오프라인으로 돌리면 블록 중 폰을 들 이유가 사라집니다."
+            : "시작 직후 5분은 쉬운 개념 확인 문제로 몸을 풀고, 10분이 지나면 난이도를 한 단계 올리세요."
+        ];
+        if (main === "away" && m.awayN >= 5) rx.push("짧은 시간에 자리 비움이 " + m.awayN + "회 몰렸다면 카메라 각도와 얼굴 위치(화면 중앙)도 함께 점검하세요. 측정 환경 때문에 이탈로 잡힐 수 있습니다.");
+        rx.push("본 세션을 마친 뒤 리포트에서 최장 연속 집중이 10분을 넘었는지 확인하세요.");
+        consultGoalAdvice(m, rx);
+        return consultPack("short_break", "짧은 테스트 세션 · 초반 신호 점검형",
+          "총 학습 " + fmtKo(m.elapsed) + "의 짧은 세션이지만 그 안에 " + sig + "가 이미 기록됐습니다(집중도 " + m.score + "점·집중 비율 " + m.pF + "%·최장 연속 집중 " + fmtBest(m.maxFocus) + "). " + shortNote + " " + interp + " 짧은 세션의 시작 습관은 본 세션에도 그대로 이어지므로, 지금 잡힌 신호 하나만 고쳐도 25~50분 본 세션의 질이 달라집니다." + goalDiag,
+          rx,
+          "25분 블록에서 폰·자리 이탈 0~1회, 최장 연속 집중 10분 이상.", m);
+      }
+      const rx2 = [
+        "다음 세션은 25분(익숙해지면 50분) 단일 블록으로 측정하세요. 5분을 넘겨야 점수와 비율이 안정적으로 나옵니다.",
+        "시작 전 1분 동안 오늘 풀 단원·문제 수를 종이에 적고, 첫 문제는 쉬운 개념 확인 문제로 잡으세요.",
+        "블록 중반(12~15분)에 고개가 숙거나 시선이 흔들리는지 확인하세요. 첫 5분은 누구나 잘 유지됩니다.",
+        "블록이 끝나면 책을 덮고 오늘 배운 내용을 3줄로 떠올려 적는 회상 점검을 붙이세요."
+      ];
+      consultGoalAdvice(m, rx2);
+      return consultPack("short_clean", "짧은 테스트 세션 · 진입 안정형",
+        "총 학습 " + fmtKo(m.elapsed) + " 동안 집중 비율 " + m.pF + "%·최장 연속 집중 " + fmtBest(m.maxFocus) + "(집중도 " + m.score + "점)로, 짧은 표본 안에서는 폰·자리 이탈 없이 흐름이 유지됐습니다. " + shortNote + " 지금의 착석 자세와 시작 방식은 좋은 기준이니 그대로 가져가고, 시간을 25분으로 늘렸을 때 중반부에 무너지지 않는지가 첫 점검 포인트입니다." + goalDiag,
+        rx2,
+        "25분 블록에서 집중도 80점 이상, 최장 연속 집중 15분 이상.", m);
     }
-    // 2) 폰 이탈이 잦은 경우: 물리적 차단 + 능동 문제 풀이
-    if (phoneN >= 2 || phoneP >= 15) {
-      return "폰 이탈이 " + phoneN + "회(" + phoneP + "%)나 돼서 흐름이 계속 끊겼어요. 다음 블록부터 폰은 팔이 닿지 않는 곳에 두고 비행기 모드나 집중 모드로 잠근 뒤, 교재를 소리 없이 읽는 것보다 지금 풀어야 하는 문제 세트부터 10분간 풀며 깨어 있는 상태로 시작하세요.";
+
+    // 2) 스마트폰 유혹 · 앱 전환형
+    if (m.phoneN >= 2 || m.pP >= 10 || (m.phoneN >= 1 && m.phoneMs >= 60000)) {
+      const rx = [
+        "폰은 다른 방·거실·가방 안처럼 팔이 닿지 않는 곳에 두세요. 책상 위·무릎 위·보이는 서랍은 차단 효과가 없습니다.",
+        "검색·인강·사진 촬영처럼 폰이 필요한 일은 타이머가 끝난 뒤 5분 '폰 타임'에 한꺼번에 처리하는 배치(Batch) 규칙으로 묶으세요.",
+        "공부 시작 전 방해금지·집중 모드를 켜고, 급한 연락은 'OO분 뒤에 확인할게' 한 줄로 미리 알려 두세요.",
+        "인강은 미리 다운로드해 오프라인으로 돌리고 교재는 종이로 펴 두면 블록 중 폰을 들 이유가 사라집니다."
+      ];
+      consultGoalAdvice(m, rx);
+      return consultPack("phone_distract", "스마트폰 유혹 · 앱 전환형",
+        base + " 폰 이탈 " + m.phoneN + "회(누적 " + fmtKo(m.phoneMs) + ", " + m.pP + "%)가 기록돼 이번 세션의 집중 흐름을 끊은 핵심 병목은 스마트폰 전환입니다. 한 번 끊긴 집중은 다시 몰입 궤도에 오르는 데 수 분에서 10분 이상이 걸리므로 " + m.phoneN + "번의 전환은 실제로 그 몇 배의 학습 시간을 잠식한 셈입니다." + goalDiag,
+        rx,
+        "25분 블록에서 폰 이탈 0회(1회면 합격, 2회 이상이면 15분 블록으로 재시도).", m);
     }
-    // 3) 자세·졸음 주의: 수동적 공부 → 손으로 푸는 공부, 짧은 스트레칭
-    if (warnN >= 3 || warnP >= 25) {
-      return "자세·졸음 주의가 " + warnN + "회(" + warnP + "%)로 몸이 지쳤다는 신호예요. 읽기·암기 위주는 잠시 멈추고 손으로 직접 풀어 쓰는 문제 풀이로 바꾸거나, 블록 사이에 일어서서 5분 스트레칭으로 목과 허리를 풀어 주세요.";
+
+    // 3) 자세 무너짐 · 졸음 피로형
+    if (m.warnN >= 3 || m.pW >= 20 || (m.warnN >= 2 && m.lateWarnShare >= 0.5 && m.pW >= 12)) {
+      const when = m.lateWarnShare >= 0.5
+        ? "특히 주의 구간이 세션 후반에 몰려 있어 누적 피로의 영향이 뚜렷합니다."
+        : "고개 각도와 눈 감김 신호로 볼 때 누적 피로가 집중력을 깎고 있는 상태입니다.";
+      const rx = [
+        "40분 학습 후 5분 기립 스트레칭·환기를 일정처럼 배치하세요. 목·어깨를 돌리고 창을 열어 공기를 바꾸면 다음 블록의 자세가 회복됩니다.",
+        "졸음이 오는 시간대에는 눈으로 읽는 암기보다 손으로 쓰는 문제 풀이·백지 복습·계산 문제처럼 손과 눈이 함께 움직이는 과제로 전환하세요.",
+        "책받침으로 교재를 15~20° 세워 두고 화면은 눈높이보다 살짝 아래에 두세요. 고개를 숙이는 각도만 줄여도 주의 횟수가 달라집니다.",
+        "잠이 부족한 날은 50분 블록보다 25분 학습+5분 휴식으로 쪼개고, 취침 전 30분은 암기 대신 오답 정리처럼 부담이 낮은 과제로 마무리하세요."
+      ];
+      consultGoalAdvice(m, rx);
+      return consultPack("posture_fatigue", "자세 무너짐 · 졸음 피로형",
+        base + " 자세·졸음 주의가 " + m.warnN + "회(" + m.pW + "%)로 나타났고 주의 시간은 " + fmtKo(m.warn) + "입니다. " + when + " 이 상태에서는 시간을 늘리는 것보다 한 블록의 질과 회복 주기를 먼저 손보는 것이 효율적입니다." + goalDiag,
+        rx,
+        "40분 세션에서 자세·졸음 주의 비율 10% 이하 + 5분 휴식 1회.", m);
     }
-    // 4) 자리 비움·딴짓: 30분 뽀모도로 + 눈에 보이는 한 페이지 목표
-    if (awayN >= 2 || awayP >= 20) {
-      return "자리 비움·딴짓이 " + awayN + "회(" + awayP + "%)로 집중이 자주 풀렸어요. 공부를 30분 뽀모도로 블록으로 쪼개고, 각 블록을 시작하기 전에 '한 페이지'처럼 눈에 보이는 목표를 하나 정해 놓고 앉아 보세요.";
+
+    // 4) 초반 워밍업 실패 · 잦은 단기 이탈형
+    if ((m.maxFocusMin < 10 && (m.awayN >= 2 || m.pA >= 12)) ||
+        (m.earlyAwayN >= 1 && m.maxFocusMin < 15 && m.awayN >= 1 && (m.pA >= 8 || m.awayN >= 2))) {
+      const earlyTxt = m.earlyAwayN >= 1
+        ? "자리 비움 " + m.awayN + "회 중 " + m.earlyAwayN + "회가 시작 10분 안에 몰려 있어, 작업기억이 몰입 궤도에 오르기 전에 시선과 착석이 먼저 끊기는 패턴입니다."
+        : "자리 비움이 " + m.awayN + "회 반복되며 최장 연속 집중이 " + fmtBest(m.maxFocus) + "에 머물러 몰입 구간이 길게 이어지지 못했습니다.";
+      const rx = [
+        "책상에 앉자마자 난이도 높은 문제를 펴지 마세요. 단어 10개, 이미 아는 개념 복습, 어제 틀린 문제 다시 보기처럼 진입 장벽이 낮은 과제로 5분 워밍업 루틴을 고정하세요.",
+        "첫 10분은 시작 의식으로 묶으세요 — 같은 자리, 같은 조명, 물 한 잔, 타이머 25분 세팅. 준비 동작을 매번 똑같이 반복하면 착석 자체가 집중 신호가 됩니다.",
+        "블록은 25분으로 짧게 잡고, 마지막 3분에 다음 블록에서 이어 풀 첫 문제를 표시해 두세요. 다시 앉을 때 무엇을 할지 고민하는 시간이 이탈을 만듭니다.",
+        "화장실·물·간식은 시작 전에 미리 끝내고, 책상에는 지금 할 교재 한 권만 남기세요."
+      ];
+      if (m.awayN >= 5 && m.elapsedMin < 15) rx.push("짧은 시간에 자리 비움이 " + m.awayN + "회 몰렸다면 카메라 각도와 얼굴 위치(화면 중앙)도 함께 점검하세요. 측정 환경 때문에 이탈로 잡힐 수 있습니다.");
+      consultGoalAdvice(m, rx);
+      return consultPack("warmup_fail", "초반 워밍업 실패 · 잦은 단기 이탈형",
+        base + " " + earlyTxt + " 이 유형은 의지의 문제라기보다 첫 10분의 진입 설계가 비어 있는 경우가 많습니다." + goalDiag,
+        rx,
+        "25분 블록에서 첫 10분 이탈 0회, 최장 연속 집중 15분 이상.", m);
     }
-    // 5) 목표 달성 또는 고집중: 흐름 고정 — 5분 셀프 테스트·오답 정리 + 같은 시간대 반복
-    if ((goalMin > 0 && study >= goalMin * 60000) || (score >= 85 && maxFocus >= 20 * 60000)) {
-      const goalHit = goalMin > 0 && study >= goalMin * 60000;
-      return (goalHit ? "오늘 목표를 달성했고 " : "") + "집중도 " + score + "점, 최장 집중 " + minFocus + "분으로 몰입이 좋았어요. 마무리 5분 동안 오늘 배운 내용 셀프 테스트와 오답 정리를 하고, 내일도 이 시간대에 똑같이 앉아 흐름을 이어 가세요.";
+
+    // 5) 중간 이탈 · 집중 단절형
+    if (m.awayN >= 2 || m.pA >= 15 || (m.awayN >= 1 && m.pA >= 10)) {
+      const rx = [
+        "공부를 30분 뽀모도로 블록으로 쪼개고, 각 블록 시작 전에 '한 페이지', '문제 8개'처럼 끝이 보이는 목표를 하나만 정해 앉으세요.",
+        "중간에 손이 가는 일(물·간식·폰 확인·책 정리)은 메모지에 적어만 두고 블록이 끝난 뒤 5분 동안 한꺼번에 처리하세요.",
+        "막히는 문제가 나오면 2분 이상 붙잡지 말고 표시한 뒤 다음 문제로 넘어가세요. 한 문제에 막혀 시선이 떼지는 것이 이탈의 시작입니다.",
+        "책상 위에는 지금 푸는 문제집과 필기도구만 두고, 다른 과목 교재·참고서는 시야 밖으로 치워 두세요."
+      ];
+      consultGoalAdvice(m, rx);
+      return consultPack("mid_fragmentation", "중간 이탈 · 집중 단절형",
+        base + " 자리 비움·딴짓이 " + m.awayN + "회(" + m.pA + "%)로 집중 구간이 중간중간 끊긴 세션입니다. 이탈이 초반이 아니라 세션 중반 이후에 나온 것은 진입 문제보다 블록 길이와 과제 난이도 조절에서 흐름이 끊기고 있다는 신호입니다." + goalDiag,
+        rx,
+        "30분 블록에서 자리 비움 1회 이하, 최장 연속 집중 20분 이상.", m);
     }
-    // 6) 안정적인 중간 구간: 지금 블록 유지 + 끝에 10분 기출·취약 유형
-    if (score >= 65) {
-      return "집중도 " + score + "점으로 안정적인 페이스예요. 지금 블록 길이는 그대로 두고, 세션 끝에 10분을 남겨 기출 문제나 취약 유형만 집중 훈련하는 시간을 붙여 보세요.";
+
+    // 6) 고득점 · 고몰입 우수형 (목표 달성 여부로 세분화)
+    if (m.score >= 85 && m.maxFocusMin >= 15) {
+      const clean = (m.phoneN + m.awayN + m.warnN) === 0;
+      const rx = [
+        "다음 블록에서는 약점 단원이나 고난도 킬러 문항처럼 인지 부하가 큰 과제를 초반 30분에 전진 배치하세요. 몰입이 가장 잘 되는 구간을 어려운 과제에 쓰는 것이 가장 효율적입니다.",
+        "세션 마지막 5~10분은 책을 덮고 오늘 배운 내용을 떠올려 적는 백지 회상·셀프 테스트로 마무리하세요. 장기 기억 정착에 가장 효과적인 마무리입니다.",
+        "같은 시간대에 같은 루틴으로 내일 한 블록 더 쌓으세요. 흐름이 확인된 시간대를 반복하는 것이 가장 확실한 성적 향상 전략입니다.",
+        "오답 노트에는 틀린 이유를 한 줄씩 적어 두고, 주말에 그 문항만 다시 풀어 보세요."
+      ];
+      if (m.goalHit) {
+        return consultPack("high_performer_goal", "고득점 · 목표 달성 우수형",
+          base + " 목표 " + goalLabel(m.goalMin) + "을 " + m.goalPct + "%로 달성했고, " + (clean ? "이탈 없이" : "적은 이탈로") + " 긴 몰입 구간을 지켜 낸 우수한 세션입니다. 지금의 시간대·착석 자세·책상 환경을 기준 루틴으로 고정해 두는 것이 가장 큰 자산입니다.",
+          rx,
+          "집중도 85점 이상·최장 연속 집중 유지 + 마무리 오답 정리 5분.", m);
+      }
+      return consultPack("high_performer", "고득점 · 고몰입 우수형",
+        base + " 안정적인 몰입 구간이 길게 유지된 우수한 세션입니다. 지금의 컨디션과 책상 환경을 기준 루틴으로 고정하고, 어려운 과제를 몰입 구간에 배치하면 학습 효율을 더 끌어올릴 수 있습니다." + goalDiag,
+        rx,
+        "집중도 85점 이상·최장 연속 집중 유지 + 마무리 오답 정리 5분.", m);
     }
-    // 7) 낮은 집중도: 시간을 늘리기 전에 작고 구체적인 목표로 재정비
-    return "집중도 " + score + "점이면 시간을 늘리기보다 목표를 작게 쪼개는 게 먼저예요. '20분 동안 문제 10개'나 '교재 한 단원'처럼 끝이 보이는 목표 하나를 정해 다시 앉아 보고, 해낸 뒤에 공부 시간을 늘려 가세요.";
+
+    // 7) 안정 페이스 · 성장 구간형
+    if (m.score >= 65) {
+      let weak, weakFix;
+      if (m.phoneN > 0) {
+        weak = "폰 이탈 " + m.phoneN + "회(" + m.pP + "%)가";
+        weakFix = "폰 이탈 " + m.phoneN + "회는 폰을 시야 밖에 두고 검색·인강 확인은 블록 종료 후 한꺼번에 처리하는 것만으로 줄일 수 있습니다.";
+      } else if (m.awayN > 0) {
+        weak = "자리 비움 " + m.awayN + "회(" + m.pA + "%)가";
+        weakFix = "자리 비움 " + m.awayN + "회는 시작 전 용무를 끝내고 책상 위 교재를 한 권만 두는 것만으로 절반이 줄어듭니다.";
+      } else if (m.warnN > 0) {
+        weak = "자세·졸음 주의 " + m.warnN + "회(" + m.pW + "%)가";
+        weakFix = "고개 숙임·졸음 주의가 보일 때는 교재를 15~20° 세우고 40분마다 5분 기립 스트레칭으로 끊어 주세요.";
+      } else {
+        weak = "집중이 흔들린 구간이";
+        weakFix = "블록 중간에 자세가 흐트러지는 순간을 한 번만 잡아도 집중 비율이 90%대에 닿습니다.";
+      }
+      const rx = [
+        "지금 블록 길이는 그대로 두고, 세션 끝 10분을 남겨 기출 문제나 취약 유형만 집중 훈련하는 시간으로 붙이세요.",
+        weakFix,
+        "블록 시작 전 '이 블록에서 끝낼 것'을 한 줄로 적고, 종료 직후 1분 동안 달성 여부를 표시하세요. 작은 성취 확인이 다음 블록의 집중을 올립니다.",
+        "주 1회는 같은 시간대에 동일한 루틴으로 복습 블록을 두어 오늘의 페이스를 고정하세요."
+      ];
+      consultGoalAdvice(m, rx);
+      return consultPack("steady_growth", "안정 페이스 · 성장 구간형",
+        base + " 집중 비율 " + m.pF + "%·최장 연속 집중 " + fmtBest(m.maxFocus) + "으로 안정적인 페이스입니다. 다만 " + weak + " 남아 있어 90점대 진입까지 한 단계 더 다듬을 여지가 있습니다." + goalDiag,
+        rx,
+        "집중도 75점 이상, 최장 연속 집중 20분 이상.", m);
+    }
+
+    // 8) 집중 재정비 · 목표 세분화형 (낮은 집중도)
+    const rxLow = [
+      "'20분 동안 문제 10개', '교재 한 단원'처럼 끝이 보이는 목표 하나만 정해 앉으세요. 달성하면 바로 시간을 늘리세요.",
+      "공부 전 1분은 책상 정리, 그리고 물·간식·화장실은 시작 전에 미리 끝내 이탈 요인을 없애세요.",
+      "졸리거나 막히면 5분 일어나 스트레칭하거나 백지에 기억나는 것만 적어 보며 흐름을 다시 거세요.",
+      "25분 블록 2개 완주를 오늘 목표로 삼고, 두 번째 블록은 좋아하는 과목이나 쉬운 문제로 시작하세요."
+    ];
+    consultGoalAdvice(m, rxLow);
+    return consultPack("low_scattered", "집중 재정비 · 목표 세분화형",
+      base + (sig ? " " + sig + "가 기록됐고," : "") + " 앉아 있는 시간에 비해 집중한 시간이 부족한 세션입니다. 지금은 공부 시간을 늘리기보다 목표를 작게 쪼개 끝까지 해냈다는 경험을 먼저 쌓는 것이 순서입니다." + goalDiag,
+      rxLow,
+      "25분 블록 1개 완주, 집중 비율 70% 이상.", m);
+  }
+
+  /* v14: 구조화된 처방을 리포트 모달(#rConsult)에 [핵심 진단] → [코칭 처방] → [다음 세션 기준]으로 렌더 */
+  function renderConsulting(el, c) {
+    if (!el) return;
+    el.innerHTML = "";
+    if (!c) { el.textContent = "—"; return; }
+    const head = document.createElement("div");
+    head.className = "cx-head";
+    const badge = document.createElement("span");
+    badge.className = "cx-badge";
+    badge.textContent = c.label;
+    head.appendChild(badge);
+    el.appendChild(head);
+
+    const d = document.createElement("div");
+    d.className = "cx-sec cx-diag";
+    const dt = document.createElement("span");
+    dt.className = "cx-tag";
+    dt.textContent = "핵심 진단";
+    const dp = document.createElement("p");
+    dp.textContent = c.diag;
+    d.appendChild(dt); d.appendChild(dp);
+    el.appendChild(d);
+
+    const r = document.createElement("div");
+    r.className = "cx-sec cx-rx";
+    const rt = document.createElement("span");
+    rt.className = "cx-tag";
+    rt.textContent = "코칭 처방";
+    const ol = document.createElement("ol");
+    c.rx.forEach(function (t) {
+      const li = document.createElement("li");
+      li.textContent = t;
+      ol.appendChild(li);
+    });
+    r.appendChild(rt); r.appendChild(ol);
+    el.appendChild(r);
+
+    const n = document.createElement("p");
+    n.className = "cx-next";
+    const nb = document.createElement("b");
+    nb.textContent = "다음 세션 기준 · ";
+    n.appendChild(nb);
+    n.appendChild(document.createTextNode(c.next));
+    el.appendChild(n);
   }
 
   function snapshot() {
@@ -3173,7 +3472,7 @@
     }
     const s = snapshot();
     s.coach = buildCoach(s);
-    s.consult = buildConsulting(s);   // v12: 맞춤 학습 처방
+    s.consult = buildConsulting(s);   // v14: 전문 학습 처방 (구조화 객체)
     reportSnapshot = s;
 
     $("#modalSub").textContent = fmtDate(s.start) + " " + fmtTime(s.start) + " ~ " + fmtTime(s.end) +
@@ -3190,7 +3489,7 @@
     $("#rBest").textContent = fmtBest(s.maxFocus);
     $("#rRatio").textContent = "집중 " + s.pFocus + "% · 주의 " + s.pWarn + "% · 자리 이탈 " + s.pAway + "% · 폰 이탈 " + s.pPhone + "%";
     $("#rCoach").textContent = s.coach;
-    $("#rConsult").textContent = s.consult;
+    renderConsulting($("#rConsult"), s.consult);   // v14: [핵심 진단] · [코칭 처방] · [다음 세션 기준]
     // v9: 목표 시간이 있던 세션만 목표 달성 줄 표시 (자유 모드는 기존 v8 그대로)
     const rGoal = $("#rGoal"), rGoalText = $("#rGoalText");
     if (rGoal && rGoalText) {
@@ -3246,7 +3545,8 @@
       "· 구간 비율: 집중 " + s.pFocus + "% / 주의 " + s.pWarn + "% / 자리 이탈 " + pAway + "% / 폰 이탈 " + (s.pPhone || 0) + "%",
       "",
       "🤖 AI 코치: " + s.coach,
-      "🧭 입시 마인드코치 처방: " + s.consult,
+      "🧭 입시 마인드코치 처방: " + (s.consult.label || ""),
+      (s.consult.text || String(s.consult || "")),
       "",
       "— 입시 마인드코치 · 김학민"
     );
@@ -3706,11 +4006,12 @@
   $("#canvas").width = DEMO_W;
   $("#canvas").height = DEMO_H;
   window.__sgRedrawSpark = drawSpark;
-  window.__sgVersion = "13.0";
-  // 검수·디버그용 훅 (v5 자세 판정 · 기준 잡기 / v6 확대 뷰 / v9 목표 시간 / v12 맞춤 처방 / v13 카메라 우선 시작)
+  window.__sgVersion = "14.0";
+  // 검수·디버그용 훅 (v5 자세 판정 · 기준 잡기 / v6 확대 뷰 / v9 목표 시간 / v12 맞춤 처방 / v13 카메라 우선 시작 / v14 전문 처방)
   window.__sgTest = {
-    version: "13.0",
+    version: "14.0",
     buildConsulting: buildConsulting,
+    renderConsulting: renderConsulting,
     posture: posture,
     cam: cam,
     session: session,
