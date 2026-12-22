@@ -1,0 +1,351 @@
+<!doctype html>
+<!-- © 2026 입시 마인드코치 (순공코치) · 무단 복제 및 상업적 재배포 금지 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>순공코치 · AI 공부 자세 코치 | 입시 마인드코치</title>
+<meta name="description" content="순공코치 · 입시 마인드코치 AI 공부 자세 코치. AI가 졸음·고개 숙임·스마트폰 이탈을 빼고 진짜 '순공 시간'만 측정합니다. 영상 저장 ZERO, 내 폰 안에서만 돌아가는 안전한 공부 코치. 교회학교·공부방·학원·입시 코칭 도입 상담.">
+<meta name="theme-color" content="#f7f8fc">
+<meta property="og:title" content="순공코치 · AI 공부 자세 코치">
+<meta property="og:description" content="책상 앞에 3시간 앉아 있었다고, 진짜 공부한 걸까요? AI가 진짜 '순공 시간'만 측정합니다. 영상 저장 ZERO.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-v11-192.png">
+<link rel="apple-touch-icon" href="icon-v11-192.png">
+<style>
+:root{
+  --bg:#f7f8fc; --surface:#ffffff; --surface-2:#f4f6fb; --line:#e8ecf4; --line-2:#d7ddeb;
+  --text:#0b1220; --text-2:#334155; --muted:#64748b; --muted-2:#94a3b8;
+  --indigo:#4f46e5; --indigo-600:#4338ca; --indigo-soft:#eef2ff; --indigo-line:#c7d2fe;
+  --teal:#0d9488; --teal-soft:#f0fdfa; --teal-line:#99f6e4;
+  --emerald:#10b981; --emerald-600:#059669; --emerald-soft:#ecfdf5; --emerald-line:#a7f3d0;
+  --radius:26px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05);
+  --shadow-md:0 1px 2px rgba(15,23,42,.03), 0 14px 34px rgba(15,23,42,.07);
+  --shadow-lg:0 24px 60px rgba(15,23,42,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text); overflow-x:hidden;
+  font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height:1.65; word-break:keep-all; -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block}
+a{color:inherit}
+.wrap{max-width:1120px; margin:0 auto; padding:0 20px; position:relative}
+section[id]{scroll-margin-top:76px}
+
+/* ───────────── 네비게이션 ───────────── */
+.nav{position:sticky; top:0; z-index:50; background:rgba(247,248,252,.84); backdrop-filter:saturate(160%) blur(14px); -webkit-backdrop-filter:saturate(160%) blur(14px); border-bottom:1px solid rgba(232,236,244,.9)}
+.nav-inner{max-width:1120px; margin:0 auto; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); min-width:0}
+.brand img{width:36px; height:36px; border-radius:11px; box-shadow:var(--shadow-sm); flex:none}
+.brand-name{font-weight:800; font-size:1.15rem; letter-spacing:-0.02em; white-space:nowrap}
+.nav-cta{padding:9px 16px; border-radius:999px; background:linear-gradient(135deg,#6366f1,#4f46e5); color:#fff; font-weight:700; font-size:.9rem; text-decoration:none; box-shadow:0 8px 20px rgba(79,70,229,.28); white-space:nowrap; transition:transform .15s ease, box-shadow .15s ease}
+.nav-cta:hover{transform:translateY(-1px); box-shadow:0 10px 24px rgba(79,70,229,.34)}
+
+/* ───────────── 히어로 ───────────── */
+.hero{position:relative; overflow:hidden; padding:54px 0 66px}
+.hero-bg{position:absolute; inset:0; pointer-events:none; background:
+  radial-gradient(60% 58% at 10% 0%, rgba(99,102,241,.16), transparent 62%),
+  radial-gradient(52% 52% at 94% 10%, rgba(16,185,129,.14), transparent 64%),
+  radial-gradient(42% 42% at 58% 102%, rgba(13,148,136,.09), transparent 70%)}
+.hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center}
+.badge{display:inline-flex; align-items:center; padding:7px 14px; border-radius:999px; background:#fff; border:1px solid var(--indigo-line); color:var(--indigo-600); font-weight:700; font-size:.82rem; box-shadow:var(--shadow-sm)}
+.hero h1{font-size:clamp(1.7rem, 4.5vw, 3rem); line-height:1.28; letter-spacing:-0.035em; font-weight:800; margin:18px 0 16px; text-wrap:balance}
+.hl{background:linear-gradient(120deg,#4f46e5 10%,#0d9488 92%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.lead{font-size:clamp(1rem, 1.7vw, 1.1rem); color:var(--text-2); margin:0 0 26px; max-width:35em}
+.cta-row{display:flex; flex-wrap:wrap; gap:12px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:15px 24px; border-radius:18px; font-weight:800; font-size:1.02rem; text-decoration:none; transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; line-height:1.35}
+.btn-primary{background:linear-gradient(135deg,#6366f1,#4f46e5 60%,#4338ca); color:#fff; box-shadow:0 12px 28px rgba(79,70,229,.32)}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 16px 34px rgba(79,70,229,.38)}
+.btn-ghost{background:#fff; color:var(--text); border:1px solid var(--line-2); box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{transform:translateY(-2px); border-color:var(--indigo-line)}
+.trust{list-style:none; display:flex; flex-wrap:wrap; gap:6px 16px; padding:0; margin:22px 0 0; font-size:.88rem; color:var(--muted); font-weight:600}
+.hero-visual{position:relative; display:flex; justify-content:center; padding:0 26px}
+.phone{position:relative; border-radius:44px; padding:10px; background:linear-gradient(160deg,#1e2436,#0b1220); box-shadow:var(--shadow-lg), inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone-screen{border-radius:35px; overflow:hidden; background:#fff; aspect-ratio:390/844}
+.phone-screen img{width:100%; height:100%; object-fit:cover; object-position:top center}
+.phone-hero{width:min(280px, 72vw)}
+.float-chip{position:absolute; z-index:2; background:#fff; border:1px solid var(--line); border-radius:14px; padding:8px 12px; font-size:.8rem; font-weight:700; color:var(--text-2); box-shadow:0 10px 24px rgba(15,23,42,.12); white-space:nowrap}
+.chip-a{top:10%; left:-6px; animation:floaty 5s ease-in-out infinite}
+.chip-b{bottom:9%; right:-6px; animation:floaty 5s ease-in-out 1.2s infinite}
+.only-mobile{display:none}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+.hero-copy > *{animation:rise .6s ease both}
+.hero-copy > *:nth-child(1){animation-delay:.02s}
+.hero-copy > *:nth-child(2){animation-delay:.08s}
+.hero-copy > *:nth-child(3){animation-delay:.14s}
+.hero-copy > *:nth-child(4){animation-delay:.2s}
+.hero-copy > *:nth-child(5){animation-delay:.26s}
+.hero-visual{animation:rise .7s ease .12s both}
+
+/* ───────────── 공통 섹션 ───────────── */
+.section{padding:72px 0}
+.section-soft{background:linear-gradient(180deg,#f1f3fa 0%, #f7f8fc 100%); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.sec-head{text-align:center; margin-bottom:36px}
+.eyebrow{display:inline-block; font-size:.78rem; font-weight:800; letter-spacing:.12em; color:var(--indigo); background:var(--indigo-soft); border:1px solid var(--indigo-line); padding:5px 12px; border-radius:999px}
+.sec-head h2{font-size:clamp(1.5rem, 3vw, 2.1rem); letter-spacing:-0.03em; line-height:1.32; margin:14px 0 0; font-weight:800; text-wrap:balance}
+.sec-sub{color:var(--muted); margin:10px 0 0}
+
+/* ───────────── 핵심 강점 ───────────── */
+.feat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.feat{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:26px 24px; box-shadow:var(--shadow-md)}
+.feat-ico{width:52px; height:52px; border-radius:16px; display:grid; place-items:center; font-size:1.5rem; margin-bottom:16px}
+.ico-indigo{background:var(--indigo-soft); border:1px solid var(--indigo-line)}
+.ico-emerald{background:var(--emerald-soft); border:1px solid var(--emerald-line)}
+.ico-teal{background:var(--teal-soft); border:1px solid var(--teal-line)}
+.feat h3{margin:0 0 8px; font-size:1.12rem; letter-spacing:-0.02em}
+.feat p{margin:0; color:var(--muted); font-size:.95rem}
+
+/* ───────────── 앱 화면 미리보기 ───────────── */
+.preview-track{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; align-items:start}
+.preview-item{margin:0; display:flex; flex-direction:column; align-items:center}
+.preview-item .phone{width:100%; max-width:270px}
+.preview-item figcaption{margin-top:16px; text-align:center}
+.preview-item figcaption strong{display:block; font-size:1.05rem; letter-spacing:-0.02em}
+.preview-item figcaption span{display:block; color:var(--muted); font-size:.88rem; margin-top:4px}
+
+/* ───────────── 사용법 ───────────── */
+.steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.step{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:26px 24px 24px; box-shadow:var(--shadow-md)}
+.step-no{display:inline-grid; place-items:center; width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg,#6366f1,#4f46e5); color:#fff; font-weight:800; font-size:1.05rem; margin-bottom:14px; box-shadow:0 8px 18px rgba(79,70,229,.25)}
+.step h3{margin:0 0 8px; font-size:1.08rem; letter-spacing:-0.02em}
+.step p{margin:0; color:var(--muted); font-size:.95rem}
+.step strong{color:var(--text-2)}
+.step-link{display:inline-block; margin-top:12px; font-weight:700; font-size:.9rem; color:var(--indigo-600); text-decoration:none; border-bottom:1.5px solid var(--indigo-line)}
+.tip-card{margin-top:20px; display:flex; gap:10px; align-items:flex-start; background:var(--emerald-soft); border:1px solid var(--emerald-line); border-radius:20px; padding:16px 20px}
+.tip-card .tip-ico{font-size:1.15rem; line-height:1.5}
+.tip-card p{margin:0; font-size:.93rem; color:#065f46; font-weight:600}
+.tip-card strong{color:#064e3b}
+
+/* ───────────── 도입·상담 문의 ───────────── */
+.section-contact{padding-top:26px}
+.contact-card{position:relative; overflow:hidden; background:linear-gradient(150deg,#101726 0%, #1b2140 55%, #103a3a 100%); color:#eef2ff; border-radius:32px; padding:40px; display:grid; grid-template-columns:1.25fr .75fr; gap:32px; align-items:center; box-shadow:var(--shadow-lg)}
+.contact-card::before{content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(50% 70% at 100% 0%, rgba(99,102,241,.28), transparent 65%), radial-gradient(45% 60% at 0% 100%, rgba(16,185,129,.20), transparent 65%)}
+.contact-copy, .qr-box{position:relative}
+.contact-card .eyebrow{background:rgba(99,102,241,.22); border-color:rgba(199,210,254,.28); color:#c7d2fe}
+.contact-card h2{color:#fff; font-size:clamp(1.35rem, 2.6vw, 1.85rem); letter-spacing:-0.03em; line-height:1.4; margin:14px 0 10px; font-weight:800}
+.contact-card p{color:#c7d2fe; margin:0 0 14px; font-size:.96rem}
+.contact-who{font-weight:800; font-size:1.05rem; color:#e0e7ff; margin:0 0 18px; letter-spacing:-0.01em}
+.qr-box{background:#fff; color:var(--text); border-radius:24px; padding:20px; text-align:center; justify-self:center; width:100%; max-width:250px; box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.qr-box img{width:100%; max-width:196px; margin:0 auto 12px; border-radius:12px}
+.qr-box strong{display:block; font-size:.88rem; letter-spacing:-0.01em; line-height:1.45}
+.qr-url{display:block; margin-top:6px; font-size:.74rem; color:var(--muted); word-break:break-all}
+
+/* ───────────── 푸터 ───────────── */
+.footer{padding:28px 0 42px; text-align:center}
+.copyright{margin:0; font-size:.82rem; color:var(--muted-2); font-weight:600}
+
+/* ───────────── 반응형 ───────────── */
+@media (max-width:900px){
+  .only-mobile{display:inline}
+  .hero-grid{grid-template-columns:1fr; gap:36px}
+  .hero-copy{text-align:center}
+  .lead{margin-left:auto; margin-right:auto}
+  .cta-row{justify-content:center}
+  .trust{justify-content:center}
+  .feat-grid, .steps{grid-template-columns:1fr}
+  .preview-track{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:16px; margin:0 -20px; padding:6px 20px 20px; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+  .preview-track::-webkit-scrollbar{display:none}
+  .preview-item{flex:0 0 74%; max-width:300px; scroll-snap-align:center}
+  .contact-card{grid-template-columns:1fr; padding:32px 24px; text-align:center}
+  .contact-card .btn{width:100%}
+  .qr-box{max-width:260px}
+}
+@media (max-width:520px){
+  .hero{padding:38px 0 52px}
+  .section{padding:56px 0}
+  .btn{padding:14px 18px; font-size:.96rem}
+  .cta-row .btn{flex:1 1 100%}
+  .float-chip{font-size:.72rem; padding:7px 10px}
+  .chip-a{left:-10px}
+  .chip-b{right:-10px}
+  .feat, .step{padding:22px 20px}
+  .contact-card h2 br{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important; transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="순공코치 처음으로">
+      <img src="icon-v11-192.png" alt="순공코치 아이콘" width="36" height="36">
+      <span class="brand-name">순공코치</span>
+    </a>
+    <a class="nav-cta" href="./?v=142">무료 체험 시작</a>
+  </div>
+</header>
+
+<main>
+  <!-- 히어로 -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="badge">입시 마인드코치 · AI 공부 자세 코치</span>
+        <h1>책상 앞에 3시간 앉아 있었다고,<br><span class="hl">진짜 공부한 걸까요?</span></h1>
+        <p class="lead">AI가 졸음·고개 숙임·스마트폰 이탈을 빼고 진짜 '순공 시간'만 측정합니다. 영상 저장 ZERO, 내 폰 안에서만 돌아가는 안전한 공부 코치.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./?v=142">🚀 지금 바로 무료 체험하기</a>
+          <a class="btn btn-ghost" href="#howto">📖 1분 사용법 보기</a>
+        </div>
+        <ul class="trust">
+          <li>✅ 설치 없이 브라우저에서 바로</li>
+          <li>🔒 영상 저장 ZERO</li>
+          <li>🆓 무료로 체험</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="phone phone-hero">
+          <div class="phone-screen">
+            <img src="assets/intro/app-timer.png" alt="순공코치 타이머와 자세 분석 화면" width="780" height="1688">
+          </div>
+        </div>
+        <span class="float-chip chip-a">🎯 진짜 순공 시간만 측정</span>
+        <span class="float-chip chip-b">🔒 폰 안에서만 AI 분석</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 핵심 강점 3가지 -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">WHY 순공코치</span>
+        <h2>앉아 있는 시간이 아니라,<br>진짜 집중한 시간을 셉니다</h2>
+      </div>
+      <div class="feat-grid">
+        <article class="feat">
+          <div class="feat-ico ico-indigo" aria-hidden="true">🎯</div>
+          <h3>AI 실시간 순공 측정</h3>
+          <p>고개 각도·눈 깜빡임·앱 이탈을 자동 감지합니다. 책 보는 45도 자세는 정상으로 인정합니다.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-ico ico-emerald" aria-hidden="true">🔒</div>
+          <h3>영상 저장 ZERO</h3>
+          <p>100% 폰 안에서만 AI가 작동합니다. 서버 전송·저장이 없어 사생활을 완벽하게 보호합니다.</p>
+        </article>
+        <article class="feat">
+          <div class="feat-ico ico-teal" aria-hidden="true">🧭</div>
+          <h3>입시 코치 맞춤 처방 리포트</h3>
+          <p>공부 종료 후 집중도 점수와 맞춤 코칭 처방을 드립니다. 카톡으로 바로 공유할 수 있습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 실제 앱 화면 미리보기 -->
+  <section class="section section-soft" id="preview">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">APP PREVIEW</span>
+        <h2>실제 앱 화면 미리보기</h2>
+        <p class="sec-sub">링크만 열면 설치 없이 바로 시작됩니다.<span class="only-mobile"> (좌우로 넘겨 보세요)</span></p>
+      </div>
+      <div class="preview-track">
+        <figure class="preview-item">
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="assets/intro/app-timer.png" alt="순공코치 타이머·자세 분석 화면" width="780" height="1688">
+            </div>
+          </div>
+          <figcaption>
+            <strong>타이머 · 자세 분석</strong>
+            <span>목표 시간 설정과 실시간 AI 자세 분석</span>
+          </figcaption>
+        </figure>
+        <figure class="preview-item">
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="assets/intro/app-report.png" alt="순공코치 집중 리포트 화면" width="716" height="1520">
+            </div>
+          </div>
+          <figcaption>
+            <strong>집중 리포트</strong>
+            <span>순공 시간·집중도 점수·상태 흐름을 한눈에</span>
+          </figcaption>
+        </figure>
+        <figure class="preview-item">
+          <div class="phone">
+            <div class="phone-screen">
+              <img src="assets/intro/app-consult.png" alt="순공코치 입시 마인드코치 전문 학습 처방 화면" width="648" height="1504">
+            </div>
+          </div>
+          <figcaption>
+            <strong>코치 처방</strong>
+            <span>핵심 진단 → 코칭 처방 → 다음 세션 기준</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1분 초간단 사용법 -->
+  <section class="section" id="howto">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">1분 사용법</span>
+        <h2>1분이면 충분한 초간단 사용법</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no">1</span>
+          <h3>링크 · QR 열기</h3>
+          <p>아이폰은 <strong>Safari</strong>, 안드로이드는 <strong>Chrome</strong>에서 여는 것을 권장합니다.</p>
+          <a class="step-link" href="./?v=142">순공코치 바로 열기 →</a>
+        </li>
+        <li class="step">
+          <span class="step-no">2</span>
+          <h3>카메라 '허용' → '지금 자세 맞추기'</h3>
+          <p>카메라를 허용한 뒤, 평소 공부하는 자세로 3초 동안 '지금 자세 맞추기'를 눌러 주세요.</p>
+        </li>
+        <li class="step">
+          <span class="step-no">3</span>
+          <h3>'공부 시작' → '종료' 후 리포트 확인</h3>
+          <p>공부가 끝나면 리포트를 확인하고 <strong>카톡 복사</strong>로 바로 공유하세요.</p>
+        </li>
+      </ol>
+      <div class="tip-card">
+        <span class="tip-ico" aria-hidden="true">💡</span>
+        <p><strong>참고:</strong> 책이나 필기를 볼 때 고개를 45도 정도 숙이는 자세도 정상으로 인정합니다. 카메라 영상은 기기 밖으로 나가지 않고 어디에도 저장되지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 도입 · 상담 문의 & QR -->
+  <section class="section section-contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div class="contact-copy">
+          <span class="eyebrow">도입 · 상담 문의</span>
+          <h2>교회학교 · 공부방 · 학원 · 입시 코칭 <br>도입을 문의하세요</h2>
+          <p>학생 수와 운영 방식에 맞춘 도입 상담과 사용 안내를 도와드립니다.</p>
+          <div class="contact-who">입시 마인드코치 · 김학민</div>
+          <a class="btn btn-primary" href="tel:01030014507">📞 전화 문의 · 010-3001-4507</a>
+        </div>
+        <div class="qr-box">
+          <img src="assets/intro/qr-app.png" alt="순공코치 무료 체험 링크 QR 코드" width="196" height="196">
+          <strong>휴대폰 카메라로 QR을 찍어 바로 체험</strong>
+          <span class="qr-url">hakmin0509.github.io/sungong-coach</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="copyright">© 입시 마인드코치 (순공코치) · 무단 복제 및 상업적 재배포 금지</p>
+  </div>
+</footer>
+
+</body>
+</html>

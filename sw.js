@@ -39,12 +39,16 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   // 화면 이동(navigation): 네트워크 우선(HTTP 캐시 no-cache 재검증), 실패하면 캐시된 index.html
+  // 앱 셸(/, /index.html) 이동만 index.html 캐시에 반영 — 소개 페이지(intro.html) 등 다른 문서가 앱 오프라인 캐시를 덮지 않게 함
+  const isAppShell = url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
   if (req.mode === "navigate") {
     event.respondWith(
       fetch(req, { cache: "no-cache" })
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
+          if (isAppShell && res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
+          }
           return res;
         })
         .catch(() => caches.match("./index.html").then((hit) => hit || caches.match("./")))
