@@ -1,7 +1,9 @@
-/* 순공코치 v14.1 PWA 서비스워커 — 앱 껍데기(HTML·매니페스트·아이콘)만 오프라인 캐시.
+/* 순공코치 v14.2 PWA 서비스워커 — 앱 껍데기(HTML·매니페스트·아이콘)만 오프라인 캐시.
+   © 입시 마인드코치 (순공코치) · 무단 복제 및 상업적 재배포 금지
    카메라 AI 모델(CDN)·텔레그램 전송(api.telegram.org)은 캐시하지 않고 그대로 네트워크로 보냅니다.
-   (v13: 외부 출처 요청은 fetch 핸들러에서 바로 통과 — MediaPipe CDN·WASM·모델 로딩을 가로채지 않음) */
-const CACHE_NAME = "sungong-coach-v14-1";
+   (v13: 외부 출처 요청은 fetch 핸들러에서 바로 통과 — MediaPipe CDN·WASM·모델 로딩을 가로채지 않음
+    v14.2: 캐시명 sungong-coach-v14-2 · 화면 이동은 no-cache 재검증으로 항상 최신 HTML 반영) */
+const CACHE_NAME = "sungong-coach-v14-2";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -36,10 +38,10 @@ self.addEventListener("fetch", (event) => {
   // 다른 출처(MediaPipe CDN, 텔레그램 API 등)는 서비스워커가 가로채지 않음
   if (url.origin !== self.location.origin) return;
 
-  // 화면 이동(navigation): 네트워크 우선, 실패하면 캐시된 index.html
+  // 화면 이동(navigation): 네트워크 우선(HTTP 캐시 no-cache 재검증), 실패하면 캐시된 index.html
   if (req.mode === "navigate") {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-cache" })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
