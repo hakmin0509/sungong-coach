@@ -1,12 +1,13 @@
-/* 순공코치 v15.2 PWA 서비스워커 — 앱 껍데기(HTML·매니페스트·아이콘·코치 음성)만 오프라인 캐시.
+/* 순공코치 v15.3 PWA 서비스워커 — 앱 껍데기(HTML·매니페스트·아이콘·코치 음성)만 오프라인 캐시.
    © 입시 마인드코치 (순공코치) · 무단 복제 및 상업적 재배포 금지
    카메라 AI 모델(CDN)·자동 전송(api.telegram.org)은 캐시하지 않고 그대로 네트워크로 보냅니다.
    (v13: 외부 출처 요청은 fetch 핸들러에서 바로 통과 — MediaPipe CDN·WASM·모델 로딩을 가로채지 않음
     v14.2: 캐시명 sungong-coach-v14-2 · 화면 이동은 no-cache 재검증으로 항상 최신 HTML 반영
     v15: 캐시명 sungong-coach-v15 · 출석 도장표·공부 일정표 추가
     v15.1: 캐시명 sungong-coach-v151 · 🔋 절전(화면 어둡게) 모드 추가
-    v15.2: 캐시명 sungong-coach-v152 · 🗣️ 코치 음성 안내(audio/*.mp3) 프리캐시 추가) */
-const CACHE_NAME = "sungong-coach-v152";
+    v15.2: 캐시명 sungong-coach-v152 · 🗣️ 코치 음성 안내(audio/*.mp3) 프리캐시 추가
+    v15.3: 캐시명 sungong-coach-v153 · 📸 오늘의 순공 인증 카드(Canvas 4:5 · ON/OFF · PNG 저장 · 공유) 추가) */
+const CACHE_NAME = "sungong-coach-v153";
 const PRECACHE = [
   "./",
   "./index.html",
