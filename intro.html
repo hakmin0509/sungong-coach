@@ -5,10 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>순공코치 · AI 공부 자세 코치 | 입시 마인드코치</title>
-<meta name="description" content="순공코치 · 입시 마인드코치 AI 공부 자세 코치. AI가 졸음·고개 숙임·스마트폰 이탈을 빼고 진짜 '순공 시간'만 측정합니다. 영상 저장 0%, 내 폰 안에서만 돌아가는 안전한 공부 코치. 교회학교·공부방·학원·입시 코칭 도입 상담.">
+<meta name="description" content="순공코치 · 입시 마인드코치 AI 공부 자세 코치. AI가 졸음·고개 숙임·스마트폰 이탈을 빼고 진짜 '순공 시간'만 측정합니다. 감시 카메라가 아니라 학생 스스로 쓰는 공부 페이스메이커. 영상 저장 0%, 내 폰 안에서만 돌아가는 안전한 공부 코치. 교회학교·공부방·학원·입시 코칭 도입 상담.">
 <meta name="theme-color" content="#060913">
 <meta property="og:title" content="순공코치 · AI 공부 자세 코치">
-<meta property="og:description" content="앉아 있는 시간 말고, 진짜 공부한 시간을 셉니다. AI가 졸음·딴짓·거북목을 걸러내고 순공 시간과 집중도를 재는 공부 코치. 영상 저장 0%.">
+<meta property="og:description" content="앉아 있는 시간 말고, 진짜 공부한 시간을 셉니다. 감시 카메라가 아니라 학생이 스스로 쓰는 공부 페이스메이커. AI가 졸음·딴짓·거북목을 걸러내고 순공 시간과 집중도를 잽니다. 영상 저장 0%, 부모님도 화면을 못 봅니다.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-v11-192.png">
 <link rel="apple-touch-icon" href="icon-v11-192.png">
@@ -178,6 +178,8 @@ section[id]{scroll-margin-top:104px}
 .zero strong{font-size:clamp(3.2rem, 6vw, 4.4rem); font-weight:800; letter-spacing:-0.05em; background:linear-gradient(135deg,#A7F3D0,#67E8F9 55%,#93C5FD); -webkit-background-clip:text; background-clip:text; color:transparent; font-variant-numeric:tabular-nums}
 .zero span{padding-bottom:10px; font-size:.82rem; color:var(--muted); font-weight:700}
 .tag{margin-top:auto; align-self:flex-start; font-size:.72rem; font-weight:800; color:#FDE68A; background:rgba(250,204,21,.1); border:1px solid rgba(250,204,21,.25); padding:5px 11px; border-radius:999px}
+.bcard p.hook-note{margin-top:auto; color:#B7F5DE; font-weight:700; font-size:.88rem; line-height:1.5; padding:10px 12px; border-radius:14px; background:rgba(52,211,153,.08); border:1px solid rgba(52,211,153,.24)}
+.bcard p.hook-note + .tag{margin-top:0}
 
 .rx-box{margin-top:auto; display:flex; flex-direction:column; gap:8px; border-radius:18px; padding:14px; background:rgba(4,9,20,.55); border:1px solid var(--line)}
 .rx-line{display:flex; gap:10px; align-items:flex-start; font-size:.8rem; color:var(--text-2); line-height:1.45}
@@ -221,6 +223,14 @@ section[id]{scroll-margin-top:104px}
 .flow-stop{margin-top:14px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; border-radius:14px; background:rgba(52,211,153,.1); border:1px solid rgba(52,211,153,.26)}
 .flow-stop span{font-size:.82rem; color:#A7F3D0; font-weight:700}
 .flow-stop strong{font-size:1.5rem; font-weight:800; letter-spacing:-0.03em; color:#A7F3D0; font-variant-numeric:tabular-nums; line-height:1}
+.faq-grid{margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.faq-item{padding:22px 24px; border-radius:24px; background:linear-gradient(165deg, rgba(255,255,255,.065) 0%, rgba(255,255,255,.02) 100%); border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 20px 50px rgba(0,0,0,.26)}
+.faq-q{display:flex; gap:10px; align-items:flex-start; font-size:1rem; letter-spacing:-0.02em; line-height:1.45; color:var(--text)}
+.faq-q strong{font-weight:800}
+.faq-a{margin:12px 0 0; display:flex; gap:10px; align-items:flex-start; color:var(--text-2); font-size:.92rem; line-height:1.6}
+.faq-a > span:last-child{min-width:0}
+.faq-badge{flex:none; width:24px; height:24px; border-radius:8px; display:grid; place-items:center; font-size:.72rem; font-weight:900; line-height:1; background:rgba(52,211,153,.14); border:1px solid rgba(52,211,153,.3); color:#A7F3D0}
+.faq-badge.a{background:rgba(99,102,241,.18); border-color:rgba(129,140,248,.34); color:#C7D2FE}
 
 /* ───────────── 실제 앱 화면 미리보기 ───────────── */
 .preview-track{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; align-items:start}
@@ -279,6 +289,7 @@ section[id]{scroll-margin-top:104px}
   .c7, .c5{grid-column:span 12}
   .c4, .c3{grid-column:span 6}
   .safety-wrap{grid-template-columns:1fr; padding:32px 26px; gap:26px}
+  .faq-grid{grid-template-columns:1fr}
 }
 @media (max-width:860px){
   .nav-links{display:none}
@@ -449,6 +460,7 @@ section[id]{scroll-margin-top:104px}
           <h3>영상 저장 0% · 서버 전송 없음</h3>
           <div class="zero" aria-hidden="true"><strong>0%</strong><span>저장 · 전송 · 업로드 없음</span></div>
           <p>카메라 영상은 기기 밖으로 나가지 않습니다. 분석은 폰 안에서 끝나고, 남는 건 점수와 리포트뿐입니다.</p>
+          <p class="hook-note">혹시 감시용 카메라일까 걱정되시나요? 정반대입니다. 부모님도 코치도 화면을 못 보고, 학생 스스로 쓰는 공부 페이스메이커입니다.</p>
           <span class="tag">학부모 안심 포인트</span>
         </article>
 
@@ -500,16 +512,20 @@ section[id]{scroll-margin-top:104px}
       <div class="safety-wrap">
         <div class="safety-copy">
           <span class="eyebrow">안심 설계</span>
-          <h2>카메라를 켜도,<br>영상은 밖으로 나가지 않습니다</h2>
-          <p>학부모님이 가장 먼저 묻는 것부터 정리했습니다.</p>
+          <h2>감시 카메라가 아니라,<br>학생 스스로 쓰는 공부 페이스메이커</h2>
+          <p>혹시 감시용 카메라일까 걱정되시나요? 정반대입니다. 부모님도 코치도 화면을 못 봅니다.</p>
           <ul class="safety-list">
             <li>
-              <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4z"/><path d="M4 17l5-5 4 4 3-3 4 4"/><path d="M3 3l18 18"/></svg></span>
-              <div><strong>영상 저장 0%</strong><span>카메라 영상은 어디에도 저장하지 않습니다.</span></div>
+              <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4 9.5 7-.4 1.1-1.1 2.4-2.2 3.6"/><path d="M6.2 6.7C4.4 8 3.1 9.9 2.5 12c1 3 4.5 7 9.5 7 1.5 0 2.9-.4 4.2-1"/></svg></span>
+              <div><strong>부모님도 코치도 화면을 못 봅니다</strong><span>카메라는 폰 안에서만 잠깐 계산하고 사라집니다. 녹화·저장·서버 전송 모두 0%입니다.</span></div>
+            </li>
+            <li>
+              <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 18a8 8 0 1 1 15 0"/><path d="M12 14l3.6-3.6"/><circle cx="12" cy="14" r="1.3"/></svg></span>
+              <div><strong>감시가 아니라 내 공부 페이스메이커</strong><span>남이 몰래 지켜보는 CCTV가 아니라, 캠스터디·열품타처럼 오늘 몇 분 진짜 집중했는지 스스로 확인합니다. 졸음·거북목만 깨워 줍니다.</span></div>
             </li>
             <li>
               <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.3-7 9.6-4.1-1.3-7-5.2-7-9.6V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
-              <div><strong>서버 전송 없음</strong><span>AI 분석은 폰 안에서 끝납니다. 업로드가 없습니다.</span></div>
+              <div><strong>영상 저장 0% · 서버 전송 없음</strong><span>카메라 영상은 어디에도 저장하지 않고, AI 분석은 폰 안에서 끝납니다.</span></div>
             </li>
             <li>
               <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -529,6 +545,16 @@ section[id]{scroll-margin-top:104px}
             <div class="flow-stop"><span>기기 밖으로 나가는 영상</span><strong>0%</strong></div>
           </div>
         </div>
+      </div>
+      <div class="faq-grid">
+        <article class="faq-item">
+          <div class="faq-q"><span class="faq-badge" aria-hidden="true">Q</span><strong>애가 감시받는 느낌이라 싫어하지 않을까요?</strong></div>
+          <p class="faq-a"><span class="faq-badge a" aria-hidden="true">A</span><span>누군가 지켜보는 게 아니라 내 집중 기록을 남기고 졸음·거북목만 챙기는 페이스메이커라서, 혼자 공부할 때 부담 없이 켜 두기 좋습니다.</span></p>
+        </article>
+        <article class="faq-item">
+          <div class="faq-q"><span class="faq-badge" aria-hidden="true">Q</span><strong>부모님이나 선생님이 화면을 볼 수 있나요?</strong></div>
+          <p class="faq-a"><span class="faq-badge a" aria-hidden="true">A</span><span>아니요. 영상은 녹화·저장·전송되지 않아서 부모님도 코치도 화면을 못 봅니다. 공부가 끝나면 순공 시간과 집중도 리포트만 남습니다.</span></p>
+        </article>
       </div>
     </div>
   </section>
