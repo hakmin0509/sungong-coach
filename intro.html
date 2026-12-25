@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>순공코치 · AI 공부 자세 코치 | 입시 마인드코치</title>
 <meta name="description" content="순공코치 · 입시 마인드코치 AI 공부 자세 코치. AI가 졸음·고개 숙임·스마트폰 이탈을 빼고 진짜 '순공 시간'만 측정합니다. 감시 카메라가 아니라 학생 스스로 쓰는 공부 페이스메이커. 영상 저장 0%, 내 폰 안에서만 돌아가는 안전한 공부 코치. 교회학교·공부방·학원·입시 코칭 도입 상담.">
-<meta name="theme-color" content="#060913">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <meta property="og:title" content="순공코치 · AI 공부 자세 코치">
 <meta property="og:description" content="앉아 있는 시간 말고, 진짜 공부한 시간을 셉니다. 감시 카메라가 아니라 학생이 스스로 쓰는 공부 페이스메이커. AI가 졸음·딴짓·거북목을 걸러내고 순공 시간과 집중도를 잽니다. 영상 저장 0%, 부모님도 화면을 못 봅니다.">
 <meta property="og:type" content="website">
@@ -14,487 +15,454 @@
 <link rel="apple-touch-icon" href="icon-v11-192.png">
 <style>
 :root{
-  --bg-0:#060913; --bg-1:#0B1222;
-  --text:#EEF3FF; --text-2:#C3CDE4; --muted:#8B98B8; --muted-2:#67748F;
-  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
-  --card:rgba(255,255,255,.045);
-  --emerald:#34D399; --cyan:#22D3EE; --blue:#60A5FA; --violet:#A78BFA; --indigo:#818CF8;
-  --radius:28px;
+  /* motion */
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --dur-press:140ms;
+  --dur-fast:160ms;
+  --dur-ui:200ms;
+  /* color: 90%+ neutral, one accent */
+  --ink:#15191C;
+  --ink-2:#39434A;
+  --muted:#5A6570;
+  --line:rgba(21,25,28,.12);
+  --line-strong:rgba(21,25,28,.24);
+  --bg:#FFFFFF;
+  --surface:#F3F4F2;
+  --accent:#0E6B52;
+  --accent-hover:#0A5742;
+  --accent-soft:#E6F0EB;
+  --accent-ink:#0B4F3C;
+  --dark:#13181A;
+  --dark-2:#1E2528;
+  --dark-3:#252E31;
+  --on-dark:#F2F4F3;
+  --on-dark-2:#B9C2C0;
+  --on-dark-3:#98A3A1;
+  --accent-on-dark:#86D6B8;
+  /* shape & space */
+  --r-sm:6px;
+  --r-md:10px;
+  --r-lg:16px;
+  --container:1200px;
+  --pad-x:24px;
+  --header-h:68px;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+html{
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(var(--header-h) + 16px);
+}
 body{
-  margin:0; min-height:100vh; background:var(--bg-0); color:var(--text); overflow-x:hidden;
-  font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height:1.65; word-break:keep-all; -webkit-font-smoothing:antialiased;
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;
+  line-height:1.62;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
 }
-body::before{
-  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
-  background:
-    radial-gradient(60% 48% at 8% -6%, rgba(99,102,241,.34), transparent 62%),
-    radial-gradient(48% 42% at 96% 2%, rgba(16,185,129,.22), transparent 64%),
-    radial-gradient(52% 46% at 52% 112%, rgba(56,189,248,.16), transparent 66%),
-    linear-gradient(180deg,#060913 0%, #0B1222 54%, #060913 100%);
-}
-body::after{
-  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
-  background-image:
-    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-  background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 85% 62% at 50% 0%, #000 25%, transparent 78%);
-  mask-image:radial-gradient(ellipse 85% 62% at 50% 0%, #000 25%, transparent 78%);
-}
-img{max-width:100%; display:block}
-a{color:inherit}
-::selection{background:rgba(52,211,153,.32); color:#fff}
-.wrap{max-width:1120px; margin:0 auto; padding:0 20px; position:relative}
-section[id]{scroll-margin-top:104px}
-.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+img{max-width:100%;display:block}
+a{color:inherit;touch-action:manipulation}
+button,summary{font:inherit;color:inherit;touch-action:manipulation}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.24;letter-spacing:-0.025em;text-wrap:balance}
+h1{font-size:clamp(30px,3.6vw,50px);line-height:1.16;letter-spacing:-0.03em}
+h2{font-size:clamp(26px,3vw,40px);line-height:1.26}
+h3{font-size:20px;line-height:1.36}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.safety :focus-visible,.contact :focus-visible{outline-color:var(--accent-on-dark)}
 
-/* ───────────── 플로팅 글래스 필 내비바 ───────────── */
-.nav{position:fixed; top:14px; left:50%; transform:translateX(-50%); z-index:100; width:min(1120px, calc(100% - 24px))}
-.nav-inner{
-  display:flex; align-items:center; gap:12px; padding:8px 8px 8px 14px; border-radius:999px;
-  background:rgba(10,16,32,.62); border:1px solid rgba(255,255,255,.12);
-  backdrop-filter:blur(16px) saturate(150%); -webkit-backdrop-filter:blur(16px) saturate(150%);
-  box-shadow:0 14px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.09);
-}
-.brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); min-width:0; flex:none}
-.brand img{width:34px; height:34px; border-radius:11px; box-shadow:0 4px 14px rgba(0,0,0,.35); flex:none}
-.brand-name{font-weight:800; font-size:1.08rem; letter-spacing:-0.02em; white-space:nowrap}
-.nav-inner > nav{flex:1; display:flex; justify-content:center; min-width:0}
-.nav-links{display:flex; align-items:center; gap:4px; margin:0; padding:0; list-style:none}
-.nav-links a{display:block; padding:8px 14px; border-radius:999px; font-size:.9rem; font-weight:600; color:var(--text-2); text-decoration:none; transition:color .15s ease, background .15s ease}
-.nav-links a:hover{color:#fff; background:rgba(255,255,255,.07)}
-.nav-cta{
-  flex:none; padding:10px 18px; border-radius:999px; text-decoration:none; white-space:nowrap;
-  background:linear-gradient(135deg,#34D399,#22D3EE 58%,#60A5FA); color:#03121C; font-weight:800; font-size:.88rem;
-  box-shadow:0 8px 22px rgba(34,211,238,.26), inset 0 1px 0 rgba(255,255,255,.45);
-  transition:transform .15s ease, box-shadow .15s ease;
-}
-.nav-cta:hover{transform:translateY(-1px); box-shadow:0 12px 26px rgba(34,211,238,.34), inset 0 1px 0 rgba(255,255,255,.45)}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--pad-x)}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:#fff;color:var(--ink);padding:12px 18px;font-weight:700;border-radius:0 0 var(--r-sm) 0}
+.skip-link:focus{left:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-/* ───────────── 공통 ───────────── */
-.eyebrow{
-  display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px;
-  font-size:.78rem; font-weight:800; letter-spacing:.08em; color:#A7F3D0;
-  background:rgba(52,211,153,.1); border:1px solid rgba(52,211,153,.26);
-}
-.eyebrow::before{content:""; width:6px; height:6px; border-radius:50%; background:#34D399; box-shadow:0 0 10px #34D399}
-.grad{background:linear-gradient(100deg,#A7F3D0 0%, #67E8F9 38%, #93C5FD 70%, #C4B5FD 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
-.section{padding:84px 0}
-.sec-head{text-align:center; margin-bottom:42px}
-.sec-head h2{font-size:clamp(1.6rem, 3.2vw, 2.3rem); line-height:1.3; letter-spacing:-0.035em; font-weight:800; margin:16px 0 0; text-wrap:balance}
-.sec-sub{color:var(--muted); margin:12px auto 0; font-size:1rem; max-width:34em}
-.only-mobile{display:none}
-.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:15px 24px; border-radius:16px; font-weight:800; font-size:1rem; text-decoration:none; line-height:1.35; transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease}
-.btn-primary{background:linear-gradient(135deg,#34D399,#22D3EE 58%,#60A5FA); color:#03121C; box-shadow:0 14px 34px rgba(34,211,238,.28), inset 0 1px 0 rgba(255,255,255,.45)}
-.btn-primary:hover{transform:translateY(-2px); box-shadow:0 18px 40px rgba(34,211,238,.36), inset 0 1px 0 rgba(255,255,255,.45)}
-.btn-ghost{background:rgba(255,255,255,.04); color:var(--text); border:1px solid var(--line-2); box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.btn-ghost:hover{transform:translateY(-2px); background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.28)}
+/* ───────────── 헤더 ───────────── */
+.site-header{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--ink);flex:none}
+.brand img{width:34px;height:34px;border-radius:8px;flex:none}
+.brand-name{font-size:19px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:15px;font-weight:500;color:var(--ink-2);text-decoration:none;border-radius:var(--r-sm);transition:color var(--dur-fast) ease,background-color var(--dur-fast) ease}
+.header-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:var(--r-sm);background:var(--accent);color:#fff;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;flex:none;transition:background-color var(--dur-fast) ease,transform var(--dur-press) var(--ease-out)}
+.header-cta:active{transform:scale(0.97)}
+
+/* ───────────── 버튼 ───────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:var(--r-sm);font-size:16px;font-weight:700;text-decoration:none;line-height:1.3;transition:background-color var(--dur-fast) ease,color var(--dur-fast) ease,border-color var(--dur-fast) ease,transform var(--dur-press) var(--ease-out)}
+.btn:active{transform:scale(0.97)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-on-dark{background:var(--accent-on-dark);color:#07221A;min-height:54px;font-size:17px}
 
 /* ───────────── 히어로 ───────────── */
-.hero{position:relative; padding:140px 0 76px; overflow:hidden}
-.hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:44px; align-items:center}
-.hero-copy > *{animation:rise .65s ease both}
-.hero-copy > *:nth-child(1){animation-delay:.02s}
-.hero-copy > *:nth-child(2){animation-delay:.08s}
-.hero-copy > *:nth-child(3){animation-delay:.14s}
-.hero-copy > *:nth-child(4){animation-delay:.2s}
-.hero-copy > *:nth-child(5){animation-delay:.26s}
-.hero h1{font-size:clamp(1.95rem, 4.3vw, 3.05rem); line-height:1.22; letter-spacing:-0.04em; font-weight:800; margin:20px 0 18px; text-wrap:balance}
-.lead{font-size:clamp(1rem, 1.6vw, 1.12rem); color:var(--text-2); margin:0 0 28px; max-width:34em}
-.cta-row{display:flex; flex-wrap:wrap; gap:12px}
-.trust{list-style:none; display:flex; flex-wrap:wrap; gap:8px 18px; padding:0; margin:24px 0 0; font-size:.88rem; color:var(--muted); font-weight:600}
-.trust li{display:inline-flex; align-items:center; gap:6px}
-.trust li::before{content:""; width:5px; height:5px; border-radius:50%; background:#34D399}
-@keyframes rise{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none}}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero{padding:64px 0 88px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.hero-copy > *{animation:rise 480ms var(--ease-out) both}
+.hero-copy > *:nth-child(2){animation-delay:60ms}
+.hero-copy > *:nth-child(3){animation-delay:120ms}
+.hero-copy > *:nth-child(4){animation-delay:180ms}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero h1{margin:0 0 20px}
+.hl{color:var(--accent)}
+.lead{font-size:clamp(17px,1.5vw,19px);line-height:1.62;color:var(--ink-2);max-width:30em;margin:0 0 28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:15px;font-weight:600;color:var(--muted)}
+.trust li{display:inline-flex;align-items:center;gap:7px}
+.trust svg{width:16px;height:16px;color:var(--accent);flex:none}
+.hero-visual{background:var(--surface);border-radius:24px;padding:36px 24px 26px;display:flex;flex-direction:column;align-items:center;gap:18px;animation:rise 560ms var(--ease-out) 120ms both}
+.app-phone{width:min(272px,100%);border-radius:38px;padding:8px;background:#1B1F22;box-shadow:0 26px 54px rgba(14,24,20,.16);flex:none}
+.app-phone img{width:100%;height:auto;border-radius:30px}
+.hero-visual figcaption{font-size:13px;color:var(--muted);text-align:center;line-height:1.5}
+.hero-visual figcaption strong{display:block;font-size:15px;color:var(--ink);letter-spacing:-0.01em}
 
-/* 히어로 모바일 목업 카드 */
-.hero-visual{position:relative; display:flex; justify-content:center; padding:8px 22px; animation:rise .7s ease .12s both}
-.mock-glow{position:absolute; width:72%; aspect-ratio:1; top:50%; left:50%; transform:translate(-50%,-50%); background:radial-gradient(circle, rgba(52,211,153,.28) 0%, rgba(99,102,241,.2) 42%, transparent 70%); filter:blur(30px); pointer-events:none}
-.phone{position:relative; z-index:1; width:clamp(262px, 29vw, 304px); border-radius:46px; padding:10px; background:linear-gradient(160deg,#1c2745 0%, #0a1020 60%); box-shadow:0 44px 90px rgba(0,0,0,.62), inset 0 0 0 1px rgba(255,255,255,.12)}
-.phone-notch{position:absolute; top:20px; left:50%; transform:translateX(-50%); width:76px; height:20px; border-radius:999px; background:#05080f; z-index:3}
-.phone-screen{border-radius:37px; overflow:hidden; background:linear-gradient(180deg,#0C1428 0%, #080D1A 100%); border:1px solid rgba(255,255,255,.06); padding:38px 14px 16px; display:flex; flex-direction:column; gap:12px}
-.m-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
-.m-brand{display:flex; align-items:center; gap:8px; min-width:0}
-.m-brand img{width:28px; height:28px; border-radius:9px; flex:none}
-.m-brand strong{display:block; font-size:.82rem; letter-spacing:-0.02em; line-height:1.2}
-.m-brand span{display:block; font-size:.62rem; color:var(--muted); line-height:1.3}
-.m-live{display:inline-flex; align-items:center; gap:5px; font-size:.58rem; font-weight:800; letter-spacing:.1em; color:#A7F3D0; background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.28); padding:3px 8px; border-radius:999px; white-space:nowrap}
-.m-live i{width:5px; height:5px; border-radius:50%; background:#34D399; box-shadow:0 0 8px #34D399}
-.ring-wrap{position:relative; width:78%; margin:2px auto 0; aspect-ratio:1}
-.ring-svg{width:100%; height:100%; display:block}
-.ring-center{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center}
-.ring-label{font-size:.66rem; color:var(--muted); font-weight:700; letter-spacing:.06em}
-.ring-time{font-size:clamp(1.55rem, 2.6vw, 1.9rem); font-weight:800; letter-spacing:-0.02em; line-height:1.15; font-variant-numeric:tabular-nums}
-.ring-score{font-size:.7rem; color:var(--text-2); font-weight:600}
-.ring-score b{color:#A7F3D0; font-weight:800}
-.m-badges{display:flex; justify-content:center; flex-wrap:wrap; gap:6px}
-.mbadge{font-size:.62rem; font-weight:700; padding:4px 9px; border-radius:999px; color:var(--text-2); background:rgba(255,255,255,.05); border:1px solid var(--line); white-space:nowrap}
-.mbadge.ok{color:#A7F3D0; background:rgba(52,211,153,.12); border-color:rgba(52,211,153,.3)}
-.m-kk{border-radius:18px; padding:11px 12px 12px; background:rgba(255,255,255,.04); border:1px solid var(--line); display:flex; flex-direction:column; gap:8px}
-.m-kk-top{display:flex; align-items:center; gap:6px; font-size:.62rem; font-weight:700; color:var(--muted)}
-.talk{display:inline-grid; place-items:center; font-size:.5rem; font-weight:900; letter-spacing:.02em; background:#FEE500; color:#191600; border-radius:5px; padding:2px 4px; line-height:1}
-.kk-bubble{background:#FEE500; color:#1B1800; border-radius:12px 12px 12px 4px; padding:8px 10px; font-size:.65rem; line-height:1.5; font-weight:600}
-.kk-bubble b{font-weight:900}
-.kk-copy{align-self:flex-end; font-size:.6rem; font-weight:800; color:#A7F3D0; border:1px solid rgba(52,211,153,.32); background:rgba(52,211,153,.1); border-radius:999px; padding:4px 10px}
-.float-chip{position:absolute; z-index:2; display:inline-flex; align-items:center; gap:6px; padding:9px 13px; border-radius:999px; font-size:.76rem; font-weight:700; color:var(--text); background:rgba(12,20,40,.72); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 14px 30px rgba(0,0,0,.4); white-space:nowrap}
-.fc-1{top:15%; left:-2px; animation:floaty 5.5s ease-in-out infinite}
-.fc-2{bottom:12%; right:-2px; animation:floaty 5.5s ease-in-out 1.3s infinite}
+/* ───────────── 섹션 공통 ───────────── */
+.section{padding:104px 0}
+.section--surface{background:var(--surface)}
+.section--dark{background:var(--dark);color:var(--on-dark)}
+.sec-head{max-width:760px;margin-bottom:48px}
+.sec-head--center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-sub{margin-top:14px;font-size:17px;color:var(--muted);line-height:1.6}
+.section--dark .sec-sub{color:var(--on-dark-2)}
+.only-mobile{display:none}
 
-/* ───────────── 벤토 그리드 ───────────── */
-.bento{display:grid; grid-template-columns:repeat(12,1fr); gap:18px}
-.bcard{position:relative; overflow:hidden; padding:28px; border-radius:var(--radius); background:linear-gradient(165deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,.022) 100%); border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 24px 60px rgba(0,0,0,.3); display:flex; flex-direction:column; gap:12px}
-.bcard::after{content:""; position:absolute; width:280px; height:280px; right:-100px; top:-120px; pointer-events:none; background:radial-gradient(circle, var(--accent, rgba(52,211,153,.16)), transparent 70%)}
-.bcard > *{position:relative; z-index:1}
-.c7{grid-column:span 7}
-.c5{grid-column:span 5}
-.c4{grid-column:span 4}
-.c3{grid-column:span 3}
-.ico{width:46px; height:46px; border-radius:14px; display:grid; place-items:center; border:1px solid var(--line-2); background:linear-gradient(145deg, rgba(255,255,255,.1), rgba(255,255,255,.03)); color:#A7F3D0}
-.ico svg{width:24px; height:24px}
-.ico.i-cyan{color:#67E8F9}
-.ico.i-blue{color:#93C5FD}
-.ico.i-violet{color:#C4B5FD}
-.bcard h3{margin:0; font-size:1.14rem; letter-spacing:-0.025em; font-weight:800; line-height:1.35}
-.bcard p{margin:0; color:var(--muted); font-size:.94rem}
-.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:6px}
-.chip{font-size:.76rem; font-weight:700; padding:6px 11px; border-radius:999px; color:var(--text-2); background:rgba(255,255,255,.05); border:1px solid var(--line)}
-.chip.green{color:#A7F3D0; background:rgba(52,211,153,.1); border-color:rgba(52,211,153,.26)}
+/* ───────────── 핵심 기능 ───────────── */
+.features-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.feat{background:var(--surface);border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.feat-head{display:flex;align-items:center;gap:10px}
+.feat-head svg{width:22px;height:22px;color:var(--accent);flex:none}
+.feat-head h3{font-size:20px}
+.feat p{font-size:16px;line-height:1.62;color:var(--ink-2)}
+.f-7{grid-column:span 7}.f-5{grid-column:span 5}.f-4{grid-column:span 4}.f-3{grid-column:span 3}
+.demo{background:#fff;border-radius:var(--r-md);padding:16px;margin-top:auto}
+.angle-top{display:flex;align-items:baseline;gap:12px}
+.angle-label{font-size:14px;color:var(--muted);font-weight:600}
+.angle-val{font-size:30px;font-weight:700;letter-spacing:-0.02em;line-height:1;font-variant-numeric:tabular-nums}
+.angle-ok{margin-left:auto;font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:3px 11px}
+.angle-bar{position:relative;display:flex;gap:2px;height:8px;margin:14px 0 10px}
+.angle-bar .seg{border-radius:999px;height:100%}
+.seg-ok{width:58%;background:#2E8B6B}
+.seg-warn{width:20%;background:#D9A22B}
+.seg-bad{width:22%;background:#C24B45}
+.angle-pin{position:absolute;top:50%;left:38%;width:14px;height:14px;margin-left:-7px;margin-top:-7px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.angle-legend{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;color:var(--accent-ink);background:var(--accent-soft)}
+.tag--plain{color:var(--ink-2);background:var(--surface)}
+.feat .tag--plain{background:#fff}
+.zero{display:flex;align-items:flex-end;gap:10px;margin:6px 0 2px;line-height:1}
+.zero strong{font-size:clamp(52px,5vw,68px);font-weight:700;letter-spacing:-0.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.zero span{padding-bottom:8px;font-size:14px;color:var(--muted);font-weight:600}
+.hook-note{margin-top:auto;background:#fff;border-radius:var(--r-md);padding:14px 16px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.hook-note strong{display:block;font-size:13px;color:var(--accent-ink);font-weight:700;margin-bottom:4px}
+.rx-box{margin-top:auto;background:#fff;border-radius:var(--r-md);padding:16px;display:flex;flex-direction:column;gap:10px}
+.rx-line{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink-2);line-height:1.5}
+.rx-k{flex:none;font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:var(--r-sm);padding:2px 8px;margin-top:1px;white-space:nowrap}
+.rx-copy{align-self:flex-start;display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;color:#fff;background:var(--accent)}
+.alert-list{display:flex;flex-direction:column;margin-top:auto;background:#fff;border-radius:var(--r-md);padding:6px 16px}
+.alert-list li{display:flex;align-items:center;gap:10px;padding:10px 0}
+.alert-list li + li{border-top:1px solid var(--line)}
+.alert-list .adot{width:9px;height:9px;border-radius:50%;flex:none;background:#2E8B6B}
+.alert-list li.warn .adot{background:#D9A22B}
+.alert-list li.danger .adot{background:#C24B45}
+.alert-list strong{display:block;font-size:15px;line-height:1.35;letter-spacing:-0.01em}
+.alert-list span{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.plat-list{display:flex;flex-direction:column;margin-top:auto;background:#fff;border-radius:var(--r-md);padding:6px 16px}
+.plat-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;font-size:15px;font-weight:700}
+.plat-list li + li{border-top:1px solid var(--line)}
+.plat-list li span{color:var(--muted);font-weight:500;font-size:13px}
+.mini-box{margin-top:auto;background:#fff;border-radius:var(--r-md);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.mini-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.mini-row em{font-style:normal;color:var(--accent-ink);font-weight:700}
+.stamp-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.stamp-day{display:flex;flex-direction:column;align-items:center;gap:5px}
+.stamp-day span{font-size:12px;color:var(--muted);font-weight:600;line-height:1}
+.stamp-day b{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface);line-height:1}
+.stamp-day b.on{color:#fff;background:var(--accent)}
+.todo-mini{display:flex;flex-direction:column;gap:6px}
+.todo-mini li{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:500;color:var(--ink-2);line-height:1.4}
+.todo-mini li i{font-style:normal;color:var(--accent);font-weight:700;line-height:1}
+.todo-mini li.done{color:var(--muted);text-decoration:line-through}
+.dim-box{align-items:center;justify-content:center;text-align:center;padding:24px 12px;background:#0B0D0E}
+.dim-box strong{font-size:15px;color:#fff;font-weight:700}
+.dim-box span{font-size:13px;color:#B9C2C0;font-weight:500}
+.voice-bubble{align-self:flex-start;font-size:15px;font-weight:600;line-height:1.5;color:var(--accent-ink);background:var(--accent-soft);border-radius:12px;padding:9px 12px}
+.voice-modes{display:flex;flex-wrap:wrap;gap:6px}
+.voice-modes span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;color:var(--muted);background:var(--surface);line-height:1.5}
+.voice-modes span.on{color:#fff;background:var(--accent)}
+.cert-mini{width:152px;aspect-ratio:4/5;border-radius:12px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:var(--dark);color:var(--on-dark)}
+.cert-mini small{font-size:12px;color:var(--on-dark-2);font-weight:600;letter-spacing:.04em;line-height:1.3}
+.cert-mini strong{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--accent-on-dark);font-variant-numeric:tabular-nums;line-height:1.2}
+.cert-mini span{font-size:12px;color:var(--on-dark-2);font-weight:500;line-height:1.35;white-space:nowrap}
 
-.angle-box{margin-top:auto; border-radius:18px; padding:14px 16px; background:rgba(4,9,20,.55); border:1px solid var(--line); display:flex; flex-direction:column; gap:10px}
-.angle-row{display:flex; align-items:baseline; gap:10px}
-.angle-label{font-size:.8rem; color:var(--muted); font-weight:700}
-.angle-val{font-size:1.9rem; font-weight:800; letter-spacing:-0.03em; line-height:1; font-variant-numeric:tabular-nums}
-.angle-ok{margin-left:auto; font-size:.72rem; font-weight:800; color:#A7F3D0; background:rgba(52,211,153,.14); border:1px solid rgba(52,211,153,.3); border-radius:999px; padding:3px 10px}
-.angle-bar{position:relative; height:10px; border-radius:999px; background:linear-gradient(90deg, rgba(52,211,153,.9) 0%, rgba(52,211,153,.9) 50%, rgba(250,204,21,.85) 68%, rgba(248,113,113,.9) 88%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.angle-pin{position:absolute; top:50%; left:38%; width:16px; height:16px; transform:translate(-50%,-50%); border-radius:50%; background:#fff; box-shadow:0 0 0 4px rgba(52,211,153,.3), 0 4px 10px rgba(0,0,0,.5)}
-.angle-legend{display:flex; justify-content:space-between; font-size:.68rem; color:var(--muted-2); font-weight:600}
+/* ───────────── 안심 설계 (다크) ───────────── */
+.safety{padding:104px 0;background:var(--dark);color:var(--on-dark)}
+.safety-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.safety-copy h2{color:var(--on-dark)}
+.safety-copy > p{margin-top:16px;font-size:17px;color:var(--on-dark-2);max-width:34em}
+.safety-list{margin-top:28px}
+.safety-list li{display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
+.safety-list li:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
+.safety-list .s-ico{flex:none;width:24px;height:24px;margin-top:2px;color:var(--accent-on-dark)}
+.safety-list .s-ico svg{width:24px;height:24px}
+.safety-list strong{display:block;font-size:17px;letter-spacing:-0.015em;line-height:1.4;color:var(--on-dark)}
+.safety-list span{display:block;margin-top:4px;font-size:15px;color:var(--on-dark-2);line-height:1.6}
+.flow-card{background:var(--dark-2);border-radius:var(--r-lg);padding:24px}
+.flow{display:flex;align-items:stretch;gap:8px}
+.fnode{flex:1;min-width:0;border-radius:var(--r-md);padding:18px 8px;text-align:center;background:var(--dark-3)}
+.fnode svg{width:26px;height:26px;color:var(--accent-on-dark);margin:0 auto 8px}
+.fnode strong{display:block;font-size:15px;letter-spacing:-0.01em;line-height:1.3;color:var(--on-dark)}
+.fnode small{display:block;font-size:13px;color:var(--on-dark-2);margin-top:3px;line-height:1.4}
+.farrow{flex:none;align-self:center;width:20px;height:20px;color:var(--on-dark-3)}
+.flow-stop{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-radius:var(--r-md);background:#1B3A32}
+.flow-stop span{font-size:15px;color:var(--accent-on-dark);font-weight:600}
+.flow-stop strong{font-size:28px;font-weight:700;letter-spacing:-0.02em;color:var(--accent-on-dark);font-variant-numeric:tabular-nums;line-height:1}
 
-.zero{display:flex; align-items:flex-end; gap:10px; margin:2px 0 0; line-height:1}
-.zero strong{font-size:clamp(3.2rem, 6vw, 4.4rem); font-weight:800; letter-spacing:-0.05em; background:linear-gradient(135deg,#A7F3D0,#67E8F9 55%,#93C5FD); -webkit-background-clip:text; background-clip:text; color:transparent; font-variant-numeric:tabular-nums}
-.zero span{padding-bottom:10px; font-size:.82rem; color:var(--muted); font-weight:700}
-.tag{margin-top:auto; align-self:flex-start; font-size:.72rem; font-weight:800; color:#FDE68A; background:rgba(250,204,21,.1); border:1px solid rgba(250,204,21,.25); padding:5px 11px; border-radius:999px}
-.bcard p.hook-note{margin-top:auto; color:#B7F5DE; font-weight:700; font-size:.88rem; line-height:1.5; padding:10px 12px; border-radius:14px; background:rgba(52,211,153,.08); border:1px solid rgba(52,211,153,.24)}
-.bcard p.hook-note + .tag{margin-top:0}
+/* ───────────── FAQ ───────────── */
+.faq-section{padding:88px 0 96px}
+.faq-list{max-width:880px;margin:0 auto}
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa summary{display:flex;align-items:center;gap:14px;min-height:60px;padding:20px 4px;cursor:pointer;list-style:none;font-size:19px;font-weight:700;letter-spacing:-0.02em;line-height:1.45;color:var(--ink)}
+.qa summary::-webkit-details-marker{display:none}
+.qa-mark{flex:none;width:22px;font-size:16px;font-weight:700;color:var(--accent);line-height:1.45}
+.qa-mark--a{color:var(--muted)}
+.qa summary span.q{flex:1;min-width:0}
+.qa-chev{flex:none;width:20px;height:20px;color:var(--muted);transition:transform var(--dur-ui) var(--ease-out)}
+.qa[open] .qa-chev{transform:rotate(180deg)}
+.qa-a{display:flex;gap:14px;align-items:flex-start;padding:0 4px 24px}
+.qa:not([open]) .qa-a{display:none}
+.qa-a p{flex:1;min-width:0;font-size:16px;line-height:1.65;color:var(--ink-2)}
 
-.rx-box{margin-top:auto; display:flex; flex-direction:column; gap:8px; border-radius:18px; padding:14px; background:rgba(4,9,20,.55); border:1px solid var(--line)}
-.rx-line{display:flex; gap:10px; align-items:flex-start; font-size:.8rem; color:var(--text-2); line-height:1.45}
-.rx-k{flex:none; font-size:.66rem; font-weight:800; color:#C4B5FD; background:rgba(167,139,250,.12); border:1px solid rgba(167,139,250,.26); border-radius:8px; padding:2px 7px; margin-top:1px}
-.rx-copy{align-self:flex-end; font-size:.72rem; font-weight:800; color:#03121C; background:linear-gradient(135deg,#34D399,#22D3EE); border-radius:999px; padding:5px 12px; box-shadow:0 6px 16px rgba(34,211,238,.25)}
-
-.alert-list{list-style:none; margin:auto 0 0; padding:0; display:flex; flex-direction:column; gap:8px}
-.alert-list li{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; background:rgba(4,9,20,.55); border:1px solid var(--line)}
-.alert-list .adot{width:8px; height:8px; border-radius:50%; flex:none; background:#34D399; box-shadow:0 0 10px rgba(52,211,153,.6)}
-.alert-list li.warn .adot{background:#FACC15; box-shadow:0 0 10px rgba(250,204,21,.55)}
-.alert-list li.danger .adot{background:#FB7185; box-shadow:0 0 10px rgba(251,113,133,.55)}
-.alert-list strong{display:block; font-size:.84rem; line-height:1.3; letter-spacing:-0.01em}
-.alert-list span{display:block; font-size:.72rem; color:var(--muted); line-height:1.4}
-.alert-list em{margin-left:auto; font-style:normal; font-size:.64rem; font-weight:800; color:var(--muted); white-space:nowrap}
-
-.plat-list{list-style:none; margin:auto 0 0; padding:0; display:flex; flex-direction:column; gap:8px}
-.plat-list li{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px; border-radius:12px; background:rgba(4,9,20,.55); border:1px solid var(--line); font-size:.82rem; font-weight:700}
-.plat-list li span{color:var(--muted); font-weight:600; font-size:.72rem}
-.plat-list li::before{content:""; width:7px; height:7px; border-radius:50%; background:linear-gradient(135deg,#34D399,#22D3EE)}
-
-/* ───────────── v15~v15.3 새 기능 카드 ───────────── */
-.ico.ico-emoji{font-size:1.5rem; line-height:1}
-.mini-box{margin-top:auto; border-radius:18px; padding:13px 14px; background:rgba(4,9,20,.55); border:1px solid var(--line); display:flex; flex-direction:column; gap:8px}
-.mini-row{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:.74rem; font-weight:700; color:var(--text-2)}
-.mini-row em{font-style:normal; color:#A7F3D0; font-weight:800}
-.stamp-week{display:grid; grid-template-columns:repeat(7,1fr); gap:4px}
-.stamp-day{display:flex; flex-direction:column; align-items:center; gap:4px}
-.stamp-day span{font-size:.6rem; color:var(--muted-2); font-weight:700; line-height:1}
-.stamp-day b{display:grid; place-items:center; width:100%; aspect-ratio:1; border-radius:50%; font-size:.62rem; font-weight:900; color:var(--muted-2); background:rgba(255,255,255,.04); border:1px solid var(--line); line-height:1}
-.stamp-day b.on{color:#03121C; background:linear-gradient(135deg,#34D399,#22D3EE); border-color:transparent; box-shadow:0 4px 12px rgba(34,211,238,.25)}
-.todo-mini{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px}
-.todo-mini li{display:flex; align-items:center; gap:7px; font-size:.72rem; font-weight:600; color:var(--muted); line-height:1.3}
-.todo-mini li i{font-style:normal; color:#34D399; font-weight:900; line-height:1}
-.todo-mini li.done{color:var(--text-2); text-decoration:line-through; text-decoration-color:rgba(139,152,184,.5)}
-.dim-box{align-items:center; justify-content:center; text-align:center; padding:22px 12px; background:#000; border-color:rgba(255,255,255,.14)}
-.dim-box strong{font-size:.8rem; color:#A7F3D0; font-weight:800; letter-spacing:.02em}
-.dim-box span{font-size:.68rem; color:var(--muted); font-weight:600}
-.voice-bubble{align-self:flex-start; max-width:100%; font-size:.76rem; font-weight:600; line-height:1.45; color:#E8F7FF; background:rgba(34,211,238,.1); border:1px solid rgba(34,211,238,.26); border-radius:14px 14px 14px 4px; padding:8px 11px}
-.voice-modes{display:flex; flex-wrap:wrap; gap:5px}
-.voice-modes span{font-size:.66rem; font-weight:700; padding:3px 8px; border-radius:999px; color:var(--muted); background:rgba(255,255,255,.04); border:1px solid var(--line); line-height:1.4}
-.voice-modes span.on{color:#A7F3D0; background:rgba(52,211,153,.12); border-color:rgba(52,211,153,.3)}
-.cert-mini{width:60%; margin:0 auto; aspect-ratio:4/5; border-radius:12px; padding:10px 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center; background:linear-gradient(160deg,#1b2748 0%,#0a1020 70%); border:1px solid rgba(255,255,255,.14); box-shadow:0 10px 24px rgba(0,0,0,.35)}
-.cert-mini small{font-size:.54rem; color:var(--muted); font-weight:800; letter-spacing:.1em; line-height:1.3}
-.cert-mini strong{font-size:1.02rem; font-weight:800; letter-spacing:-.03em; background:linear-gradient(100deg,#A7F3D0,#67E8F9); -webkit-background-clip:text; background-clip:text; color:transparent; font-variant-numeric:tabular-nums; line-height:1.2}
-.cert-mini span{font-size:.58rem; color:var(--text-2); font-weight:700; line-height:1.3}
-
-/* ───────────── 안심 설계 ───────────── */
-.safety-wrap{display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; padding:40px; border-radius:34px; background:linear-gradient(160deg, rgba(16,185,129,.1) 0%, rgba(255,255,255,.035) 45%, rgba(99,102,241,.09) 100%); border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.09), 0 30px 70px rgba(0,0,0,.32); position:relative; overflow:hidden}
-.safety-wrap::after{content:""; position:absolute; width:420px; height:420px; right:-140px; bottom:-180px; background:radial-gradient(circle, rgba(34,211,238,.16), transparent 70%); pointer-events:none}
-.safety-copy, .safety-visual{position:relative; z-index:1}
-.safety-copy h2{font-size:clamp(1.5rem, 2.9vw, 2.1rem); line-height:1.32; letter-spacing:-0.035em; margin:16px 0 12px; font-weight:800; text-wrap:balance}
-.safety-copy > p{color:var(--muted); margin:0 0 22px; font-size:.98rem}
-.safety-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
-.safety-list li{display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border-radius:16px; background:rgba(4,9,20,.45); border:1px solid var(--line)}
-.safety-list .s-ico{flex:none; width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.26); color:#A7F3D0}
-.safety-list .s-ico svg{width:18px; height:18px}
-.safety-list strong{display:block; font-size:.95rem; letter-spacing:-0.015em; line-height:1.4}
-.safety-list span{display:block; font-size:.84rem; color:var(--muted); line-height:1.5}
-.flow-card{border-radius:24px; padding:20px; background:rgba(4,9,20,.55); border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.flow{display:flex; align-items:stretch; gap:8px}
-.fnode{flex:1; min-width:0; border-radius:16px; padding:14px 8px; text-align:center; background:rgba(255,255,255,.04); border:1px solid var(--line)}
-.fnode.fnode-ai{background:linear-gradient(160deg, rgba(52,211,153,.16), rgba(34,211,238,.08)); border-color:rgba(52,211,153,.32)}
-.fnode .fico{display:block; font-size:1.35rem; line-height:1.2; margin-bottom:6px}
-.fnode strong{display:block; font-size:.82rem; letter-spacing:-0.01em; line-height:1.3}
-.fnode small{display:block; font-size:.66rem; color:var(--muted); margin-top:2px; line-height:1.35}
-.farrow{flex:none; align-self:center; color:var(--muted-2); font-weight:800; font-size:1rem}
-.flow-stop{margin-top:14px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; border-radius:14px; background:rgba(52,211,153,.1); border:1px solid rgba(52,211,153,.26)}
-.flow-stop span{font-size:.82rem; color:#A7F3D0; font-weight:700}
-.flow-stop strong{font-size:1.5rem; font-weight:800; letter-spacing:-0.03em; color:#A7F3D0; font-variant-numeric:tabular-nums; line-height:1}
-.faq-grid{margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:18px}
-.faq-item{padding:22px 24px; border-radius:24px; background:linear-gradient(165deg, rgba(255,255,255,.065) 0%, rgba(255,255,255,.02) 100%); border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 20px 50px rgba(0,0,0,.26)}
-.faq-q{display:flex; gap:10px; align-items:flex-start; font-size:1rem; letter-spacing:-0.02em; line-height:1.45; color:var(--text)}
-.faq-q strong{font-weight:800}
-.faq-a{margin:12px 0 0; display:flex; gap:10px; align-items:flex-start; color:var(--text-2); font-size:.92rem; line-height:1.6}
-.faq-a > span:last-child{min-width:0}
-.faq-badge{flex:none; width:24px; height:24px; border-radius:8px; display:grid; place-items:center; font-size:.72rem; font-weight:900; line-height:1; background:rgba(52,211,153,.14); border:1px solid rgba(52,211,153,.3); color:#A7F3D0}
-.faq-badge.a{background:rgba(99,102,241,.18); border-color:rgba(129,140,248,.34); color:#C7D2FE}
-
-/* ───────────── 실제 앱 화면 미리보기 ───────────── */
-.preview-track{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; align-items:start}
-.preview-item{margin:0; display:flex; flex-direction:column; align-items:center}
-.preview-item .phone{width:100%; max-width:266px; padding:8px; border-radius:40px}
-.preview-item .phone-screen{border-radius:32px; padding:0; background:#0B1222; gap:0}
-.preview-item .phone-screen img{width:100%; height:auto; aspect-ratio:390/844; object-fit:cover; object-position:top center}
-.preview-item figcaption{margin-top:16px; text-align:center}
-.preview-item figcaption strong{display:block; font-size:1.02rem; letter-spacing:-0.02em}
-.preview-item figcaption span{display:block; color:var(--muted); font-size:.86rem; margin-top:4px}
+/* ───────────── 실제 화면 미리보기 ───────────── */
+.preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.preview-item{margin:0;display:flex;flex-direction:column;align-items:center}
+.preview-item .app-phone{width:min(256px,100%);box-shadow:0 20px 40px rgba(14,24,20,.12)}
+.preview-item .app-phone img{width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top center;border-radius:30px}
+.preview-item figcaption{margin-top:18px;text-align:center}
+.preview-item figcaption strong{display:block;font-size:18px;letter-spacing:-0.02em}
+.preview-item figcaption span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.kakao-demo{width:100%;max-width:300px;background:#fff;border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:14px;align-self:center;margin-bottom:48px}
+.kakao-top{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted)}
+.talk{display:inline-grid;place-items:center;font-size:12px;font-weight:700;background:#FEE500;color:#1B1800;border-radius:5px;padding:3px 6px;line-height:1}
+.kk-bubble{background:#FEE500;color:#1B1800;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:15px;line-height:1.6;font-weight:500}
+.kk-bubble b{font-weight:700}
+.kk-copy{align-self:flex-start;display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;color:#fff;background:var(--accent)}
 
 /* ───────────── 1분 사용법 ───────────── */
-.steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
-.step{position:relative; padding:28px 24px 24px; border-radius:var(--radius); background:linear-gradient(165deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.022) 100%); border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 24px 60px rgba(0,0,0,.3)}
-.step-no{display:inline-grid; place-items:center; width:42px; height:42px; border-radius:13px; background:linear-gradient(135deg,#34D399,#22D3EE 55%,#60A5FA); color:#03121C; font-weight:900; font-size:1.05rem; margin-bottom:14px; box-shadow:0 10px 22px rgba(34,211,238,.24)}
-.step h3{margin:0 0 8px; font-size:1.06rem; letter-spacing:-0.025em; line-height:1.4}
-.step p{margin:0; color:var(--muted); font-size:.93rem}
-.step strong{color:var(--text-2)}
-.step-link{display:inline-block; margin-top:12px; font-weight:700; font-size:.9rem; color:#A7F3D0; text-decoration:none; border-bottom:1px solid rgba(52,211,153,.4)}
-.step-link:hover{border-color:#A7F3D0}
-.tip-card{margin-top:20px; display:flex; gap:10px; align-items:flex-start; background:rgba(52,211,153,.08); border:1px solid rgba(52,211,153,.26); border-radius:20px; padding:16px 20px}
-.tip-card .tip-ico{font-size:1.15rem; line-height:1.5}
-.tip-card p{margin:0; font-size:.92rem; color:#B7F5DE; font-weight:600}
-.tip-card strong{color:#A7F3D0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.step h3{font-size:21px;margin-bottom:10px}
+.step-no{display:inline-block;margin-right:10px;color:var(--accent);font-variant-numeric:tabular-nums}
+.step p{color:var(--ink-2);font-size:16px;line-height:1.65}
+.step strong{color:var(--ink)}
+.step-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;font-size:16px;color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.tip{margin-top:44px;background:var(--accent-soft);border-radius:var(--r-md);padding:20px 24px}
+.tip p{font-size:15px;color:var(--accent-ink);font-weight:500;line-height:1.65}
+.tip strong{font-weight:700}
 
-/* ───────────── 도입·상담 문의 ───────────── */
-.section-contact{padding-top:28px}
-.contact-card{position:relative; overflow:hidden; background:linear-gradient(150deg, rgba(17,25,48,.92) 0%, rgba(22,32,66,.9) 52%, rgba(10,58,58,.85) 100%); border:1px solid var(--line); border-radius:34px; padding:42px; display:grid; grid-template-columns:1.25fr .75fr; gap:32px; align-items:center; box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 34px 80px rgba(0,0,0,.42)}
-.contact-card::before{content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(50% 70% at 100% 0%, rgba(99,102,241,.3), transparent 66%), radial-gradient(45% 60% at 0% 100%, rgba(16,185,129,.22), transparent 66%)}
-.contact-copy, .qr-box{position:relative}
-.contact-card .eyebrow{color:#C7D2FE; background:rgba(99,102,241,.18); border-color:rgba(199,210,254,.28)}
-.contact-card .eyebrow::before{background:#818CF8; box-shadow:0 0 10px #818CF8}
-.contact-card h2{color:#fff; font-size:clamp(1.4rem, 2.7vw, 1.95rem); letter-spacing:-0.035em; line-height:1.38; margin:16px 0 10px; font-weight:800}
-.contact-card p{color:#B6C4EA; margin:0 0 14px; font-size:.96rem}
-.contact-who{font-weight:800; font-size:1.04rem; color:#E0E7FF; margin:0 0 18px; letter-spacing:-0.01em}
-.qr-box{background:#fff; color:#0B1220; border-radius:24px; padding:20px; text-align:center; justify-self:center; width:100%; max-width:250px; box-shadow:0 20px 44px rgba(0,0,0,.35)}
-.qr-box img{width:100%; max-width:196px; margin:0 auto 12px; border-radius:12px}
-.qr-box strong{display:block; font-size:.86rem; letter-spacing:-0.01em; line-height:1.45}
-.qr-url{display:block; margin-top:6px; font-size:.72rem; color:#64748B; word-break:break-all}
+/* ───────────── 도입·상담 문의 (다크) ───────────── */
+.contact{padding:96px 0;background:var(--dark);color:var(--on-dark)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
+.contact-copy h2{color:var(--on-dark)}
+.contact-copy p{margin-top:16px;font-size:17px;color:var(--on-dark-2);max-width:32em}
+.contact-who{margin-top:20px;font-weight:700;font-size:18px;color:var(--on-dark);letter-spacing:-0.01em}
+.contact-copy .btn{margin-top:24px}
+.qr-box{background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:24px;text-align:center;justify-self:center;width:100%;max-width:260px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.qr-box img{width:100%;max-width:196px;margin:0 auto 14px;border-radius:8px}
+.qr-box strong{display:block;font-size:15px;letter-spacing:-0.01em;line-height:1.45}
+.qr-url{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 
 /* ───────────── 푸터 ───────────── */
-.footer{padding:30px 0 46px; text-align:center}
-.footer-brand{display:inline-flex; align-items:center; gap:9px; margin-bottom:10px; font-weight:800; letter-spacing:-0.02em}
-.footer-brand img{width:26px; height:26px; border-radius:8px}
-.footer-brand span{font-size:.82rem; font-weight:600; color:var(--muted)}
-.copyright{margin:0; font-size:.8rem; color:var(--muted-2); font-weight:600}
+.site-footer{padding:36px 0 48px;text-align:center}
+.footer-brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-0.02em}
+.footer-brand img{width:26px;height:26px;border-radius:6px}
+.footer-brand span{font-size:14px;font-weight:500;color:var(--muted)}
+.copyright{margin-top:10px;font-size:13px;color:var(--muted);font-weight:500}
+
+/* ───────────── hover (pointer:fine only) ───────────── */
+@media (hover:hover) and (pointer:fine){
+  .nav a:hover{color:var(--ink);background:var(--surface)}
+  .header-cta:hover{background:var(--accent-hover)}
+  .btn-primary:hover{background:var(--accent-hover)}
+  .btn-ghost:hover{border-color:var(--ink);background:var(--surface)}
+  .btn-on-dark:hover{background:#A8E7D0}
+  .step-link:hover{text-decoration-thickness:2px}
+  .qa summary:hover{color:var(--accent)}
+}
 
 /* ───────────── 반응형 ───────────── */
-@media (max-width:980px){
-  .hero{padding:124px 0 64px}
-  .hero-grid{grid-template-columns:1fr; gap:42px}
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px}
+  .f-7,.f-5{grid-column:span 12}
+  .f-4,.f-3{grid-column:span 6}
+  .safety-grid{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:900px){
+  .nav{display:none}
+  .hero{padding:48px 0 72px}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
   .hero-copy{text-align:center}
-  .lead{margin-left:auto; margin-right:auto}
+  .hero-visual{width:100%;max-width:520px;margin:0 auto}
+  .lead{margin-left:auto;margin-right:auto}
   .cta-row{justify-content:center}
   .trust{justify-content:center}
-  .c7, .c5{grid-column:span 12}
-  .c4, .c3{grid-column:span 6}
-  .safety-wrap{grid-template-columns:1fr; padding:32px 26px; gap:26px}
-  .faq-grid{grid-template-columns:1fr}
-}
-@media (max-width:860px){
-  .nav-links{display:none}
-  .nav-cta{margin-left:auto}
+  .contact-grid{grid-template-columns:1fr;gap:36px;text-align:center}
+  .contact-copy p{margin-left:auto;margin-right:auto}
+  .qr-box{max-width:280px}
 }
 @media (max-width:820px){
+  .section{padding:80px 0}
+  .safety,.contact{padding:80px 0}
+  .steps{grid-template-columns:1fr;gap:32px}
   .only-mobile{display:inline}
-  .steps{grid-template-columns:1fr}
-  .preview-track{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:16px; margin:0 -20px; padding:6px 20px 20px; -webkit-overflow-scrolling:touch; scrollbar-width:none}
-  .preview-track::-webkit-scrollbar{display:none}
-  .preview-item{flex:0 0 74%; max-width:290px; scroll-snap-align:center}
-  .contact-card{grid-template-columns:1fr; padding:32px 24px; text-align:center}
-  .contact-card .btn{width:100%}
-  .qr-box{max-width:260px}
+  .preview-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(var(--pad-x) * -1);padding:4px var(--pad-x) 16px;scroll-padding:0 var(--pad-x);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .preview-grid::-webkit-scrollbar{display:none}
+  .preview-item{flex:0 0 78%;max-width:300px;scroll-snap-align:center}
+  .kakao-demo{margin-bottom:0;align-self:center}
 }
-@media (max-width:680px){
-  .section{padding:64px 0}
-  .c4, .c3{grid-column:span 12}
-  .bcard{padding:24px 22px}
-  .safety-wrap{padding:28px 20px}
-  .flow{flex-direction:column; align-items:stretch}
-  .farrow{transform:rotate(90deg); align-self:center; line-height:1}
-  .fnode{display:flex; flex-direction:column; align-items:center}
-}
-@media (max-width:520px){
-  .hero{padding:112px 0 52px}
-  .nav{top:10px; width:calc(100% - 20px)}
-  .nav-inner{padding:7px 7px 7px 11px; gap:8px}
-  .brand img{width:30px; height:30px}
-  .brand-name{font-size:1rem}
-  .nav-cta{padding:9px 13px; font-size:.8rem}
-  .btn{padding:14px 18px; font-size:.95rem}
+@media (max-width:640px){
+  :root{--pad-x:20px}
+  body{font-size:16px}
+  .section{padding:68px 0}
+  .hero{padding:36px 0 60px}
+  .safety,.contact{padding:68px 0}
+  .sec-head{margin-bottom:36px}
+  .features-grid{grid-template-columns:1fr}
+  .f-7,.f-5,.f-4,.f-3{grid-column:auto}
+  .feat{padding:24px 20px}
   .cta-row .btn{flex:1 1 100%}
-  .hero-visual{padding:6px 4px}
-  .float-chip{font-size:.68rem; padding:7px 10px}
-  .fc-1{top:11%; left:-4px}
-  .fc-2{bottom:9%; right:-4px}
-  .step{padding:24px 20px}
-  .contact-card h2 br{display:none}
-  .contact-card{padding:28px 18px}
+  .btn{width:100%}
+  .cta-row{width:100%}
+  .qa summary{font-size:17px}
+  .flow{flex-direction:column}
+  .farrow{transform:rotate(90deg);align-self:center}
+  .contact-copy .btn{width:100%;padding:0 16px;font-size:16px}
+  .pc-br{display:none}
+  .brand-name{font-size:18px}
+  .header-cta{padding:0 14px;font-size:14px}
+  .tip{padding:18px 18px}
 }
-@media (prefers-reduced-motion: reduce){
+@media (max-width:380px){
+  h1{font-size:28px}
+  .header-cta{padding:0 11px;font-size:13px}
+  .brand img{width:30px;height:30px}
+  .brand-name{font-size:17px}
+  .feat{padding:22px 16px}
+  .demo{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none !important; transition:none !important}
+  .hero-copy > *,.hero-visual{animation:none}
+  .btn:active,.header-cta:active{transform:none}
+  .qa-chev{transition:none}
 }
 </style>
 </head>
 <body>
 
-<!-- 플로팅 글래스 필 내비바 -->
-<header class="nav">
-  <div class="nav-inner">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
     <a class="brand" href="#top" aria-label="순공코치 처음으로">
       <img src="icon-v11-192.png" alt="순공코치 아이콘" width="34" height="34">
       <span class="brand-name">순공코치</span>
     </a>
-    <nav aria-label="주요 섹션">
-      <ul class="nav-links">
-        <li><a href="#features">핵심 기능</a></li>
-        <li><a href="#safety">안심 설계</a></li>
-        <li><a href="#howto">사용법</a></li>
-      </ul>
+    <nav class="nav" aria-label="주요 섹션">
+      <a href="#features">핵심 기능</a>
+      <a href="#safety">안심 설계</a>
+      <a href="#preview">미리 보기</a>
+      <a href="#howto">사용법</a>
     </nav>
-    <a class="nav-cta" href="./?v=153">지금 바로 체험하기</a>
+    <a class="header-cta" href="./?v=153">지금 바로 체험하기</a>
   </div>
 </header>
 
-<main>
+<main id="main">
+
   <!-- 히어로 -->
   <section class="hero" id="top">
-    <div class="wrap hero-grid">
+    <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">입시 마인드코치 · AI 공부 자세 코치</span>
-        <h1>앉아 있는 시간 말고,<br><span class="grad">진짜 공부한 시간</span>을 셉니다</h1>
+        <h1>앉아 있는 시간 말고,<br><span class="hl">진짜 공부한 시간</span>을 셉니다</h1>
         <p class="lead">AI가 졸음·딴짓·거북목을 걸러내고 순공 시간과 집중도를 잽니다. 영상은 저장도 전송도 0%.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="./?v=153">무료로 바로 체험하기</a>
           <a class="btn btn-ghost" href="#howto">1분 사용법 보기</a>
         </div>
         <ul class="trust">
-          <li>설치 없이 브라우저에서 바로</li>
-          <li>영상 저장 0%</li>
-          <li>무료로 체험</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>설치 없이 브라우저에서 바로</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>영상 저장 0%</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>무료로 체험</li>
         </ul>
       </div>
-      <div class="hero-visual">
-        <div class="mock-glow" aria-hidden="true"></div>
-        <div class="phone" role="img" aria-label="순공코치 앱 화면 목업: 순공 시간 1시간 42분 18초, 집중도 92점, 자세 정상, 카톡 리포트 미리보기">
-          <div class="phone-notch" aria-hidden="true"></div>
-          <div class="phone-screen">
-            <div class="m-top">
-              <div class="m-brand">
-                <img src="icon-v11-192.png" alt="" width="28" height="28">
-                <div><strong>순공코치</strong><span>집중 세션 진행 중</span></div>
-              </div>
-              <span class="m-live"><i></i>LIVE</span>
-            </div>
-            <div class="ring-wrap">
-              <svg class="ring-svg" viewBox="0 0 220 220" aria-hidden="true">
-                <defs>
-                  <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#34D399"/>
-                    <stop offset="0.5" stop-color="#22D3EE"/>
-                    <stop offset="1" stop-color="#818CF8"/>
-                  </linearGradient>
-                </defs>
-                <circle cx="110" cy="110" r="92" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12"/>
-                <circle cx="110" cy="110" r="92" fill="none" stroke="url(#ringGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="170" transform="rotate(-90 110 110)"/>
-              </svg>
-              <div class="ring-center">
-                <span class="ring-label">순공 시간</span>
-                <strong class="ring-time">01:42:18</strong>
-                <span class="ring-score">집중도 <b>92</b>점</span>
-              </div>
-            </div>
-            <div class="m-badges">
-              <span class="mbadge ok">● 자세 정상</span>
-              <span class="mbadge">졸음 0회</span>
-              <span class="mbadge">이탈 1회</span>
-            </div>
-            <div class="m-kk">
-              <div class="m-kk-top"><span class="talk">TALK</span>카톡 리포트 미리보기</div>
-              <div class="kk-bubble">오늘 순공 2시간 14분 · 집중도 <b>92점</b><br>책 보기 45° 자세 정상 인정<br>다음 세션: 50분 집중 → 10분 휴식</div>
-              <span class="kk-copy">카톡 리포트 복사</span>
-            </div>
-          </div>
+      <figure class="hero-visual">
+        <div class="app-phone">
+          <img src="assets/intro/app-timer.png" alt="순공코치 타이머·자세 분석 화면" width="780" height="1688">
         </div>
-        <span class="float-chip fc-1">🔒 영상 저장 0%</span>
-        <span class="float-chip fc-2">🎯 집중도 92점</span>
-      </div>
+        <figcaption><strong>타이머 · 자세 분석</strong>목표 시간 설정과 실시간 AI 자세 분석</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- 벤토 그리드 핵심 기능 -->
+  <!-- 핵심 기능 -->
   <section class="section" id="features">
-    <div class="wrap">
+    <div class="container">
       <div class="sec-head">
-        <span class="eyebrow">핵심 기능</span>
         <h2>공부에 필요한 기능만,<br>아홉 가지에 담았습니다</h2>
         <p class="sec-sub">링크 하나로 시작해 출석 도장·일정표까지 챙기고, 공부가 끝나면 리포트와 인증 카드가 남습니다.</p>
       </div>
-      <div class="bento">
-        <article class="bcard c7" style="--accent:rgba(52,211,153,.18)">
-          <div class="ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10.5" r="3"/><path d="M7.5 17.2c1.2-1.5 2.7-2.2 4.5-2.2s3.3.7 4.5 2.2"/></svg>
+      <div class="features-grid">
+
+        <article class="feat f-7">
+          <div class="feat-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10.5" r="3"/><path d="M7.5 17.2c1.2-1.5 2.7-2.2 4.5-2.2s3.3.7 4.5 2.2"/></svg>
+            <h3>온디바이스 AI 자세 분석</h3>
           </div>
-          <h3>온디바이스 AI 자세 분석</h3>
           <p>MediaPipe 468개 얼굴 랜드마크로 고개 각도와 시선을 읽습니다. 책 보는 45° 자세는 정상으로 인정합니다.</p>
-          <div class="angle-box" aria-hidden="true">
-            <div class="angle-row">
+          <div class="demo" aria-hidden="true">
+            <div class="angle-top">
               <span class="angle-label">고개 각도</span>
               <strong class="angle-val">42°</strong>
               <span class="angle-ok">정상</span>
             </div>
-            <div class="angle-bar"><span class="angle-pin"></span></div>
+            <div class="angle-bar">
+              <span class="seg seg-ok"></span>
+              <span class="seg seg-warn"></span>
+              <span class="seg seg-bad"></span>
+              <span class="angle-pin"></span>
+            </div>
             <div class="angle-legend"><span>0°</span><span>정상 45°</span><span>거북목 70°+</span></div>
           </div>
-          <div class="chips">
-            <span class="chip green">MediaPipe 468점</span>
-            <span class="chip">책 보는 45° 자동 보정</span>
+          <div class="tags">
+            <span class="tag">MediaPipe 468점</span>
+            <span class="tag tag--plain">책 보는 45° 자동 보정</span>
           </div>
         </article>
 
-        <article class="bcard c5" style="--accent:rgba(34,211,238,.18)">
-          <div class="ico i-cyan" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.3-7 9.6-4.1-1.3-7-5.2-7-9.6V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <article class="feat f-5">
+          <div class="feat-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.9 8.3-7 9.6-4.1-1.3-7-5.2-7-9.6V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            <h3>영상 저장 0% · 서버 전송 없음</h3>
           </div>
-          <h3>영상 저장 0% · 서버 전송 없음</h3>
           <div class="zero" aria-hidden="true"><strong>0%</strong><span>저장 · 전송 · 업로드 없음</span></div>
           <p>카메라 영상은 기기 밖으로 나가지 않습니다. 분석은 폰 안에서 끝나고, 남는 건 점수와 리포트뿐입니다.</p>
-          <p class="hook-note">혹시 감시용 카메라일까 걱정되시나요? 정반대입니다. 부모님도 코치도 화면을 못 보고, 학생 스스로 쓰는 공부 페이스메이커입니다.</p>
-          <span class="tag">학부모 안심 포인트</span>
+          <p class="hook-note"><strong>학부모 안심 포인트</strong>혹시 감시용 카메라일까 걱정되시나요? 정반대입니다. 부모님도 코치도 화면을 못 보고, 학생 스스로 쓰는 공부 페이스메이커입니다.</p>
         </article>
 
-        <article class="bcard c5" style="--accent:rgba(167,139,250,.18)">
-          <div class="ico i-violet" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7"/><path d="M8.5 14.5h4.5"/></svg>
+        <article class="feat f-5">
+          <div class="feat-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7"/><path d="M8.5 14.5h4.5"/></svg>
+            <h3>입시 코치 맞춤 처방 &amp; 카톡 리포트</h3>
           </div>
-          <h3>입시 코치 맞춤 처방 &amp; 카톡 리포트</h3>
           <p>공부가 끝나면 AI 코치가 원인과 해결책을 정리합니다. 버튼 한 번으로 카톡에 붙여 공유합니다.</p>
           <div class="rx-box" aria-hidden="true">
             <div class="rx-line"><span class="rx-k">핵심 진단</span><span>저녁 9시 이후 집중도 하락</span></div>
@@ -503,24 +471,24 @@ section[id]{scroll-margin-top:104px}
           </div>
         </article>
 
-        <article class="bcard c4" style="--accent:rgba(250,204,21,.14)">
-          <div class="ico i-blue" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        <article class="feat f-4">
+          <div class="feat-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+            <h3>앱 이탈 · 졸음 · 거북목 실시간 체크</h3>
           </div>
-          <h3>앱 이탈 · 졸음 · 거북목 실시간 체크</h3>
           <p>졸거나 딴짓하면 화면과 소리로 바로 알려 줍니다.</p>
           <ul class="alert-list" aria-hidden="true">
-            <li class="warn"><span class="adot"></span><div><strong>졸음 감지</strong><span>화면 + 소리로 알림</span></div><em>실시간</em></li>
-            <li><span class="adot"></span><div><strong>앱 이탈 감지</strong><span>순공 시간 자동 정지</span></div><em>실시간</em></li>
-            <li class="danger"><span class="adot"></span><div><strong>거북목</strong><span>70° 이상이면 경고</span></div><em>실시간</em></li>
+            <li class="warn"><span class="adot"></span><div><strong>졸음 감지</strong><span>화면 + 소리로 알림</span></div></li>
+            <li><span class="adot"></span><div><strong>앱 이탈 감지</strong><span>순공 시간 자동 정지</span></div></li>
+            <li class="danger"><span class="adot"></span><div><strong>거북목</strong><span>70° 이상이면 경고</span></div></li>
           </ul>
         </article>
 
-        <article class="bcard c3" style="--accent:rgba(96,165,250,.16)">
-          <div class="ico i-blue" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="13" height="10" rx="2"/><path d="M6 18h6"/><path d="M9 14v4"/><rect x="16.5" y="9" width="5" height="10" rx="1.6"/><path d="M19 16.5h.01"/></svg>
+        <article class="feat f-3">
+          <div class="feat-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="10" rx="2"/><path d="M6 18h6"/><path d="M9 14v4"/><rect x="16.5" y="9" width="5" height="10" rx="1.6"/><path d="M19 16.5h.01"/></svg>
+            <h3>무설치 즉시 실행</h3>
           </div>
-          <h3>무설치 즉시 실행</h3>
           <p>iOS · Android · PC 모두 링크 하나로 시작합니다. 홈 화면에 추가하면 앱처럼 씁니다.</p>
           <ul class="plat-list" aria-hidden="true">
             <li>iPhone <span>홈 화면 추가</span></li>
@@ -529,9 +497,11 @@ section[id]{scroll-margin-top:104px}
           </ul>
         </article>
 
-        <article class="bcard c3" style="--accent:rgba(52,211,153,.16)">
-          <div class="ico ico-emoji" aria-hidden="true">📅</div>
-          <h3>출석 도장표 &amp; 공부 일정표</h3>
+        <article class="feat f-3">
+          <div class="feat-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M9 15l2 2 4-4"/></svg>
+            <h3>출석 도장표 &amp; 공부 일정표</h3>
+          </div>
           <p>1분 이상 공부하면 출석 도장이 자동으로 찍히고 연속 출석 일수를 셉니다. 과목별 할 일도 체크해 둡니다.</p>
           <div class="mini-box" aria-hidden="true">
             <div class="mini-row"><span>이번 주 출석</span><em>연속 5일</em></div>
@@ -551,19 +521,23 @@ section[id]{scroll-margin-top:104px}
           </div>
         </article>
 
-        <article class="bcard c3" style="--accent:rgba(96,165,250,.16)">
-          <div class="ico ico-emoji i-blue" aria-hidden="true">🔋</div>
-          <h3>공부 중 절전 모드</h3>
+        <article class="feat f-3">
+          <div class="feat-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 11.5 4a6.5 6.5 0 0 0 8.5 10.5z"/></svg>
+            <h3>공부 중 절전 모드</h3>
+          </div>
           <p>화면은 순수 검정으로 꺼서 눈부심과 배터리를 아낍니다. 뒤에서는 AI 자세 체크와 알림이 그대로 돕니다.</p>
           <div class="mini-box dim-box" aria-hidden="true">
-            <strong>🔋 절전 모드</strong>
+            <strong>절전 모드</strong>
             <span>화면은 검정, AI 체크는 계속</span>
           </div>
         </article>
 
-        <article class="bcard c3" style="--accent:rgba(34,211,238,.16)">
-          <div class="ico ico-emoji i-cyan" aria-hidden="true">🗣️</div>
-          <h3>따뜻한 코치 음성 안내</h3>
+        <article class="feat f-3">
+          <div class="feat-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9 9 0 0 1 0 13"/></svg>
+            <h3>따뜻한 코치 음성 안내</h3>
+          </div>
           <p>띠링 효과음 대신 차분한 코치 목소리가 시작·졸음·자세·자리비움·목표 달성을 말해 줍니다.</p>
           <div class="mini-box" aria-hidden="true">
             <span class="voice-bubble">“시작할게요. 오늘도 함께 집중해요.”</span>
@@ -571,98 +545,104 @@ section[id]{scroll-margin-top:104px}
           </div>
         </article>
 
-        <article class="bcard c3" style="--accent:rgba(167,139,250,.18)">
-          <div class="ico ico-emoji i-violet" aria-hidden="true">📸</div>
-          <h3>오늘의 순공 인증 카드</h3>
+        <article class="feat f-3">
+          <div class="feat-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg>
+            <h3>오늘의 순공 인증 카드</h3>
+          </div>
           <p>공부가 끝나면 순공 시간·집중도·연속 출석을 담은 4:5 카드 이미지를 바로 저장하거나 공유합니다. 설정에서 ON/OFF합니다.</p>
-          <div class="cert-mini" aria-hidden="true">
-            <small>TODAY'S 순공</small>
-            <strong>1시간 42분</strong>
-            <span>집중도 92점 · 연속 5일</span>
+          <div class="mini-box" aria-hidden="true" style="align-items:center">
+            <div class="cert-mini">
+              <small>TODAY'S 순공</small>
+              <strong>1시간 42분</strong>
+              <span>집중도 92점 · 연속 5일</span>
+            </div>
           </div>
         </article>
+
       </div>
     </div>
   </section>
 
   <!-- 안심 설계 -->
-  <section class="section" id="safety" style="padding-top:24px">
-    <div class="wrap">
-      <div class="safety-wrap">
-        <div class="safety-copy">
-          <span class="eyebrow">안심 설계</span>
-          <h2>감시 카메라가 아니라,<br>학생 스스로 쓰는 공부 페이스메이커</h2>
-          <p>혹시 감시용 카메라일까 걱정되시나요? 정반대입니다. 부모님도 코치도 화면을 못 봅니다.</p>
-          <ul class="safety-list">
-            <li>
-              <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4 9.5 7-.4 1.1-1.1 2.4-2.2 3.6"/><path d="M6.2 6.7C4.4 8 3.1 9.9 2.5 12c1 3 4.5 7 9.5 7 1.5 0 2.9-.4 4.2-1"/></svg></span>
-              <div><strong>부모님도 코치도 화면을 못 봅니다</strong><span>카메라는 폰 안에서만 잠깐 계산하고 사라집니다. 녹화·저장·서버 전송 모두 0%입니다.</span></div>
-            </li>
-            <li>
-              <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 18a8 8 0 1 1 15 0"/><path d="M12 14l3.6-3.6"/><circle cx="12" cy="14" r="1.3"/></svg></span>
-              <div><strong>감시가 아니라 내 공부 페이스메이커</strong><span>남이 몰래 지켜보는 CCTV가 아니라, 캠스터디·열품타처럼 오늘 몇 분 진짜 집중했는지 스스로 확인합니다. 졸음·거북목만 깨워 줍니다.</span></div>
-            </li>
-            <li>
-              <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.3-7 9.6-4.1-1.3-7-5.2-7-9.6V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
-              <div><strong>영상 저장 0% · 서버 전송 없음</strong><span>카메라 영상은 어디에도 저장하지 않고, AI 분석은 폰 안에서 끝납니다.</span></div>
-            </li>
-            <li>
-              <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-              <div><strong>끝나면 바로 종료</strong><span>공부를 멈추면 카메라도 함께 꺼집니다.</span></div>
-            </li>
-          </ul>
-        </div>
-        <div class="safety-visual">
-          <div class="flow-card" aria-hidden="true">
-            <div class="flow">
-              <div class="fnode"><span class="fico">📷</span><strong>카메라</strong><small>내 폰</small></div>
-              <span class="farrow">→</span>
-              <div class="fnode fnode-ai"><span class="fico">🧠</span><strong>기기 안 AI</strong><small>MediaPipe 468점</small></div>
-              <span class="farrow">→</span>
-              <div class="fnode"><span class="fico">📊</span><strong>점수 · 리포트</strong><small>집중도 92점</small></div>
+  <section class="safety" id="safety">
+    <div class="container safety-grid">
+      <div class="safety-copy">
+        <h2>감시 카메라가 아니라,<br>학생 스스로 쓰는 공부 페이스메이커</h2>
+        <p>혹시 감시용 카메라일까 걱정되시나요? 정반대입니다. 부모님도 코치도 화면을 못 봅니다.</p>
+        <ul class="safety-list">
+          <li>
+            <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4 9.5 7-.4 1.1-1.1 2.4-2.2 3.6"/><path d="M6.2 6.7C4.4 8 3.1 9.9 2.5 12c1 3 4.5 7 9.5 7 1.5 0 2.9-.4 4.2-1"/></svg></span>
+            <div><strong>부모님도 코치도 화면을 못 봅니다</strong><span>카메라는 폰 안에서만 잠깐 계산하고 사라집니다. 녹화·저장·서버 전송 모두 0%입니다.</span></div>
+          </li>
+          <li>
+            <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 18a8 8 0 1 1 15 0"/><path d="M12 14l3.6-3.6"/><circle cx="12" cy="14" r="1.3"/></svg></span>
+            <div><strong>감시가 아니라 내 공부 페이스메이커</strong><span>남이 몰래 지켜보는 CCTV가 아니라, 캠스터디·열품타처럼 오늘 몇 분 진짜 집중했는지 스스로 확인합니다. 졸음·거북목만 깨워 줍니다.</span></div>
+          </li>
+          <li>
+            <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.3-7 9.6-4.1-1.3-7-5.2-7-9.6V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <div><strong>영상 저장 0% · 서버 전송 없음</strong><span>카메라 영상은 어디에도 저장하지 않고, AI 분석은 폰 안에서 끝납니다.</span></div>
+          </li>
+          <li>
+            <span class="s-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><strong>끝나면 바로 종료</strong><span>공부를 멈추면 카메라도 함께 꺼집니다.</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="safety-visual">
+        <div class="flow-card" aria-hidden="true">
+          <div class="flow">
+            <div class="fnode">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3.5"/></svg>
+              <strong>카메라</strong><small>내 폰</small>
             </div>
-            <div class="flow-stop"><span>기기 밖으로 나가는 영상</span><strong>0%</strong></div>
+            <svg class="farrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+            <div class="fnode">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
+              <strong>기기 안 AI</strong><small>MediaPipe 468점</small>
+            </div>
+            <svg class="farrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+            <div class="fnode">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg>
+              <strong>점수 · 리포트</strong><small>집중도 92점</small>
+            </div>
           </div>
+          <div class="flow-stop"><span>기기 밖으로 나가는 영상</span><strong>0%</strong></div>
         </div>
       </div>
-      <div class="faq-grid">
-        <article class="faq-item">
-          <div class="faq-q"><span class="faq-badge" aria-hidden="true">Q</span><strong>애가 감시받는 느낌이라 싫어하지 않을까요?</strong></div>
-          <p class="faq-a"><span class="faq-badge a" aria-hidden="true">A</span><span>누군가 지켜보는 게 아니라 내 집중 기록을 남기고 졸음·거북목만 챙기는 페이스메이커라서, 혼자 공부할 때 부담 없이 켜 두기 좋습니다.</span></p>
-        </article>
-        <article class="faq-item">
-          <div class="faq-q"><span class="faq-badge" aria-hidden="true">Q</span><strong>부모님이나 선생님이 화면을 볼 수 있나요?</strong></div>
-          <p class="faq-a"><span class="faq-badge a" aria-hidden="true">A</span><span>아니요. 영상은 녹화·저장·전송되지 않아서 부모님도 코치도 화면을 못 봅니다. 공부가 끝나면 순공 시간과 집중도 리포트만 남습니다.</span></p>
-        </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="sec-head sec-head--center">
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list">
+        <details class="qa">
+          <summary><span class="qa-mark" aria-hidden="true">Q</span><span class="q">애가 감시받는 느낌이라 싫어하지 않을까요?</span><svg class="qa-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="qa-a"><span class="qa-mark qa-mark--a" aria-hidden="true">A</span><p>누군가 지켜보는 게 아니라 내 집중 기록을 남기고 졸음·거북목만 챙기는 페이스메이커라서, 혼자 공부할 때 부담 없이 켜 두기 좋습니다.</p></div>
+        </details>
+        <details class="qa">
+          <summary><span class="qa-mark" aria-hidden="true">Q</span><span class="q">부모님이나 선생님이 화면을 볼 수 있나요?</span><svg class="qa-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="qa-a"><span class="qa-mark qa-mark--a" aria-hidden="true">A</span><p>아니요. 영상은 녹화·저장·전송되지 않아서 부모님도 코치도 화면을 못 봅니다. 공부가 끝나면 순공 시간과 집중도 리포트만 남습니다.</p></div>
+        </details>
       </div>
     </div>
   </section>
 
   <!-- 실제 앱 화면 미리보기 -->
-  <section class="section" id="preview">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">실제 화면</span>
+  <section class="section section--surface" id="preview">
+    <div class="container">
+      <div class="sec-head sec-head--center">
         <h2>앱 화면 미리 보기</h2>
         <p class="sec-sub">링크만 열면 설치 없이 바로 시작합니다.<span class="only-mobile"> (좌우로 넘겨 보세요)</span></p>
       </div>
-      <div class="preview-track">
+      <div class="preview-grid">
         <figure class="preview-item">
-          <div class="phone">
-            <div class="phone-screen">
-              <img src="assets/intro/app-timer.png" alt="순공코치 타이머·자세 분석 화면" width="780" height="1688">
-            </div>
-          </div>
-          <figcaption>
-            <strong>타이머 · 자세 분석</strong>
-            <span>목표 시간 설정과 실시간 AI 자세 분석</span>
-          </figcaption>
-        </figure>
-        <figure class="preview-item">
-          <div class="phone">
-            <div class="phone-screen">
-              <img src="assets/intro/app-report.png" alt="순공코치 집중 리포트 화면" width="716" height="1520">
-            </div>
+          <div class="app-phone">
+            <img src="assets/intro/app-report.png" alt="순공코치 집중 리포트 화면" width="716" height="1520">
           </div>
           <figcaption>
             <strong>집중 리포트</strong>
@@ -670,14 +650,23 @@ section[id]{scroll-margin-top:104px}
           </figcaption>
         </figure>
         <figure class="preview-item">
-          <div class="phone">
-            <div class="phone-screen">
-              <img src="assets/intro/app-consult.png" alt="순공코치 입시 마인드코치 전문 학습 처방 화면" width="648" height="1504">
-            </div>
+          <div class="app-phone">
+            <img src="assets/intro/app-consult.png" alt="순공코치 입시 마인드코치 전문 학습 처방 화면" width="648" height="1504">
           </div>
           <figcaption>
             <strong>코치 처방</strong>
             <span>핵심 진단 → 코칭 처방 → 다음 세션 기준</span>
+          </figcaption>
+        </figure>
+        <figure class="preview-item">
+          <div class="kakao-demo" role="img" aria-label="카톡 리포트 미리보기: 오늘 순공 2시간 14분, 집중도 92점, 책 보기 45도 자세 정상 인정, 다음 세션 50분 집중 후 10분 휴식">
+            <div class="kakao-top"><span class="talk">TALK</span>카톡 리포트 미리보기</div>
+            <div class="kk-bubble">오늘 순공 2시간 14분 · 집중도 <b>92점</b><br>책 보기 45° 자세 정상 인정<br>다음 세션: 50분 집중 → 10분 휴식</div>
+            <span class="kk-copy">카톡 리포트 복사</span>
+          </div>
+          <figcaption>
+            <strong>카톡 리포트</strong>
+            <span>버튼 한 번으로 카톡에 붙여 공유</span>
           </figcaption>
         </figure>
       </div>
@@ -685,61 +674,53 @@ section[id]{scroll-margin-top:104px}
   </section>
 
   <!-- 1분 초간단 사용법 -->
-  <section class="section" id="howto" style="padding-top:24px">
-    <div class="wrap">
+  <section class="section" id="howto">
+    <div class="container">
       <div class="sec-head">
-        <span class="eyebrow">1분 사용법</span>
         <h2>세 번 누르면 끝납니다</h2>
         <p class="sec-sub">링크를 열고, 자세를 맞추고, 공부를 시작하세요.</p>
       </div>
       <ol class="steps">
         <li class="step">
-          <span class="step-no">1</span>
-          <h3>링크 · QR 열기</h3>
+          <h3><span class="step-no">1</span>링크 · QR 열기</h3>
           <p>아이폰은 <strong>Safari</strong>, 안드로이드는 <strong>Chrome</strong>에서 여는 것을 권장합니다.</p>
           <a class="step-link" href="./?v=153">순공코치 바로 열기 →</a>
         </li>
         <li class="step">
-          <span class="step-no">2</span>
-          <h3>카메라 '허용' → '지금 자세 맞추기'</h3>
+          <h3><span class="step-no">2</span>카메라 '허용' → '지금 자세 맞추기'</h3>
           <p>카메라를 허용하고, 평소 공부하는 자세로 3초 동안 '지금 자세 맞추기'를 누릅니다.</p>
         </li>
         <li class="step">
-          <span class="step-no">3</span>
-          <h3>'공부 시작' → '종료' 후 리포트 확인</h3>
+          <h3><span class="step-no">3</span>'공부 시작' → '종료' 후 리포트 확인</h3>
           <p>공부가 끝나면 리포트를 확인하고 <strong>카톡 복사</strong>나 <strong>인증 카드 저장</strong>으로 바로 공유합니다.</p>
         </li>
       </ol>
-      <div class="tip-card">
-        <span class="tip-ico" aria-hidden="true">💡</span>
+      <div class="tip">
         <p><strong>참고:</strong> 책이나 필기를 볼 때 고개를 45도 정도 숙이는 자세도 정상으로 인정합니다. 절전 모드에서 화면을 검게 꺼도 AI 자세 체크와 알림은 계속되고, 카메라 영상은 기기 밖으로 나가지 않습니다.</p>
       </div>
     </div>
   </section>
 
   <!-- 도입 · 상담 문의 & QR -->
-  <section class="section section-contact" id="contact">
-    <div class="wrap">
-      <div class="contact-card">
-        <div class="contact-copy">
-          <span class="eyebrow">도입 · 상담 문의</span>
-          <h2>교회학교 · 공부방 · 학원 · 입시 코칭 <br>도입을 문의하세요</h2>
-          <p>학생 수와 운영 방식에 맞춘 도입 상담과 사용 안내를 도와드립니다.</p>
-          <div class="contact-who">입시 마인드코치 · 김학민</div>
-          <a class="btn btn-primary" href="tel:01030014507">📞 전화 문의 · 010-3001-4507</a>
-        </div>
-        <div class="qr-box">
-          <img src="assets/intro/qr-app.png" alt="순공코치 무료 체험 링크 QR 코드" width="196" height="196">
-          <strong>휴대폰 카메라로 QR을 찍어 바로 체험</strong>
-          <span class="qr-url">hakmin0509.github.io/sungong-coach</span>
-        </div>
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-copy">
+        <h2>교회학교 · 공부방 · 학원 · 입시 코칭 <br class="pc-br">도입을 문의하세요</h2>
+        <p>학생 수와 운영 방식에 맞춘 도입 상담과 사용 안내를 도와드립니다.</p>
+        <div class="contact-who">입시 마인드코치 · 김학민</div>
+        <a class="btn btn-on-dark" href="tel:01030014507"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>전화 문의 · 010-3001-4507</a>
+      </div>
+      <div class="qr-box">
+        <img src="assets/intro/qr-app.png" alt="순공코치 무료 체험 링크 QR 코드" width="196" height="196">
+        <strong>휴대폰 카메라로 QR을 찍어 바로 체험</strong>
+        <span class="qr-url">hakmin0509.github.io/sungong-coach</span>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap">
+<footer class="site-footer">
+  <div class="container">
     <div class="footer-brand">
       <img src="icon-v11-192.png" alt="" width="26" height="26">
       순공코치 <span>· 입시 마인드코치</span>
